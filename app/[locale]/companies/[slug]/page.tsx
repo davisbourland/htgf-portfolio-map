@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CompanyLogo } from "@/components/company-logo";
 import {
   companyBySlug,
+  sameCity,
   textFor,
   type CompanyStatus,
 } from "@/lib/portfolio";
@@ -113,10 +114,15 @@ export default async function CompanyPage({ params }: CompanyPageProps) {
               const line = [office.street, [office.postalCode, office.city].filter(Boolean).join(" "), state, office.country]
                 .filter(Boolean)
                 .join(", ");
+              const hauptsitzCategory =
+                office.role === "hq" && company.hqCity && office.city && !sameCity(company.hqCity, office.city)
+                  ? company.hqCity
+                  : null;
               return (
                 <li key={`${office.city ?? "office"}-${index}`}>
                   <p className="font-heading text-sm text-ink/70 dark:text-fond/70">
                     {office.role === "hq" ? t("headquarters") : t("offices")}
+                    {hauptsitzCategory ? ` · ${hauptsitzCategory}` : ""}
                   </p>
                   <p>{line || office.city}</p>
                 </li>

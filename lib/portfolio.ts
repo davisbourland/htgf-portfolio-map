@@ -51,6 +51,35 @@ export type Office = {
   longitude: number | null;
 };
 
+const CITY_EQUIV: Record<string, string> = {
+  munich: "munchen",
+  cologne: "koln",
+  nuremberg: "nurnberg",
+  nurnberg: "nurnberg",
+  "frankfurt am main": "frankfurt",
+};
+
+export function foldCity(value: string): string {
+  const text = value
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .replace(/ß/g, "ss")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return CITY_EQUIV[text] ?? text;
+}
+
+/** True when two place names are the same city, including Munich/München. */
+export function sameCity(left: string | null | undefined, right: string | null | undefined): boolean {
+  if (!left || !right) return false;
+  const a = foldCity(left.split(",")[0] ?? "");
+  const b = foldCity(right.split(",")[0] ?? "");
+  if (!a || !b) return false;
+  return a === b || a.startsWith(`${b} `) || b.startsWith(`${a} `);
+}
+
 export type CompanyPin = {
   latitude: number;
   longitude: number;

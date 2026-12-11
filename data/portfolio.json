@@ -392,19 +392,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Martinsried",
+          "street": "Zeppelinstraße 4",
+          "postalCode": "82178",
+          "city": "Puchheim-Bahnhof",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 48.10882,
-          "longitude": 11.450801
+          "bundesland": null,
+          "latitude": 48.162760399999996,
+          "longitude": 11.3407168
         }
       ],
       "pin": {
-        "latitude": 48.10882,
-        "longitude": 11.450801,
-        "source": "hq"
+        "latitude": 48.162760399999996,
+        "longitude": 11.3407168,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/adivo-gmbh/",
       "hqCity": "Martinsried",
@@ -412,7 +412,7 @@
         "htgf"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "adlatus-robotics",
@@ -1863,19 +1863,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Regensburg",
+          "street": "Türkenstraße 95",
+          "postalCode": "80799",
+          "city": "München",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 49.019533,
-          "longitude": 12.097487
+          "bundesland": null,
+          "latitude": 48.153532399999996,
+          "longitude": 11.577894599999999
         }
       ],
       "pin": {
-        "latitude": 49.019533,
-        "longitude": 12.097487,
-        "source": "hq"
+        "latitude": 48.153532399999996,
+        "longitude": 11.577894599999999,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/anybill/",
       "hqCity": "Regensburg",
@@ -1884,7 +1884,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "applanga",
@@ -2130,19 +2130,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Dresden",
+          "street": "Karl-Liebknecht-Straße 102",
+          "postalCode": "03046",
+          "city": "Cottbus",
           "country": "Germany",
           "bundesland": null,
-          "latitude": 51.049329,
-          "longitude": 13.738144
+          "latitude": 51.7573055,
+          "longitude": 14.319508599999999
         }
       ],
       "pin": {
-        "latitude": 51.049329,
-        "longitude": 13.738144,
-        "source": "hq"
+        "latitude": 51.7573055,
+        "longitude": 14.319508599999999,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/arioso-systems/",
       "hqCity": "Dresden",
@@ -2150,7 +2150,7 @@
         "htgf"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "asana-rebel",
@@ -2235,19 +2235,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Rheinmünster",
+          "street": "Im Gewerbegebiet 3-5",
+          "postalCode": "77839",
+          "city": "Lichtenau",
           "country": "Germany",
-          "bundesland": "BW",
-          "latitude": 48.752821,
-          "longitude": 8.040532
+          "bundesland": null,
+          "latitude": 48.7217237,
+          "longitude": 7.9970903
         }
       ],
       "pin": {
-        "latitude": 48.752821,
-        "longitude": 8.040532,
-        "source": "hq"
+        "latitude": 48.7217237,
+        "longitude": 7.9970903,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/atmos/",
       "hqCity": "Rheinmünster",
@@ -2256,7 +2256,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "attenio",
@@ -2510,19 +2510,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Pfronten",
+          "street": "An d. Sage 3",
+          "postalCode": "87640",
+          "city": "Biessenhofen",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 47.581378,
-          "longitude": 10.557967
+          "bundesland": null,
+          "latitude": 47.8173952,
+          "longitude": 10.6410843
         }
       ],
       "pin": {
-        "latitude": 47.581378,
-        "longitude": 10.557967,
-        "source": "hq"
+        "latitude": 47.8173952,
+        "longitude": 10.6410843,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/autarkize/",
       "hqCity": "Pfronten",
@@ -2531,7 +2531,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "autoaid",
@@ -2629,19 +2629,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Unterföhring",
+          "street": "Rungestraße 1",
+          "postalCode": "10179",
+          "city": "Berlin",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 48.192063,
-          "longitude": 11.640188
+          "bundesland": null,
+          "latitude": 52.5122873,
+          "longitude": 13.412908999999999
         }
       ],
       "pin": {
-        "latitude": 48.192063,
-        "longitude": 11.640188,
-        "source": "hq"
+        "latitude": 52.5122873,
+        "longitude": 13.412908999999999,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/auxilius/",
       "hqCity": "Unterföhring",
@@ -2649,7 +2649,7 @@
         "htgf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "avelios-medical",
@@ -4943,19 +4943,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Köln",
+          "street": "Weinheimer Str. 6",
+          "postalCode": "69488",
+          "city": "Birkenau",
           "country": "Germany",
-          "bundesland": "NW",
-          "latitude": 50.938361,
-          "longitude": 6.959974
+          "bundesland": null,
+          "latitude": 49.5606254,
+          "longitude": 8.6913413
         }
       ],
       "pin": {
-        "latitude": 50.938361,
-        "longitude": 6.959974,
-        "source": "hq"
+        "latitude": 49.5606254,
+        "longitude": 8.6913413,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/collinor-software/",
       "hqCity": "Köln",
@@ -4963,7 +4963,7 @@
         "htgf"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "commercetools-3",
@@ -6402,19 +6402,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Leinfelden-Echterdingen",
+          "street": "Julius-Hölder-Straße 14",
+          "postalCode": "70597",
+          "city": "Stuttgart",
           "country": "Germany",
-          "bundesland": "BW",
-          "latitude": 48.69018,
-          "longitude": 9.152572
+          "bundesland": null,
+          "latitude": 48.739327499999995,
+          "longitude": 9.1665472
         }
       ],
       "pin": {
-        "latitude": 48.69018,
-        "longitude": 9.152572,
-        "source": "hq"
+        "latitude": 48.739327499999995,
+        "longitude": 9.1665472,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/cyclize/",
       "hqCity": "Leinfelden-Echterdingen",
@@ -6423,7 +6423,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "cytena-2",
@@ -7683,19 +7683,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Bayern",
+          "street": "Ahornring 93",
+          "postalCode": "82024",
+          "city": "Taufkirchen",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 48.946756,
-          "longitude": 11.403872
+          "bundesland": null,
+          "latitude": 48.0506199,
+          "longitude": 11.5998137
         }
       ],
       "pin": {
-        "latitude": 48.946756,
-        "longitude": 11.403872,
-        "source": "hq"
+        "latitude": 48.0506199,
+        "longitude": 11.5998137,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/dxi/",
       "hqCity": "Bayern",
@@ -7704,7 +7704,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "ebenbuild",
@@ -8056,19 +8056,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Bayern",
+          "street": "Balanstraße 73/Geb. 7",
+          "postalCode": "81541",
+          "city": "München",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 47.794486,
-          "longitude": 12.533646
+          "bundesland": null,
+          "latitude": 48.1174684,
+          "longitude": 11.601644199999999
         }
       ],
       "pin": {
-        "latitude": 47.794486,
-        "longitude": 12.533646,
-        "source": "hq"
+        "latitude": 48.1174684,
+        "longitude": 11.601644199999999,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/emax-digital/",
       "hqCity": "Bayern",
@@ -8076,7 +8076,7 @@
         "htgf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "emerge",
@@ -8766,19 +8766,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Garching bei München",
+          "street": "Carl-Zeiss-Ring 14",
+          "postalCode": "85737",
+          "city": "Ismaning",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 48.251388,
-          "longitude": 11.650966
+          "bundesland": null,
+          "latitude": 48.2357843,
+          "longitude": 11.680375399999999
         }
       ],
       "pin": {
-        "latitude": 48.251388,
-        "longitude": 11.650966,
-        "source": "hq"
+        "latitude": 48.2357843,
+        "longitude": 11.680375399999999,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/erium/",
       "hqCity": "Garching bei München",
@@ -8787,7 +8787,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "esg-score",
@@ -11214,19 +11214,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Berlin",
+          "street": "Rheinstraße 15a",
+          "postalCode": "14513",
+          "city": "Teltow",
           "country": "Germany",
-          "bundesland": "BE",
-          "latitude": 52.517389,
-          "longitude": 13.395131
+          "bundesland": null,
+          "latitude": 52.398201099999994,
+          "longitude": 13.242010899999999
         }
       ],
       "pin": {
-        "latitude": 52.517389,
-        "longitude": 13.395131,
-        "source": "hq"
+        "latitude": 52.398201099999994,
+        "longitude": 13.242010899999999,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/grandperspective/",
       "hqCity": "Berlin",
@@ -11235,7 +11235,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "graswald",
@@ -11618,19 +11618,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Thüringen",
+          "street": "Otto-Schott-Straße 9",
+          "postalCode": "07552",
+          "city": "Gera",
           "country": "Germany",
-          "bundesland": "TH",
-          "latitude": 51.209426,
-          "longitude": 10.458904
+          "bundesland": null,
+          "latitude": 50.90461,
+          "longitude": 12.10985
         }
       ],
       "pin": {
-        "latitude": 51.209426,
-        "longitude": 10.458904,
-        "source": "hq"
+        "latitude": 50.90461,
+        "longitude": 12.10985,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/hapila/",
       "hqCity": "Thüringen",
@@ -11638,7 +11638,7 @@
         "htgf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "hbox-therapies",
@@ -13037,19 +13037,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Trautskirchen",
+          "street": "Maximilianstraße 30",
+          "postalCode": "95444",
+          "city": "Bayreuth",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 49.464458,
-          "longitude": 10.584172
+          "bundesland": null,
+          "latitude": 49.9448186,
+          "longitude": 11.5747035
         }
       ],
       "pin": {
-        "latitude": 49.464458,
-        "longitude": 10.584172,
-        "source": "hq"
+        "latitude": 49.9448186,
+        "longitude": 11.5747035,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/incontalert/",
       "hqCity": "Trautskirchen",
@@ -13058,7 +13058,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "industrial-solar",
@@ -13768,19 +13768,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Hardthausen",
+          "street": "Schlieffenstraße 45",
+          "postalCode": "71636",
+          "city": "Ludwigsburg",
           "country": "Germany",
-          "bundesland": "BW",
-          "latitude": 49.254805,
-          "longitude": 9.388558
+          "bundesland": null,
+          "latitude": 48.891300699999995,
+          "longitude": 9.1637776
         }
       ],
       "pin": {
-        "latitude": 49.254805,
-        "longitude": 9.388558,
-        "source": "hq"
+        "latitude": 48.891300699999995,
+        "longitude": 9.1637776,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/isptech/",
       "hqCity": "Hardthausen",
@@ -13789,7 +13789,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "itembase",
@@ -15704,19 +15704,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Munich",
+          "street": "Floriansbogen 2-4",
+          "postalCode": "82061",
+          "city": "Neuried",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 48.137108,
-          "longitude": 11.575382
+          "bundesland": null,
+          "latitude": 48.0915495,
+          "longitude": 11.4679167
         }
       ],
       "pin": {
-        "latitude": 48.137108,
-        "longitude": 11.575382,
-        "source": "hq"
+        "latitude": 48.0915495,
+        "longitude": 11.4679167,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/mbiomics/",
       "hqCity": "Munich",
@@ -15724,7 +15724,7 @@
         "htgf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "mbmsystems",
@@ -16019,19 +16019,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Rheinland-Pfalz",
+          "street": "Friedrich-Koenig-Straße 3",
+          "postalCode": "55129",
+          "city": "Mainz-Hechtsheim",
           "country": "Germany",
-          "bundesland": "RP",
-          "latitude": 49.30601,
-          "longitude": 8.460838
+          "bundesland": null,
+          "latitude": 49.97062,
+          "longitude": 8.2685
         }
       ],
       "pin": {
-        "latitude": 49.30601,
-        "longitude": 8.460838,
-        "source": "hq"
+        "latitude": 49.97062,
+        "longitude": 8.2685,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/medovent/",
       "hqCity": "Rheinland-Pfalz",
@@ -16039,7 +16039,7 @@
         "htgf"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "meinprospekt-3",
@@ -19299,13 +19299,13 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Eggenstein-Leopoldshafen",
+          "street": "Albert-Nestler-Straße 8",
+          "postalCode": "76131",
+          "city": "Karlsruhe",
           "country": "Germany",
-          "bundesland": "BW",
-          "latitude": 49.088332,
-          "longitude": 8.400311
+          "bundesland": null,
+          "latitude": 49.020022999999995,
+          "longitude": 8.441075
         },
         {
           "role": "office",
@@ -19319,9 +19319,9 @@
         }
       ],
       "pin": {
-        "latitude": 49.088332,
-        "longitude": 8.400311,
-        "source": "hq"
+        "latitude": 49.020022999999995,
+        "longitude": 8.441075,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/phytonics/",
       "hqCity": "Eggenstein-Leopoldshafen",
@@ -19330,7 +19330,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "picolas",
@@ -19364,19 +19364,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Herzogenrath-Kohlscheid",
+          "street": "Burgstraße 2",
+          "postalCode": "52146",
+          "city": "Würselen",
           "country": "Germany",
-          "bundesland": "NW",
-          "latitude": 50.868454,
-          "longitude": 6.095051
+          "bundesland": null,
+          "latitude": 50.829977,
+          "longitude": 6.1288133
         }
       ],
       "pin": {
-        "latitude": 50.868454,
-        "longitude": 6.095051,
-        "source": "hq"
+        "latitude": 50.829977,
+        "longitude": 6.1288133,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/picolas/",
       "hqCity": "Herzogenrath-Kohlscheid",
@@ -19385,7 +19385,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "pixel-photonics",
@@ -20471,19 +20471,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Herzogenrath",
+          "street": "Alte Würselener Str. 13",
+          "postalCode": "52080",
+          "city": "Aachen",
           "country": "Germany",
-          "bundesland": "NW",
-          "latitude": 50.868454,
-          "longitude": 6.095051
+          "bundesland": null,
+          "latitude": 50.8018766,
+          "longitude": 6.1507363999999995
         }
       ],
       "pin": {
-        "latitude": 50.868454,
-        "longitude": 6.095051,
-        "source": "hq"
+        "latitude": 50.8018766,
+        "longitude": 6.1507363999999995,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/pulsar-photonics/",
       "hqCity": "Herzogenrath",
@@ -20491,7 +20491,7 @@
         "htgf"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "purenum",
@@ -21718,19 +21718,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Eggenstein-Leopoldshafen",
+          "street": "Rintheimer Str. 23",
+          "postalCode": "76131",
+          "city": "Karlsruhe",
           "country": "Germany",
-          "bundesland": "BW",
-          "latitude": 49.088332,
-          "longitude": 8.400311
+          "bundesland": null,
+          "latitude": 49.0112841,
+          "longitude": 8.426971199999999
         }
       ],
       "pin": {
-        "latitude": 49.088332,
-        "longitude": 8.400311,
-        "source": "hq"
+        "latitude": 49.0112841,
+        "longitude": 8.426971199999999,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/rement/",
       "hqCity": "Eggenstein-Leopoldshafen",
@@ -21739,7 +21739,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "remind-me",
@@ -22086,19 +22086,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Bonn",
+          "street": "Jean-Dohle-Straße 14",
+          "postalCode": "53721",
+          "city": "Siegburg",
           "country": "Germany",
-          "bundesland": "NW",
-          "latitude": 50.735262,
-          "longitude": 7.102463
+          "bundesland": null,
+          "latitude": 50.8123571,
+          "longitude": 7.2077393999999995
         }
       ],
       "pin": {
-        "latitude": 50.735262,
-        "longitude": 7.102463,
-        "source": "hq"
+        "latitude": 50.8123571,
+        "longitude": 7.2077393999999995,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/rigontec/",
       "hqCity": "Bonn",
@@ -22106,7 +22106,7 @@
         "htgf"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "rimasys-2",
@@ -22727,19 +22727,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Braunschweig",
+          "street": "Feodor-Lynen-Straße 31",
+          "postalCode": "30625",
+          "city": "Hannover",
           "country": "Germany",
-          "bundesland": "NI",
-          "latitude": 52.264658,
-          "longitude": 10.523607
+          "bundesland": null,
+          "latitude": 52.389442499999994,
+          "longitude": 9.7976751
         }
       ],
       "pin": {
-        "latitude": 52.264658,
-        "longitude": 10.523607,
-        "source": "hq"
+        "latitude": 52.389442499999994,
+        "longitude": 9.7976751,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/senostic/",
       "hqCity": "Braunschweig",
@@ -22747,7 +22747,7 @@
         "htgf"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "seqana",
@@ -23260,19 +23260,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Thüringen",
+          "street": "Moritz-von-Rohr-Straße 1A",
+          "postalCode": "07745",
+          "city": "Jena",
           "country": "Germany",
-          "bundesland": "TH",
-          "latitude": 51.209426,
-          "longitude": 10.458904
+          "bundesland": null,
+          "latitude": 50.919645499999994,
+          "longitude": 11.5714297
         }
       ],
       "pin": {
-        "latitude": 51.209426,
-        "longitude": 10.458904,
-        "source": "hq"
+        "latitude": 50.919645499999994,
+        "longitude": 11.5714297,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/sioptica/",
       "hqCity": "Thüringen",
@@ -23280,7 +23280,7 @@
         "htgf"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "sirion",
@@ -23309,19 +23309,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Planegg Martinsried",
+          "street": "Am Haag 6",
+          "postalCode": "82166",
+          "city": "Gräfelfing",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 48.102474,
-          "longitude": 11.425008
+          "bundesland": null,
+          "latitude": 48.1242977,
+          "longitude": 11.448680099999999
         }
       ],
       "pin": {
-        "latitude": 48.102474,
-        "longitude": 11.425008,
-        "source": "hq"
+        "latitude": 48.1242977,
+        "longitude": 11.448680099999999,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/sirion/",
       "hqCity": "Planegg Martinsried",
@@ -23329,7 +23329,7 @@
         "htgf"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "skinuvita",
@@ -23986,19 +23986,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Stuttgart",
+          "street": "Ginsterweg 7",
+          "postalCode": "70794",
+          "city": "Filderstadt",
           "country": "Germany",
-          "bundesland": "BW",
-          "latitude": 48.778449,
-          "longitude": 9.180013
+          "bundesland": null,
+          "latitude": 48.6583778,
+          "longitude": 9.2176045
         }
       ],
       "pin": {
-        "latitude": 48.778449,
-        "longitude": 9.180013,
-        "source": "hq"
+        "latitude": 48.6583778,
+        "longitude": 9.2176045,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/spacegoats-2/",
       "hqCity": "Stuttgart",
@@ -24007,7 +24007,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "spherity-2",
@@ -24047,19 +24047,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Berlin",
+          "street": "Emil-Figge-Straße 80",
+          "postalCode": "44227",
+          "city": "Dortmund",
           "country": "Germany",
-          "bundesland": "BE",
-          "latitude": 52.517389,
-          "longitude": 13.395131
+          "bundesland": null,
+          "latitude": 51.4927808,
+          "longitude": 7.4048482
         }
       ],
       "pin": {
-        "latitude": 52.517389,
-        "longitude": 13.395131,
-        "source": "hq"
+        "latitude": 51.4927808,
+        "longitude": 7.4048482,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/spherity-2/",
       "hqCity": "Berlin",
@@ -24068,7 +24068,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "spoks",
@@ -24426,19 +24426,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Bayern",
+          "street": "August-Kühn-Straße 11",
+          "postalCode": "80339",
+          "city": "München",
           "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 47.794486,
-          "longitude": 12.533646
+          "bundesland": null,
+          "latitude": 48.1285173,
+          "longitude": 11.544225599999999
         }
       ],
       "pin": {
-        "latitude": 47.794486,
-        "longitude": 12.533646,
-        "source": "hq"
+        "latitude": 48.1285173,
+        "longitude": 11.544225599999999,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/storybox-2/",
       "hqCity": "Bayern",
@@ -24447,7 +24447,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "sunhill-technologies-gmbh-exit-2",
@@ -26170,19 +26170,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Mannheim",
+          "street": "Aussiedlerhof 5",
+          "postalCode": "69198",
+          "city": "Schriesheim",
           "country": "Germany",
           "bundesland": null,
-          "latitude": 49.489291,
-          "longitude": 8.46731
+          "latitude": 49.463555,
+          "longitude": 8.652042
         }
       ],
       "pin": {
-        "latitude": 49.489291,
-        "longitude": 8.46731,
-        "source": "hq"
+        "latitude": 49.463555,
+        "longitude": 8.652042,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/transduodenal/",
       "hqCity": "Mannheim",
@@ -26191,7 +26191,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "trim-tx",

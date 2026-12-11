@@ -1138,7 +1138,12 @@ def name_relates(company_name: str, hit: dict) -> bool:
     return any(f" {token} " in padded for token in short)
 
 
-def apply_street(company: dict, street: str, postal: str, point: dict) -> None:
+def apply_street(company: dict, street: str, postal: str, point: dict, address_city: str | None = None) -> None:
+    """Pin a full address. hqCity stays the Hauptsitz name from HTGF.
+
+    address_city is the town on the postal address when that town is not the
+    Hauptsitz name, for example Schriesheim while Hauptsitz stays Mannheim.
+    """
     company["streetMissing"] = False
     company["pin"] = {
         "latitude": point["latitude"],
@@ -1150,11 +1155,13 @@ def apply_street(company: dict, street: str, postal: str, point: dict) -> None:
     if hq is None:
         hq = {"role": "hq"}
         offices.insert(0, hq)
+    locality = address_city or company.get("hqCity")
+    same_place = address_city is None or cities_match(company.get("hqCity"), address_city)
     hq["street"] = street
     hq["postalCode"] = postal
-    hq["city"] = company.get("hqCity")
+    hq["city"] = locality
     hq["country"] = "Germany"
-    hq["bundesland"] = company.get("bundesland") if company.get("bundesland") not in (None, "INT") else None
+    hq["bundesland"] = company.get("bundesland") if same_place and company.get("bundesland") not in (None, "INT") else None
     hq["latitude"] = point["latitude"]
     hq["longitude"] = point["longitude"]
     company["offices"] = offices

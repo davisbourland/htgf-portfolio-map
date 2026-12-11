@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Fill missing streets from a Google Maps search of name plus Hauptsitz city.
 
-A result is kept when it is a full postal address inside that Hauptsitz city,
-including a borough of that city. The place name does not have to match.
-A hit in a different city is not used. The Hauptsitz city itself is not changed.
-Companies with no in-city address stay on the city pin.
+A full postal address inside the Hauptsitz city is kept, including a borough
+of that city, even when the place name differs. A full address in another town
+is also kept when Maps names that company: the pin uses that town, and the
+Hauptsitz name from HTGF stays as the headquarters category. A hit that names
+a different business is not used.
 """
 
 from __future__ import annotations
@@ -207,6 +208,34 @@ def choose_place(refresh, company_name: str, hq_city: str, places: list[dict]) -
     return candidates[0] if candidates else None
 
 
+def place_locality(place: dict) -> str | None:
+    city = (place.get("city") or "").strip()
+    if city:
+        return city
+    district = (place.get("district") or "").strip()
+    postal = place.get("postal") or ""
+    if district == "Oststadt" and postal == "76131":
+        return "Karlsruhe"
+    if district == "Hombruch" and postal == "44227":
+        return "Dortmund"
+    return district or None
+
+
+def choose_named_elsewhere(refresh, company_name: str, hq_city: str, places: list[dict]) -> dict | None:
+    """A full address that names the company, outside the Hauptsitz city."""
+    for place in places:
+        if inside_hauptsitz(refresh, hq_city, place):
+            continue
+        if not has_house_number(place.get("street") or "") or place.get("latitude") is None or not place.get("postal"):
+            continue
+        if not names_align(refresh, company_name, place["name"]):
+            continue
+        if not place_locality(place):
+            continue
+        return place
+    return None
+
+
 def load_cache() -> dict:
     if CACHE.exists():
         return json.loads(CACHE.read_text())
@@ -245,6 +274,8 @@ def main() -> None:
         cached = cache.get(query)
         if cached is not None and cached.get("places") is not None:
             chosen = choose_place(refresh, company["name"], company["hqCity"], cached["places"])
+            if chosen is None:
+                chosen = choose_named_elsewhere(refresh, company["name"], company["hqCity"], cached["places"])
             cached["chosen"] = chosen
             cache[query] = cached
         elif cached is None:
@@ -260,6 +291,8 @@ def main() -> None:
             if places is None:
                 places = []
             chosen = choose_place(refresh, company["name"], company["hqCity"], places)
+            if chosen is None:
+                chosen = choose_named_elsewhere(refresh, company["name"], company["hqCity"], places)
             cache[query] = {"places": places, "chosen": chosen}
             if index % 10 == 0:
                 save_cache(cache)
@@ -267,13 +300,16 @@ def main() -> None:
         else:
             chosen = cached.get("chosen")
         if chosen:
+            address_city = None if inside_hauptsitz(refresh, company["hqCity"], chosen) else place_locality(chosen)
             refresh.apply_street(
                 company,
                 chosen["street"],
                 chosen["postal"],
                 {"latitude": chosen["latitude"], "longitude": chosen["longitude"]},
+                address_city=address_city,
             )
-            print(f"pin {company['name']}: {chosen['street']}, {chosen['postal']} {company['hqCity']} ({chosen['name']})", flush=True)
+            where = address_city or company["hqCity"]
+            print(f"pin {company['name']}: {chosen['street']}, {chosen['postal']} {where} ({chosen['name']})", flush=True)
         if index % 25 == 0:
             checkpoint()
             print(f"maps {index}/{len(targets)}", flush=True)
