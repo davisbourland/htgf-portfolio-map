@@ -2056,7 +2056,7 @@
         "Cardiac Devices"
       ],
       "stage": null,
-      "bundesland": null,
+      "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
       "shortDescription": {
@@ -2074,10 +2074,10 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": null,
-          "country": null,
+          "street": "12220 World Trade Dr #100",
+          "postalCode": "92128",
+          "city": "San Diego",
+          "country": "United States",
           "bundesland": null,
           "latitude": null,
           "longitude": null
@@ -2095,13 +2095,14 @@
       ],
       "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/arga-medtech/",
-      "hqCity": null,
+      "hqCity": "San Diego",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "arioso-systems",
@@ -5689,7 +5690,7 @@
         "R&D Tools"
       ],
       "stage": null,
-      "bundesland": null,
+      "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2022,
       "shortDescription": {
@@ -5707,10 +5708,10 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": null,
-          "country": null,
+          "street": "Höschgasse 83",
+          "postalCode": "8008",
+          "city": "Zürich",
+          "country": "Switzerland",
           "bundesland": null,
           "latitude": null,
           "longitude": null
@@ -5718,13 +5719,14 @@
       ],
       "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/covalo/",
-      "hqCity": null,
+      "hqCity": "Zürich",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "crealytics",
@@ -20552,7 +20554,7 @@
         "Cyber Security"
       ],
       "stage": null,
-      "bundesland": null,
+      "bundesland": "INT",
       "foundedYear": 2017,
       "investedSince": 2020,
       "shortDescription": {
@@ -20586,10 +20588,10 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": null,
-          "country": null,
+          "street": "Rautistrasse 33",
+          "postalCode": "8047",
+          "city": "Zürich",
+          "country": "Switzerland",
           "bundesland": null,
           "latitude": null,
           "longitude": null
@@ -20607,13 +20609,14 @@
       ],
       "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/pxl-vision/",
-      "hqCity": null,
+      "hqCity": "Zürich",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "qnami-2",
@@ -20625,7 +20628,7 @@
         "Quantum"
       ],
       "stage": null,
-      "bundesland": null,
+      "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2019,
       "shortDescription": {
@@ -20647,10 +20650,10 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": null,
-          "country": null,
+          "street": "Hofackerstrasse 40B",
+          "postalCode": "4132",
+          "city": "Muttenz",
+          "country": "Switzerland",
           "bundesland": null,
           "latitude": null,
           "longitude": null
@@ -20658,13 +20661,14 @@
       ],
       "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/qnami-2/",
-      "hqCity": null,
+      "hqCity": "Muttenz",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "qphox",
