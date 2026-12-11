@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Fill missing streets from a Google Maps search of name plus Hauptsitz city.
 
-A result is kept only when Maps names the company and the hit is a full
-postal address inside that Hauptsitz city. The city itself is not changed.
-Companies with no matching address stay on the city pin.
+A result is kept when it is a full postal address inside that Hauptsitz city,
+including a borough of that city. The place name does not have to match.
+A hit in a different city is not used. The Hauptsitz city itself is not changed.
+Companies with no in-city address stay on the city pin.
 """
 
 from __future__ import annotations
@@ -155,17 +156,55 @@ def fetch_maps(query: str):
     return json.loads(raw)
 
 
+# District names Maps uses without repeating the Hauptsitz city.
+BOROUGHS = {
+    "hamburg": {"eimsbuttel", "altona", "wandsbek", "harburg"},
+    "koln": {"ehrenfeld"},
+    "heidelberg": {"bergheim"},
+    "dresden": {"neustadt"},
+    "karlsruhe": {"oststadt"},
+    "leipzig": {"plagwitz"},
+    "augsburg": {"hammerschmiede"},
+    "dortmund": {"hombruch"},
+}
+
+
+def has_house_number(street: str) -> bool:
+    return bool(re.search(r"[A-Za-zÄÖÜäöüß]", street or "") and re.search(r"(?:^|\s)\d", street or ""))
+
+
+def same_city(refresh, hq_city: str, other: str | None) -> bool:
+    if refresh.cities_match(hq_city, other):
+        return True
+    left = re.sub(r"\ba\b", "am", refresh.fold_place((hq_city or "").split(",")[0]))
+    right = re.sub(r"\ba\b", "am", refresh.fold_place(other or ""))
+    if not left or not right:
+        return False
+    return left == right or left.startswith(right + " ") or right.startswith(left + " ")
+
+
+def inside_hauptsitz(refresh, hq_city: str, place: dict) -> bool:
+    if same_city(refresh, hq_city, place.get("city")) or same_city(refresh, hq_city, place.get("district")):
+        return True
+    city = refresh.fold_place((hq_city or "").split(",")[0])
+    district = refresh.fold_place(place.get("district") or "")
+    return district in BOROUGHS.get(city, set())
+
+
 def choose_place(refresh, company_name: str, hq_city: str, places: list[dict]) -> dict | None:
-    for place in places:
-        locality_ok = refresh.cities_match(hq_city, place.get("city")) or refresh.cities_match(hq_city, place.get("district"))
-        if not locality_ok:
-            continue
-        if not names_align(refresh, company_name, place["name"]):
-            continue
-        if place.get("latitude") is None:
-            continue
-        return place
-    return None
+    """Keep a full in-city address. Prefer a matching place name when one exists."""
+    candidates = [
+        place
+        for place in places
+        if inside_hauptsitz(refresh, hq_city, place)
+        and has_house_number(place.get("street") or "")
+        and place.get("latitude") is not None
+        and place.get("postal")
+    ]
+    for place in candidates:
+        if names_align(refresh, company_name, place["name"]):
+            return place
+    return candidates[0] if candidates else None
 
 
 def load_cache() -> dict:
