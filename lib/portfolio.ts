@@ -63,6 +63,8 @@ export type Company = {
   name: string;
   status: CompanyStatus;
   sectors: string[];
+  sectorGuessed: boolean;
+  streetMissing: boolean;
   stage: string | null;
   bundesland: string | null;
   foundedYear: number | null;

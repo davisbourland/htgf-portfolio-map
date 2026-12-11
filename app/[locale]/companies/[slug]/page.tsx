@@ -66,6 +66,7 @@ export default async function CompanyPage({ params }: CompanyPageProps) {
         <p className="mt-6 text-sm text-ink/80 dark:text-fond/80">
           <span className="font-heading">{t("sectors")}: </span>
           {company.sectors.join(", ")}
+          {company.sectorGuessed ? ` (${t("sectorGuess")})` : ""}
         </p>
       ) : null}
 

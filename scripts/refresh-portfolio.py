@@ -969,6 +969,335 @@ def geocode_place(city: str | None, street: str | None, postal: str | None, bund
     return None
 
 
+SECTOR_HEADERS = [
+    "Agritech & Food",
+    "Chemistry & Industrial Biotech",
+    "Climate Tech",
+    "Deep Tech",
+    "Diagnostics & R&D Tools",
+    "Digital Health",
+    "Digital Tech",
+    "Industrial Tech",
+    "MedTech",
+    "Pharmaceuticals",
+]
+
+SECTOR_KEYWORDS = [
+    ("MedTech", ["medtech", "medizinprodukt", "medical device", "implant", "chirurg", "katheter", "endoproth", "medizintechnik"]),
+    ("Pharmaceuticals", ["pharma", "wirkstoff", "antibody", "antikorper", "impfstoff", "vakzin", "klinisch", "onkolog", "therapeut"]),
+    ("Diagnostics & R&D Tools", ["diagnos", "assay", "biomarker", "in vitro"]),
+    ("Agritech & Food", ["agri", "landwirtschaft", "saatgut", "veterin", "nutztier", "fur tiere", "tiernahrung", "foodtech"]),
+    ("Climate Tech", ["climate", "klima", "energie", "batterie", "solar", "wasserstoff", "erneuerbar", "photovolta", "hydrogen"]),
+    ("Deep Tech", ["quantum", "quanten", "photonik", "photonic", "halbleiter", "semiconductor", "laser"]),
+    ("Chemistry & Industrial Biotech", ["enzym", "polymer", "fermentation", "biotechnolog", "chemie"]),
+    ("Industrial Tech", ["industrie", "industrial", "fertigung", "manufactur", "robot", "automatis", "werkstoff"]),
+    ("Digital Health", ["digital health", "e-health", "telemedizin", "gesundheitsapp"]),
+    ("Digital Tech", ["software", "saas", "plattform", "platform", "fintech", "cyber", "cloud", "marketplace", "blockchain"]),
+]
+
+
+def guess_sector(text: str) -> str:
+    folded = f" {fold_place(text)} "
+    best = "Digital Tech"
+    best_score = 0
+    for header, words in SECTOR_KEYWORDS:
+        score = 0
+        for word in words:
+            token = fold_place(word)
+            if not token:
+                continue
+            if len(token) <= 4:
+                hit = f" {token} " in folded
+            else:
+                hit = token in folded
+            if hit:
+                score += 1
+        if score > best_score:
+            best = header
+            best_score = score
+    return best
+
+
+def cities_match(hq_city: str | None, other: str | None) -> bool:
+    if not hq_city or not other:
+        return False
+    left = fold_place(hq_city.split(",")[0])
+    right = fold_place(other.split(",")[0])
+    if not left or not right:
+        return False
+    return left == right or left.startswith(right + " ") or right.startswith(left + " ")
+
+
+def full_postal(office: dict, hq_city: str | None) -> tuple[str, str] | None:
+    street = re.sub(r"\s+", " ", (office.get("street") or ""))
+    street = re.split(r",|\(|\b(?:floor|etage|stock|og)\b", street, maxsplit=1, flags=re.I)[0].strip(" ,")
+    postal = re.sub(r"\s+", "", str(office.get("postalCode") or ""))
+    city = office.get("city") or ""
+    if not street or not re.search(r"\d", street):
+        return None
+    if re.search(r"\b(postfach|p\.?\s*o\.?\s*box)\b", street, re.I):
+        return None
+    if not re.fullmatch(r"\d{4,5}", postal):
+        return None
+    if not cities_match(hq_city, city):
+        return None
+    return street, postal
+
+
+def hit_inside_city(hit: dict | None, hq_city: str | None) -> bool:
+    point = point_from_hit(hit)
+    if not hit or not point or not in_germany(point) or not hq_city:
+        return False
+    address = hit.get("address") or {}
+    kind = point.get("kind") or ""
+    has_street = bool(address.get("road") or address.get("house_number") or address.get("pedestrian"))
+    if kind in {"city", "administrative", "state", "county"} and not has_street:
+        return False
+    if city_matches(hq_city, point):
+        return True
+    query = fold_place(hq_city.split(",")[0])
+    for key in ("city", "town", "village", "municipality", "suburb", "borough", "city_district"):
+        if place_aligns(query, address.get(key) or ""):
+            return True
+    return False
+
+
+def street_from_hit(hit: dict | None, hq_city: str | None) -> tuple[str, str, dict] | None:
+    if not hit_inside_city(hit, hq_city):
+        return None
+    address = hit.get("address") or {}
+    road = address.get("road") or address.get("pedestrian") or address.get("footway") or address.get("residential")
+    number = address.get("house_number")
+    postal = re.sub(r"\s+", "", str(address.get("postcode") or ""))
+    if not road or not number or not re.fullmatch(r"\d{4,5}", postal):
+        return None
+    point = point_from_hit(hit)
+    if not point:
+        return None
+    return f"{road} {number}", postal, point
+
+
+def geocode_full_address(street: str, postal: str, hq_city: str) -> dict | None:
+    city = hq_city.split(",")[0].strip()
+    expanded = re.sub(r"str\.", "straße", street, flags=re.I)
+    queries = [
+        f"{expanded}, {postal} {city}, Germany",
+        f"{expanded}, {postal} {city}, Deutschland",
+    ]
+    if expanded != street:
+        queries.append(f"{street}, {postal} {city}, Germany")
+    for query in queries:
+        hit = nominatim(query)
+        if hit_inside_city(hit, hq_city):
+            return point_from_hit(hit)
+    return None
+
+
+def nominatim_many(query: str) -> list[dict]:
+    cache_path = CACHE / "geocode-many.json"
+    cache = {}
+    if cache_path.exists():
+        cache = json.loads(cache_path.read_text())
+    if query in cache:
+        return cache[query]
+    params = urllib.parse.urlencode(
+        {
+            "format": "jsonv2",
+            "limit": 5,
+            "addressdetails": 1,
+            "countrycodes": "de",
+            "q": query,
+        }
+    )
+    time.sleep(1.1)
+    try:
+        raw = fetch_text(
+            f"{NOMINATIM}?{params}",
+            headers={"User-Agent": UA_HTGF, "Accept-Language": "de"},
+            timeout=20,
+        )
+        parsed = json.loads(raw)
+        hits = [hit for hit in parsed if isinstance(hit, dict)]
+    except Exception as error:  # noqa: BLE001
+        print(f"geocode fail {query}: {error}")
+        return []
+    cache[query] = hits
+    cache_path.write_text(json.dumps(cache))
+    return hits
+
+
+def name_relates(company_name: str, hit: dict) -> bool:
+    blob = fold_place(f"{hit.get('name') or ''} {hit.get('display_name') or ''}")
+    padded = f" {blob} "
+    skip = {"gmbh", "ag", "ug", "the", "und", "fuer", "fur", "group", "holding", "labs", "lab"}
+    tokens = [token for token in re.split(r"[^a-z0-9]+", fold_place(company_name)) if token and token not in skip]
+    long = [token for token in tokens if len(token) >= 5]
+    if long:
+        return any(token in blob for token in long)
+    short = [token for token in tokens if len(token) >= 3]
+    return any(f" {token} " in padded for token in short)
+
+
+def apply_street(company: dict, street: str, postal: str, point: dict) -> None:
+    company["streetMissing"] = False
+    company["pin"] = {
+        "latitude": point["latitude"],
+        "longitude": point["longitude"],
+        "source": "street",
+    }
+    offices = list(company.get("offices") or [])
+    hq = next((office for office in offices if office.get("role") == "hq"), None)
+    if hq is None:
+        hq = {"role": "hq"}
+        offices.insert(0, hq)
+    hq["street"] = street
+    hq["postalCode"] = postal
+    hq["city"] = company.get("hqCity")
+    hq["country"] = "Germany"
+    hq["bundesland"] = company.get("bundesland") if company.get("bundesland") not in (None, "INT") else None
+    hq["latitude"] = point["latitude"]
+    hq["longitude"] = point["longitude"]
+    company["offices"] = offices
+
+
+def fill_missing_streets(companies: list[dict], checkpoint=None) -> None:
+    """Look again for a full postal address inside the unchanged Hauptsitz city."""
+    for index, company in enumerate(companies, start=1):
+        hq_city = company.get("hqCity")
+        if not hq_city or company.get("bundesland") == "INT" or not company.get("pin"):
+            continue
+        pin = company.get("pin") or {}
+        if not company.get("streetMissing") and pin.get("source") != "street":
+            hq = next((office for office in company.get("offices") or [] if office.get("role") == "hq"), {})
+            street = hq.get("street")
+            postal = re.sub(r"\s+", "", str(hq.get("postalCode") or ""))
+            if street and re.fullmatch(r"\d{4,5}", postal):
+                point = geocode_full_address(street, postal, hq_city)
+                if point and in_germany(point):
+                    apply_street(company, re.sub(r"str\.", "straße", street, flags=re.I), postal, point)
+            continue
+        if not company.get("streetMissing"):
+            continue
+        city = hq_city.split(",")[0].strip()
+        found = None
+        hits = nominatim_many(f"{company['name']}, {city}, Germany")
+        for hit in hits:
+            parsed = street_from_hit(hit, hq_city)
+            if parsed and name_relates(company["name"], hit):
+                found = parsed
+                break
+        if found is None and not hits:
+            for hit in nominatim_many(f"{company['name']} {city}"):
+                parsed = street_from_hit(hit, hq_city)
+                if parsed and name_relates(company["name"], hit):
+                    found = parsed
+                    break
+        if found:
+            street, postal, point = found
+            apply_street(company, street, postal, point)
+            print(f"street {company['name']}: {street}, {postal} {city}", flush=True)
+        if index % 20 == 0 and checkpoint:
+            checkpoint()
+            print(f"streets {index}/{len(companies)}", flush=True)
+
+
+def apply_public_fields(companies: list[dict], sites: dict[str, dict], lookup_missing: bool = True, checkpoint=None) -> None:
+    """Company sites fill public fields. Hauptsitz city is never replaced."""
+    for index, company in enumerate(companies, start=1):
+        site = sites.get(company["slug"]) or {}
+        company["foundedYear"] = site.get("foundedYear")
+        company["stage"] = site.get("stage")
+        names = site.get("management") or []
+        company["management"] = [{"name": name} for name in names if name]
+        description = site.get("description")
+        if description:
+            company["longDescription"]["en"] = description
+            if not (company["longDescription"].get("de") or "").strip():
+                company["longDescription"]["de"] = description
+        if company.get("sectorGuessed"):
+            pass
+        elif company.get("sectors"):
+            company["sectorGuessed"] = False
+        else:
+            blob = " ".join(
+                [
+                    (company.get("shortDescription") or {}).get("de") or "",
+                    (company.get("shortDescription") or {}).get("en") or "",
+                    (company.get("longDescription") or {}).get("de") or "",
+                    (company.get("longDescription") or {}).get("en") or "",
+                ]
+            )
+            company["sectors"] = [guess_sector(blob)]
+            company["sectorGuessed"] = True
+        company["logoMissing"] = not bool(company.get("logoUrl"))
+
+        hq_city = company.get("hqCity")
+        chosen = None
+        for office in (company.get("offices") or []) + (site.get("offices") or []):
+            parsed = full_postal(office, hq_city)
+            if parsed:
+                chosen = parsed
+                break
+        if chosen is None and lookup_missing and hq_city and company.get("bundesland") != "INT":
+            hit = nominatim(f"{company['name']}, {hq_city.split(',')[0].strip()}, Germany")
+            found = street_from_hit(hit, hq_city)
+            if found:
+                street, postal, point = found
+                chosen = (street, postal)
+                company["_street_point"] = point
+        street_point = company.pop("_street_point", None)
+        if chosen and street_point is None:
+            street_point = geocode_full_address(chosen[0], chosen[1], hq_city or "")
+        offices = [office for office in (company.get("offices") or []) if office.get("role") != "hq"]
+        if chosen and hq_city:
+            company["streetMissing"] = False
+            pin = None
+            if street_point and in_germany(street_point):
+                pin = {
+                    "latitude": street_point["latitude"],
+                    "longitude": street_point["longitude"],
+                    "source": "street",
+                }
+                company["pin"] = pin
+            elif company.get("bundesland") == "INT":
+                company["pin"] = None
+            offices.insert(
+                0,
+                {
+                    "role": "hq",
+                    "street": chosen[0],
+                    "postalCode": chosen[1],
+                    "city": hq_city,
+                    "country": "Germany" if company.get("pin") else None,
+                    "bundesland": company.get("bundesland") if company.get("bundesland") not in (None, "INT") else None,
+                    "latitude": (company.get("pin") or {}).get("latitude"),
+                    "longitude": (company.get("pin") or {}).get("longitude"),
+                },
+            )
+        else:
+            company["streetMissing"] = True
+            if company.get("bundesland") == "INT":
+                company["pin"] = None
+            offices.insert(
+                0,
+                {
+                    "role": "hq",
+                    "street": None,
+                    "postalCode": None,
+                    "city": hq_city,
+                    "country": "Germany" if company.get("pin") and company.get("bundesland") != "INT" else None,
+                    "bundesland": company.get("bundesland") if company.get("pin") and company.get("bundesland") not in (None, "INT") else None,
+                    "latitude": (company.get("pin") or {}).get("latitude") if company.get("bundesland") != "INT" else None,
+                    "longitude": (company.get("pin") or {}).get("longitude") if company.get("bundesland") != "INT" else None,
+                },
+            )
+        company["offices"] = offices
+        if index % 25 == 0:
+            print(f"enrich {index}/{len(companies)}", flush=True)
+            if checkpoint:
+                checkpoint()
+
+
 def office_record(raw: dict, point: dict | None, role: str, bundesland: str | None) -> dict:
     return {
         "role": role,
@@ -1059,8 +1388,7 @@ def build() -> None:
             continue
         if "pdf" not in match["sources"]:
             match["sources"].append("pdf")
-        if row["foundedYear"] and not match["foundedYear"]:
-            match["foundedYear"] = row["foundedYear"]
+        # The PDF does not supply the founding year. Only a company site that states one does.
         if blurb:
             if not match["shortDescription"]["en"]:
                 match["shortDescription"]["en"] = blurb
@@ -1136,6 +1464,10 @@ def build() -> None:
         lng = override.get("longitude")
         if isinstance(lat, (int, float)) and isinstance(lng, (int, float)):
             company["pin"] = {"latitude": float(lat), "longitude": float(lng), "source": "override"}
+
+    # Company sites fill year, stage, management, and description.
+    # Hauptsitz city is already set and is not replaced here.
+    apply_public_fields(companies, sites, lookup_missing=True)
 
     # Photos are omitted. HTGF publishes investment-manager portraits and a few
     # team pictures, not a management photo for every company.

@@ -81,6 +81,7 @@
     "stage": "Phase",
     "status": "Status",
     "sectors": "Sektoren",
+    "sectorGuess": "geschätzt",
     "notFound": "Dieses Unternehmen ist nicht im Portfolio."
   },
   "Footer": {

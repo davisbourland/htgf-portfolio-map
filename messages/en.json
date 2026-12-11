@@ -81,6 +81,7 @@
     "stage": "Stage",
     "status": "Status",
     "sectors": "Sectors",
+    "sectorGuess": "guessed",
     "notFound": "This company is not in the portfolio."
   },
   "Footer": {
