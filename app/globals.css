@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-fond: #f0eeeb;
+  --color-ink: #221f19;
+  --color-berry: #fa6446;
+  --color-mint: #64c2c8;
+  --color-lime: #d9d464;
+  --color-brand-50: #f0eeeb;
+  --color-brand-100: #f7f6f5;
+  --color-brand-200: #d9d4cc;
+  --color-brand-300: #d9d4cc;
+  --color-brand-400: #fa6446;
+  --color-brand-500: #fa6446;
+  --color-brand-600: #f5653f;
+  --color-brand-700: #221f19;
+  --color-brand-800: #221f19;
+  --color-brand-900: #221f19;
+  --color-brand-950: #221f19;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "League Spartan", "Avenir Next", "Century Gothic", sans-serif;
+}
+
+html {
+  background: var(--color-fond);
+  color: var(--color-ink);
+}
+
+html.dark {
+  background: var(--color-ink);
+  color: var(--color-fond);
+}
+
+body {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  background: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+.font-heading {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.maplibregl-map,
+.maplibregl-canvas {
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.dark .htgf-map-basemap {
+  filter: brightness(0.72) contrast(1.08) saturate(0.72);
+}
+
+.htgf-map-basemap .maplibregl-ctrl-group {
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid #d9d4cc;
+  box-shadow: none;
+}
+
+.dark .htgf-map-basemap .maplibregl-ctrl-group {
+  border-color: #221f19;
+  background: #f0eeeb;
+}

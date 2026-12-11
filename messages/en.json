@@ -1,0 +1,89 @@
+{
+  "Nav": {
+    "language": "Language",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme"
+  },
+  "MapPage": {
+    "title": "HTGF Portfolio",
+    "description": "The High-Tech Gründerfonds portfolio on a map of Germany.",
+    "results": "{count} companies",
+    "noResults": "No companies match these filters.",
+    "noMapPoints": "None of the matching companies have coordinates on the map.",
+    "viewProfile": "View company",
+    "pinCount": "{count} pins",
+    "chooseCompany": "Select one",
+    "filters": "Filters",
+    "closeFilters": "Close filters",
+    "showAllPins": "Show all pins",
+    "searchPlaceholder": "Search companies",
+    "searchButton": "Search",
+    "resetButton": "Clear filters",
+    "status": "Status",
+    "sector": "Sector",
+    "allSectors": "All sectors",
+    "sectorsSelected": "{count} sectors",
+    "clearSectors": "Remove all",
+    "sectorMatchAny": "Any",
+    "sectorMatchAll": "All",
+    "sectorMatchLabel": "Sectors match",
+    "stage": "Stage",
+    "allStages": "All stages",
+    "bundesland": "State",
+    "allStates": "All states",
+    "foundedFrom": "Founded from",
+    "foundedTo": "Founded to",
+    "anyYear": "Any year",
+    "loadingMap": "Loading map…"
+  },
+  "Status": {
+    "active": "Active",
+    "exited": "Exit",
+    "ipo": "IPO"
+  },
+  "Stage": {
+    "pre-seed": "Pre-Seed",
+    "seed": "Seed",
+    "series-a": "Series A",
+    "series-b": "Series B",
+    "series-c": "Series C",
+    "series-d": "Series D",
+    "series-e": "Series E",
+    "series-f": "Series F"
+  },
+  "States": {
+    "BW": "Baden-Württemberg",
+    "BY": "Bavaria",
+    "BE": "Berlin",
+    "BB": "Brandenburg",
+    "HB": "Bremen",
+    "HH": "Hamburg",
+    "HE": "Hesse",
+    "MV": "Mecklenburg-Vorpommern",
+    "NI": "Lower Saxony",
+    "NW": "North Rhine-Westphalia",
+    "RP": "Rhineland-Palatinate",
+    "SL": "Saarland",
+    "SN": "Saxony",
+    "ST": "Saxony-Anhalt",
+    "SH": "Schleswig-Holstein",
+    "TH": "Thuringia",
+    "INT": "International"
+  },
+  "CompanyPage": {
+    "back": "Back to map",
+    "about": "About the company",
+    "website": "Website",
+    "management": "Management",
+    "offices": "Offices",
+    "headquarters": "Headquarters",
+    "founded": "Founded",
+    "stage": "Stage",
+    "status": "Status",
+    "sectors": "Sectors",
+    "notFound": "This company is not in the portfolio."
+  },
+  "Footer": {
+    "note": "High-Tech Gründerfonds"
+  }
+}

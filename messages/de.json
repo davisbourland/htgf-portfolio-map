@@ -1,0 +1,89 @@
+{
+  "Nav": {
+    "language": "Sprache",
+    "themeLight": "Helles Design",
+    "themeDark": "Dunkles Design"
+  },
+  "MapPage": {
+    "title": "HTGF Portfolio",
+    "description": "Das Portfolio des High-Tech Gründerfonds auf einer Karte von Deutschland.",
+    "results": "{count} Unternehmen",
+    "noResults": "Keine Unternehmen für diese Filter.",
+    "noMapPoints": "Für diese Auswahl gibt es keine Koordinaten auf der Karte.",
+    "viewProfile": "Unternehmen ansehen",
+    "pinCount": "{count} Pins",
+    "chooseCompany": "Bitte wählen",
+    "filters": "Filter",
+    "closeFilters": "Filter schließen",
+    "showAllPins": "Alle Pins anzeigen",
+    "searchPlaceholder": "Unternehmen suchen",
+    "searchButton": "Suchen",
+    "resetButton": "Filter zurücksetzen",
+    "status": "Status",
+    "sector": "Sektor",
+    "allSectors": "Alle Sektoren",
+    "sectorsSelected": "{count} Sektoren",
+    "clearSectors": "Alle entfernen",
+    "sectorMatchAny": "Einer",
+    "sectorMatchAll": "Alle",
+    "sectorMatchLabel": "Sektoren passen",
+    "stage": "Phase",
+    "allStages": "Alle Phasen",
+    "bundesland": "Bundesland",
+    "allStates": "Alle Bundesländer",
+    "foundedFrom": "Gegründet ab",
+    "foundedTo": "Gegründet bis",
+    "anyYear": "Jedes Jahr",
+    "loadingMap": "Karte wird geladen…"
+  },
+  "Status": {
+    "active": "Aktiv",
+    "exited": "Exit",
+    "ipo": "IPO"
+  },
+  "Stage": {
+    "pre-seed": "Pre-Seed",
+    "seed": "Seed",
+    "series-a": "Series A",
+    "series-b": "Series B",
+    "series-c": "Series C",
+    "series-d": "Series D",
+    "series-e": "Series E",
+    "series-f": "Series F"
+  },
+  "States": {
+    "BW": "Baden-Württemberg",
+    "BY": "Bayern",
+    "BE": "Berlin",
+    "BB": "Brandenburg",
+    "HB": "Bremen",
+    "HH": "Hamburg",
+    "HE": "Hessen",
+    "MV": "Mecklenburg-Vorpommern",
+    "NI": "Niedersachsen",
+    "NW": "Nordrhein-Westfalen",
+    "RP": "Rheinland-Pfalz",
+    "SL": "Saarland",
+    "SN": "Sachsen",
+    "ST": "Sachsen-Anhalt",
+    "SH": "Schleswig-Holstein",
+    "TH": "Thüringen",
+    "INT": "International"
+  },
+  "CompanyPage": {
+    "back": "Zur Karte",
+    "about": "Über das Unternehmen",
+    "website": "Website",
+    "management": "Management",
+    "offices": "Standorte",
+    "headquarters": "Hauptsitz",
+    "founded": "Gegründet",
+    "stage": "Phase",
+    "status": "Status",
+    "sectors": "Sektoren",
+    "notFound": "Dieses Unternehmen ist nicht im Portfolio."
+  },
+  "Footer": {
+    "note": "High-Tech Gründerfonds"
+  }
+}
