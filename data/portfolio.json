@@ -39,16 +39,20 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "Hamburg, Germany",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "city": "Hamburg",
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/4-animals-alsterscience-gmbh/",
-      "hqCity": "Hamburg, Germany",
+      "hqCity": "Hamburg",
       "sources": [
         "htgf"
       ]
@@ -84,13 +88,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/6wunderkinder-gmbh/",
       "hqCity": "Berlin",
       "sources": [
@@ -132,13 +140,17 @@
           "street": "Charlottenstraße 4, 12th Floor",
           "postalCode": "10969",
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/7learnings/",
       "hqCity": "Berlin",
       "sources": [
@@ -224,18 +236,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Diplomvej 377",
-          "postalCode": "2800",
-          "city": "Kongens Lyngby",
+          "street": null,
+          "postalCode": null,
+          "city": "Kopenhagen",
           "country": null,
           "bundesland": null,
-          "latitude": 55.771937,
-          "longitude": 12.558666
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/abh-optics/",
-      "hqCity": "Kongens Lyngby",
+      "hqCity": "Kopenhagen",
       "sources": [
         "htgf",
         "pdf"
@@ -318,13 +330,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/adikteev/",
       "hqCity": "Berlin",
       "sources": [
@@ -356,18 +372,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "10 Sylvan Way",
-          "postalCode": "07054",
-          "city": "Parsippany, NJ",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "street": null,
+          "postalCode": null,
+          "city": "Martinsried",
+          "country": "Germany",
+          "bundesland": "BY",
+          "latitude": 48.10882,
+          "longitude": 11.450801
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 48.10882,
+        "longitude": 11.450801,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/adivo-gmbh/",
-      "hqCity": "Parsippany, NJ",
+      "hqCity": "Martinsried",
       "sources": [
         "htgf"
       ]
@@ -452,13 +472,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/adtriba/",
       "hqCity": "Hamburg",
       "sources": [
@@ -558,8 +582,8 @@
           "city": "Sheffield",
           "country": null,
           "bundesland": null,
-          "latitude": 53.378371,
-          "longitude": -1.462138
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -603,8 +627,8 @@
           "city": "Straßburg",
           "country": null,
           "bundesland": null,
-          "latitude": 48.584614,
-          "longitude": 7.750713
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -804,8 +828,8 @@
           "city": "Prilly",
           "country": null,
           "bundesland": null,
-          "latitude": 46.526688,
-          "longitude": 6.60275
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -849,13 +873,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/aignostics/",
       "hqCity": "Berlin",
       "sources": [
@@ -898,8 +926,8 @@
           "city": "Brüssel",
           "country": null,
           "bundesland": null,
-          "latitude": 50.855103,
-          "longitude": 4.351091
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -946,7 +974,7 @@
           "postalCode": "10823",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.486763,
           "longitude": 13.355594
         }
@@ -1009,13 +1037,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/akirolabs/",
       "hqCity": "Berlin",
       "sources": [
@@ -1109,8 +1141,8 @@
           "city": "Basel",
           "country": null,
           "bundesland": null,
-          "latitude": 47.558108,
-          "longitude": 7.587826
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -1528,7 +1560,7 @@
           "postalCode": "10405",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.529493,
           "longitude": 13.413028
         }
@@ -1574,8 +1606,8 @@
           "city": "Genf",
           "country": null,
           "bundesland": null,
-          "latitude": 46.201756,
-          "longitude": 6.146601
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -1617,13 +1649,13 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Brunnengasse 3\n",
-          "postalCode": "73650",
-          "city": "Winterbach",
+          "street": null,
+          "postalCode": null,
+          "city": "Esslingen",
           "country": "Germany",
           "bundesland": "BW",
-          "latitude": 48.794051,
-          "longitude": 9.46828
+          "latitude": 48.742758,
+          "longitude": 9.307168
         },
         {
           "role": "office",
@@ -1647,12 +1679,12 @@
         }
       ],
       "pin": {
-        "latitude": 48.794051,
-        "longitude": 9.46828,
+        "latitude": 48.742758,
+        "longitude": 9.307168,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/amedrix-exit/",
-      "hqCity": "Winterbach",
+      "hqCity": "Esslingen",
       "sources": [
         "htgf"
       ]
@@ -1751,22 +1783,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Türkenstraße 95",
-          "postalCode": "80799",
-          "city": "München",
+          "street": null,
+          "postalCode": null,
+          "city": "Regensburg",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 48.137108,
-          "longitude": 11.575382
+          "latitude": 49.019533,
+          "longitude": 12.097487
         }
       ],
       "pin": {
-        "latitude": 48.137108,
-        "longitude": 11.575382,
+        "latitude": 49.019533,
+        "longitude": 12.097487,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/anybill/",
-      "hqCity": "München",
+      "hqCity": "Regensburg",
       "sources": [
         "htgf",
         "pdf"
@@ -1804,13 +1836,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/applanga/",
       "hqCity": "Berlin",
       "sources": [
@@ -2041,13 +2077,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/asana-rebel/",
       "hqCity": "Berlin",
       "sources": [
@@ -2140,13 +2180,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/attenio/",
       "hqCity": "Hamburg",
       "sources": [
@@ -2246,7 +2290,7 @@
           "postalCode": "10829",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.471195,
           "longitude": 13.365663
         }
@@ -2405,7 +2449,7 @@
           "postalCode": "10587",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.521007,
           "longitude": 13.32258
         },
@@ -2520,7 +2564,7 @@
           "role": "hq",
           "street": "Ridlerstraße 39",
           "postalCode": "80339",
-          "city": "Munich",
+          "city": "München",
           "country": "Germany",
           "bundesland": "BY",
           "latitude": 48.137108,
@@ -2543,7 +2587,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/avelios-medical/",
-      "hqCity": "Munich",
+      "hqCity": "München",
       "sources": [
         "htgf",
         "pdf"
@@ -2577,13 +2621,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/babla/",
       "hqCity": "Hamburg",
       "sources": [
@@ -2638,7 +2686,7 @@
           "postalCode": "10117",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.530281,
           "longitude": 13.385162
         }
@@ -2841,7 +2889,7 @@
           "postalCode": "10115",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.53412,
           "longitude": 13.370419
         }
@@ -2886,7 +2934,7 @@
           "postalCode": "21073",
           "city": "Hamburg",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "HH",
           "latitude": 53.46255,
           "longitude": 9.96947
         }
@@ -3036,8 +3084,8 @@
           "city": "Roskilde, Denmark",
           "country": null,
           "bundesland": null,
-          "latitude": 55.646819,
-          "longitude": 12.140695
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -3291,8 +3339,8 @@
           "city": "Dübendorf",
           "country": null,
           "bundesland": null,
-          "latitude": 47.395413,
-          "longitude": 8.639921
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -3385,8 +3433,8 @@
           "city": "Caparica",
           "country": null,
           "bundesland": null,
-          "latitude": 38.662992,
-          "longitude": -9.198933
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -3479,7 +3527,7 @@
           "postalCode": "10117",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.512819,
           "longitude": 13.397144
         }
@@ -3530,7 +3578,7 @@
           "postalCode": "10249",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.525251,
           "longitude": 13.420834
         }
@@ -3881,13 +3929,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ceregate/",
       "hqCity": "Hamburg",
       "sources": [
@@ -4028,8 +4080,8 @@
           "city": "Joensuu",
           "country": null,
           "bundesland": null,
-          "latitude": 62.600093,
-          "longitude": 29.777073
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -4176,8 +4228,8 @@
           "city": "International",
           "country": null,
           "bundesland": null,
-          "latitude": 32.777809,
-          "longitude": 35.009851
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -4268,13 +4320,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/cloudplan-2/",
       "hqCity": "Hamburg",
       "sources": [
@@ -4316,7 +4372,7 @@
           "postalCode": "10119",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.52809,
           "longitude": 13.413207
         }
@@ -4516,8 +4572,8 @@
           "city": "Wien",
           "country": null,
           "bundesland": null,
-          "latitude": 44.901956,
-          "longitude": -90.025031
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -4556,22 +4612,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Tempowerkring 1 \n\n",
-          "postalCode": "21079",
-          "city": "Hamburg",
+          "street": null,
+          "postalCode": null,
+          "city": "Hamburg, Harburg",
           "country": "Germany",
-          "bundesland": null,
-          "latitude": 53.472797,
-          "longitude": 9.93176
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
       "pin": {
-        "latitude": 53.472797,
-        "longitude": 9.93176,
+        "latitude": 53.550172,
+        "longitude": 10.001316,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/colipi/",
-      "hqCity": "Hamburg",
+      "hqCity": "Hamburg, Harburg",
       "sources": [
         "htgf",
         "pdf"
@@ -4698,7 +4754,7 @@
           "role": "hq",
           "street": "Adams-Lehmann-Str. 44",
           "postalCode": "80797",
-          "city": "Munich",
+          "city": "München",
           "country": "Germany",
           "bundesland": "BY",
           "latitude": 48.137108,
@@ -4711,7 +4767,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/commercetools-3/",
-      "hqCity": "Munich",
+      "hqCity": "München",
       "sources": [
         "htgf"
       ]
@@ -4743,16 +4799,20 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "Dresden, Germany",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "city": "Dresden",
+          "country": "Germany",
+          "bundesland": "SN",
+          "latitude": 51.049329,
+          "longitude": 13.738144
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.049329,
+        "longitude": 13.738144,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/commsolid/",
-      "hqCity": "Dresden, Germany",
+      "hqCity": "Dresden",
       "sources": [
         "htgf"
       ]
@@ -4927,13 +4987,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/comydo-2/",
       "hqCity": "Hamburg",
       "sources": [
@@ -5124,8 +5188,8 @@
           "city": "Eindhoven",
           "country": null,
           "bundesland": null,
-          "latitude": 51.439265,
-          "longitude": 5.478633
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -5408,13 +5472,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/crealytics/",
       "hqCity": "Berlin",
       "sources": [
@@ -5460,7 +5528,7 @@
           "postalCode": "10245",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.517389,
           "longitude": 13.395131
         },
@@ -5630,7 +5698,7 @@
           "postalCode": "12435",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.494105,
           "longitude": 13.446374
         }
@@ -5724,22 +5792,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "13 Oberhof",
-          "postalCode": "88138",
-          "city": "Weißensberg",
+          "street": null,
+          "postalCode": null,
+          "city": "Lindau",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 47.580632,
-          "longitude": 9.724133
+          "latitude": 47.572867,
+          "longitude": 9.696192
         }
       ],
       "pin": {
-        "latitude": 47.580632,
-        "longitude": 9.724133,
+        "latitude": 47.572867,
+        "longitude": 9.696192,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/cucinicale/",
-      "hqCity": "Weißensberg",
+      "hqCity": "Lindau",
       "sources": [
         "htgf"
       ]
@@ -5868,8 +5936,8 @@
           "city": "Zürich",
           "country": null,
           "bundesland": null,
-          "latitude": 47.374449,
-          "longitude": 8.541042
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -5913,8 +5981,8 @@
           "city": "Wien",
           "country": null,
           "bundesland": null,
-          "latitude": 44.901956,
-          "longitude": -90.025031
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -5956,13 +6024,17 @@
           "street": "Hauptstr. 1\n",
           "postalCode": "22547",
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/cycle/",
       "hqCity": "Hamburg",
       "sources": [
@@ -6151,13 +6223,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/datarade/",
       "hqCity": "Berlin",
       "sources": [
@@ -6256,13 +6332,13 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Bleicherstraße 14",
-          "postalCode": "78467",
-          "city": "Konstanz",
+          "street": null,
+          "postalCode": null,
+          "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
-          "latitude": 47.669892,
-          "longitude": 9.157021
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         },
         {
           "role": "office",
@@ -6276,12 +6352,12 @@
         }
       ],
       "pin": {
-        "latitude": 47.669892,
-        "longitude": 9.157021,
+        "latitude": 52.517389,
+        "longitude": 13.395131,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/dearemployee-2/",
-      "hqCity": "Konstanz",
+      "hqCity": "Berlin",
       "sources": [
         "htgf",
         "pdf"
@@ -6377,22 +6453,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Schützenstraße 5",
-          "postalCode": "10117",
-          "city": "Berlin",
+          "street": null,
+          "postalCode": null,
+          "city": "Köln",
           "country": "Germany",
           "bundesland": "NW",
-          "latitude": 51.275481,
-          "longitude": 7.220884
+          "latitude": 50.938361,
+          "longitude": 6.959974
         }
       ],
       "pin": {
-        "latitude": 51.275481,
-        "longitude": 7.220884,
+        "latitude": 50.938361,
+        "longitude": 6.959974,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/deepskill/",
-      "hqCity": "Berlin",
+      "hqCity": "Köln",
       "sources": [
         "htgf",
         "pdf"
@@ -6435,8 +6511,8 @@
           "city": "Delft",
           "country": null,
           "bundesland": null,
-          "latitude": 52.011402,
-          "longitude": 4.35839
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -6481,8 +6557,8 @@
           "city": "Lausanne",
           "country": null,
           "bundesland": null,
-          "latitude": 46.521827,
-          "longitude": 6.632702
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -6740,16 +6816,20 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "Bochum, Germany",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "city": "Bochum",
+          "country": "Germany",
+          "bundesland": "NW",
+          "latitude": 51.481811,
+          "longitude": 7.219664
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.481811,
+        "longitude": 7.219664,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/dimate/",
-      "hqCity": "Bochum, Germany",
+      "hqCity": "Bochum",
       "sources": [
         "htgf",
         "pdf"
@@ -6788,8 +6868,8 @@
           "city": "Horgen",
           "country": null,
           "bundesland": null,
-          "latitude": 47.260692,
-          "longitude": 8.597683
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -6836,8 +6916,8 @@
           "city": "Zürich",
           "country": null,
           "bundesland": null,
-          "latitude": 47.374449,
-          "longitude": 8.541042
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -6933,7 +7013,7 @@
           "postalCode": null,
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.517389,
           "longitude": 13.395131
         }
@@ -6981,22 +7061,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Prenzlauer Allee 242, Gebäude 6",
-          "postalCode": "10405",
-          "city": "Berlin",
+          "street": null,
+          "postalCode": null,
+          "city": "Osnabrück",
           "country": "Germany",
           "bundesland": null,
-          "latitude": 52.517389,
-          "longitude": 13.395131
+          "latitude": 52.27196,
+          "longitude": 8.047635
         }
       ],
       "pin": {
-        "latitude": 52.517389,
-        "longitude": 13.395131,
+        "latitude": 52.27196,
+        "longitude": 8.047635,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/doinstruct/",
-      "hqCity": "Berlin",
+      "hqCity": "Osnabrück",
       "sources": [
         "htgf",
         "pdf"
@@ -7138,8 +7218,8 @@
           "city": "Risskov",
           "country": null,
           "bundesland": null,
-          "latitude": 56.202332,
-          "longitude": 10.233928
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -7226,22 +7306,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Ahornring 93",
-          "postalCode": "82024",
-          "city": "Taufkirchen",
+          "street": null,
+          "postalCode": null,
+          "city": "Bayern",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 48.045996,
-          "longitude": 11.61519
+          "latitude": 48.946756,
+          "longitude": 11.403872
         }
       ],
       "pin": {
-        "latitude": 48.045996,
-        "longitude": 11.61519,
+        "latitude": 48.946756,
+        "longitude": 11.403872,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/dxi/",
-      "hqCity": "Taufkirchen",
+      "hqCity": "Bayern",
       "sources": [
         "htgf",
         "pdf"
@@ -7277,7 +7357,7 @@
           "role": "hq",
           "street": "Holzstr. 28 \n\n",
           "postalCode": "80469",
-          "city": "Munich",
+          "city": "München",
           "country": "Germany",
           "bundesland": "BY",
           "latitude": 48.137108,
@@ -7300,7 +7380,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ebenbuild/",
-      "hqCity": "Munich",
+      "hqCity": "München",
       "sources": [
         "htgf",
         "pdf"
@@ -7344,13 +7424,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ecopals/",
       "hqCity": "Berlin",
       "sources": [
@@ -7642,7 +7726,7 @@
           "postalCode": "10115",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.534049,
           "longitude": 13.370408
         }
@@ -7788,22 +7872,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Hattinger Strasse 44",
-          "postalCode": "44789",
-          "city": "Bochum",
-          "country": "Germany",
+          "street": null,
+          "postalCode": null,
+          "city": "Eindhoven",
+          "country": null,
           "bundesland": null,
-          "latitude": 51.481814,
-          "longitude": 7.219663
+          "latitude": null,
+          "longitude": null
         }
       ],
-      "pin": {
-        "latitude": 51.481814,
-        "longitude": 7.219663,
-        "source": "hq"
-      },
+      "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/emproof/",
-      "hqCity": "Bochum",
+      "hqCity": "Eindhoven",
       "sources": [
         "htgf"
       ]
@@ -8207,13 +8287,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/epix-sports/",
       "hqCity": "Berlin",
       "sources": [
@@ -8251,22 +8335,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Carl-Zeiss-Ring 14",
-          "postalCode": "85737",
-          "city": "Ismaning",
+          "street": null,
+          "postalCode": null,
+          "city": "Garching bei München",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 48.224243,
-          "longitude": 11.671526
+          "latitude": 48.251388,
+          "longitude": 11.650966
         }
       ],
       "pin": {
-        "latitude": 48.224243,
-        "longitude": 11.671526,
+        "latitude": 48.251388,
+        "longitude": 11.650966,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/erium/",
-      "hqCity": "Ismaning",
+      "hqCity": "Garching bei München",
       "sources": [
         "htgf",
         "pdf"
@@ -8410,13 +8494,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/etvas/",
       "hqCity": "Hamburg",
       "sources": [
@@ -8517,13 +8605,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/everyone-energy/",
       "hqCity": "Berlin",
       "sources": [
@@ -8656,13 +8748,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ewings-com/",
       "hqCity": "Berlin",
       "sources": [
@@ -8849,8 +8945,8 @@
           "city": "Eindhoven",
           "country": null,
           "bundesland": null,
-          "latitude": 51.439265,
-          "longitude": 5.478633
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -8990,16 +9086,20 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "München, Deutschland",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "city": "München",
+          "country": "Germany",
+          "bundesland": "BY",
+          "latitude": 48.137108,
+          "longitude": 11.575382
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/fairfleet/",
-      "hqCity": "München, Deutschland",
+      "hqCity": "München",
       "sources": [
         "htgf",
         "pdf"
@@ -9450,13 +9550,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/finleap/",
       "hqCity": "Hamburg",
       "sources": [
@@ -9500,7 +9604,7 @@
           "postalCode": "12489",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.500428,
           "longitude": 13.31811
         }
@@ -9560,7 +9664,7 @@
           "postalCode": "10178",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.524516,
           "longitude": 13.40816
         }
@@ -9608,7 +9712,7 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "Cologne",
+          "city": "Köln",
           "country": "Germany",
           "bundesland": "NW",
           "latitude": 50.938361,
@@ -9621,7 +9725,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/flowtify/",
-      "hqCity": "Cologne",
+      "hqCity": "Köln",
       "sources": [
         "htgf",
         "pdf"
@@ -10203,8 +10307,8 @@
           "city": "Zürich",
           "country": null,
           "bundesland": null,
-          "latitude": 47.374449,
-          "longitude": 8.541042
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -10302,7 +10406,7 @@
           "postalCode": "10967",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.525315,
           "longitude": 13.401667
         }
@@ -10352,13 +10456,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/glassflow/",
       "hqCity": "Berlin",
       "sources": [
@@ -10401,22 +10509,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Grimmstrasse 23",
-          "postalCode": "90491",
-          "city": "Nürnberg",
+          "street": null,
+          "postalCode": null,
+          "city": "Erlangen",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 49.453872,
-          "longitude": 11.077298
+          "latitude": 49.589157,
+          "longitude": 10.981207
         }
       ],
       "pin": {
-        "latitude": 49.453872,
-        "longitude": 11.077298,
+        "latitude": 49.589157,
+        "longitude": 10.981207,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/gme/",
-      "hqCity": "Nürnberg",
+      "hqCity": "Erlangen",
       "sources": [
         "htgf"
       ]
@@ -10449,13 +10557,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/gq-bio-therapeutics/",
       "hqCity": "Hamburg",
       "sources": [
@@ -10541,22 +10653,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Rheinstraße 15A",
-          "postalCode": "14513",
-          "city": "Teltow",
+          "street": null,
+          "postalCode": null,
+          "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
-          "latitude": 52.401606,
-          "longitude": 13.251141
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
       "pin": {
-        "latitude": 52.401606,
-        "longitude": 13.251141,
+        "latitude": 52.517389,
+        "longitude": 13.395131,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/grandperspective/",
-      "hqCity": "Teltow",
+      "hqCity": "Berlin",
       "sources": [
         "htgf",
         "pdf"
@@ -10640,13 +10752,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/gravit-2/",
       "hqCity": "Berlin",
       "sources": [
@@ -10686,8 +10802,8 @@
           "city": "Houston",
           "country": null,
           "bundesland": null,
-          "latitude": 43.7633,
-          "longitude": -91.568476
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -11028,13 +11144,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/heartbeat-medical/",
       "hqCity": "Berlin",
       "sources": [
@@ -11472,8 +11592,8 @@
           "city": "Eybens",
           "country": null,
           "bundesland": null,
-          "latitude": 45.148694,
-          "longitude": 5.754417
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -11511,13 +11631,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/hq-plus/",
       "hqCity": "Berlin",
       "sources": [
@@ -11610,7 +11734,7 @@
           "postalCode": "10717",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.492841,
           "longitude": 13.330385
         }
@@ -11713,22 +11837,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Theodorstraße 41P",
-          "postalCode": "22761",
-          "city": "Hamburg",
+          "street": null,
+          "postalCode": null,
+          "city": "Dresden",
           "country": "Germany",
           "bundesland": "SN",
-          "latitude": 51.008023,
-          "longitude": 13.807169
+          "latitude": 51.049329,
+          "longitude": 13.738144
         }
       ],
       "pin": {
-        "latitude": 51.008023,
-        "longitude": 13.807169,
+        "latitude": 51.049329,
+        "longitude": 13.738144,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/i3-membrane/",
-      "hqCity": "Hamburg",
+      "hqCity": "Dresden",
       "sources": [
         "htgf",
         "pdf"
@@ -11811,13 +11935,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ice-gateway/",
       "hqCity": "Berlin",
       "sources": [
@@ -12062,7 +12190,7 @@
           "postalCode": "13189",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.553641,
           "longitude": 13.428667
         }
@@ -12107,13 +12235,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/incapptic-connect/",
       "hqCity": "Berlin",
       "sources": [
@@ -12250,22 +12382,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Maximilianstraße 30",
-          "postalCode": "95444",
-          "city": "Bayreuth",
+          "street": null,
+          "postalCode": null,
+          "city": "Trautskirchen",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 49.944634,
-          "longitude": 11.574354
+          "latitude": 49.464458,
+          "longitude": 10.584172
         }
       ],
       "pin": {
-        "latitude": 49.944634,
-        "longitude": 11.574354,
+        "latitude": 49.464458,
+        "longitude": 10.584172,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/incontalert/",
-      "hqCity": "Bayreuth",
+      "hqCity": "Trautskirchen",
       "sources": [
         "htgf",
         "pdf"
@@ -12347,13 +12479,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/industrial-technology-and-witchcraft/",
       "hqCity": "Berlin",
       "sources": [
@@ -12494,8 +12630,8 @@
           "city": "Wattens",
           "country": null,
           "bundesland": null,
-          "latitude": 47.299454,
-          "longitude": 11.579497
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -12804,13 +12940,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/iplytics/",
       "hqCity": "Berlin",
       "sources": [
@@ -12892,7 +13032,7 @@
           "role": "hq",
           "street": "Bayerstraße 85a",
           "postalCode": "80335",
-          "city": "Munich",
+          "city": "München",
           "country": "Germany",
           "bundesland": "BY",
           "latitude": 48.137108,
@@ -12905,7 +13045,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/irubis/",
-      "hqCity": "Munich",
+      "hqCity": "München",
       "sources": [
         "htgf",
         "pdf"
@@ -12939,22 +13079,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Schlieffenstraße 45",
-          "postalCode": "71636",
-          "city": "Ludwigsburg",
+          "street": null,
+          "postalCode": null,
+          "city": "Hardthausen",
           "country": "Germany",
           "bundesland": "BW",
-          "latitude": 48.895394,
-          "longitude": 9.189515
+          "latitude": 49.254805,
+          "longitude": 9.388558
         }
       ],
       "pin": {
-        "latitude": 48.895394,
-        "longitude": 9.189515,
+        "latitude": 49.254805,
+        "longitude": 9.388558,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/isptech/",
-      "hqCity": "Ludwigsburg",
+      "hqCity": "Hardthausen",
       "sources": [
         "htgf",
         "pdf"
@@ -12991,13 +13131,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/itembase/",
       "hqCity": "Berlin",
       "sources": [
@@ -13042,8 +13186,8 @@
           "city": "Lausanne",
           "country": null,
           "bundesland": null,
-          "latitude": 46.521827,
-          "longitude": 6.632702
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -13130,13 +13274,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/jobleads/",
       "hqCity": "Hamburg",
       "sources": [
@@ -13172,13 +13320,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/juniqe/",
       "hqCity": "Berlin",
       "sources": [
@@ -13322,13 +13474,17 @@
           "street": null,
           "postalCode": null,
           "city": "Darmstadt",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BW",
+          "latitude": 49.872775,
+          "longitude": 8.651177
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 49.872775,
+        "longitude": 8.651177,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/kimeta/",
       "hqCity": "Darmstadt",
       "sources": [
@@ -13408,13 +13564,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/kinkaa/",
       "hqCity": "Berlin",
       "sources": [
@@ -13451,7 +13611,7 @@
           "role": "hq",
           "street": "Flößergasse 2\n",
           "postalCode": "81369",
-          "city": "Munich",
+          "city": "München",
           "country": "Germany",
           "bundesland": "BY",
           "latitude": 48.137108,
@@ -13464,7 +13624,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/kiutra/",
-      "hqCity": "Munich",
+      "hqCity": "München",
       "sources": [
         "htgf",
         "pdf"
@@ -13687,13 +13847,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ksk-diagnostics-2/",
       "hqCity": "Hamburg",
       "sources": [
@@ -13830,13 +13994,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/comodule-2/",
       "hqCity": "Berlin",
       "sources": [
@@ -13878,8 +14046,8 @@
           "city": "Lyon",
           "country": null,
           "bundesland": null,
-          "latitude": 45.757814,
-          "longitude": 4.832011
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -13971,13 +14139,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/lignopure/",
       "hqCity": "Hamburg",
       "sources": [
@@ -14061,13 +14233,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hennigsdorf",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.637578,
+          "longitude": 13.205751
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.637578,
+        "longitude": 13.205751,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/lindis-blood-care/",
       "hqCity": "Hennigsdorf",
       "sources": [
@@ -14104,18 +14280,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Soodstrasse 52",
-          "postalCode": "8134",
-          "city": "Adliswil",
+          "street": null,
+          "postalCode": null,
+          "city": "Zürich",
           "country": null,
           "bundesland": null,
-          "latitude": 47.311762,
-          "longitude": 8.52491
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/lino-biotech/",
-      "hqCity": "Adliswil",
+      "hqCity": "Zürich",
       "sources": [
         "htgf"
       ]
@@ -14193,13 +14369,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/lockbox-2/",
       "hqCity": "Berlin",
       "sources": [
@@ -14378,8 +14558,8 @@
           "city": "Lausanne",
           "country": null,
           "bundesland": null,
-          "latitude": 46.521827,
-          "longitude": 6.632702
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -14560,18 +14740,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Box 2020, 8600 Foundry Street",
-          "postalCode": "20763",
-          "city": "Savage",
+          "street": null,
+          "postalCode": null,
+          "city": "Seattle",
           "country": null,
           "bundesland": null,
-          "latitude": 39.149739,
-          "longitude": -76.823208
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/make-tv/",
-      "hqCity": "Savage",
+      "hqCity": "Seattle",
       "sources": [
         "htgf"
       ]
@@ -14673,8 +14853,8 @@
           "city": "London",
           "country": null,
           "bundesland": null,
-          "latitude": 51.515618,
-          "longitude": -0.091998
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -14723,16 +14903,20 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "Munich, Germany",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "city": "Munich",
+          "country": "Germany",
+          "bundesland": "BY",
+          "latitude": 48.137108,
+          "longitude": 11.575382
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/mbiomics/",
-      "hqCity": "Munich, Germany",
+      "hqCity": "Munich",
       "sources": [
         "htgf"
       ]
@@ -14877,13 +15061,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/mediaire-2/",
       "hqCity": "Berlin",
       "sources": [
@@ -14921,16 +15109,20 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "Leipzig, Germany",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "city": "Leipzig",
+          "country": "Germany",
+          "bundesland": "SN",
+          "latitude": 51.340632,
+          "longitude": 12.374733
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.340632,
+        "longitude": 12.374733,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/medical-decision-alliance/",
-      "hqCity": "Leipzig, Germany",
+      "hqCity": "Leipzig",
       "sources": [
         "htgf",
         "pdf"
@@ -15248,7 +15440,7 @@
           "role": "hq",
           "street": "Bayerstraße 69",
           "postalCode": "80335",
-          "city": "Munich",
+          "city": "München",
           "country": "Germany",
           "bundesland": "BY",
           "latitude": 48.137108,
@@ -15271,7 +15463,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/metoda-2/",
-      "hqCity": "Munich",
+      "hqCity": "München",
       "sources": [
         "htgf"
       ]
@@ -15309,8 +15501,8 @@
           "city": "Geleen",
           "country": null,
           "bundesland": null,
-          "latitude": 50.95797,
-          "longitude": 5.807699
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -15351,8 +15543,8 @@
           "city": "Palo Alto",
           "country": null,
           "bundesland": null,
-          "latitude": 37.44347,
-          "longitude": -122.1652
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -15567,7 +15759,7 @@
           "postalCode": "22087",
           "city": "Hamburg",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "HH",
           "latitude": 53.564797,
           "longitude": 10.017269
         }
@@ -15673,7 +15865,7 @@
           "postalCode": "10249",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.525325,
           "longitude": 13.458228
         }
@@ -15769,7 +15961,7 @@
           "postalCode": "20251",
           "city": "Hamburg",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "HH",
           "latitude": 53.589931,
           "longitude": 9.973419
         }
@@ -15817,13 +16009,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/moberries/",
       "hqCity": "Berlin",
       "sources": [
@@ -15962,8 +16158,8 @@
           "city": "Basel",
           "country": null,
           "bundesland": null,
-          "latitude": 47.558108,
-          "longitude": 7.587826
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -16092,18 +16288,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Søltofts Plads Building 223",
-          "postalCode": "2800",
-          "city": "Lundtofte",
+          "street": null,
+          "postalCode": null,
+          "city": "International",
           "country": null,
           "bundesland": null,
-          "latitude": 55.79465,
-          "longitude": 12.530458
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/mycoverse/",
-      "hqCity": "Lundtofte",
+      "hqCity": "International",
       "sources": [
         "htgf",
         "pdf"
@@ -16327,13 +16523,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/natural-dental-implants/",
       "hqCity": "Berlin",
       "sources": [
@@ -16373,8 +16573,8 @@
           "city": "San Francisco",
           "country": null,
           "bundesland": null,
-          "latitude": 8.246749,
-          "longitude": -80.972136
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -16532,8 +16732,8 @@
           "city": "Lausanne",
           "country": null,
           "bundesland": null,
-          "latitude": 46.521827,
-          "longitude": 6.632702
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -16674,7 +16874,7 @@
           "postalCode": "10997",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.49934,
           "longitude": 13.448378
         }
@@ -16729,7 +16929,7 @@
           "role": "hq",
           "street": "Carl-von-Noorden-Platz 5",
           "postalCode": "60596",
-          "city": "Frankfurt",
+          "city": "Frankfurt am Main",
           "country": "Germany",
           "bundesland": "HE",
           "latitude": 50.110644,
@@ -16742,7 +16942,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/node-energy/",
-      "hqCity": "Frankfurt",
+      "hqCity": "Frankfurt am Main",
       "sources": [
         "htgf",
         "pdf"
@@ -16784,13 +16984,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/nordantech-solutions-gmbh/",
       "hqCity": "Hamburg",
       "sources": [
@@ -16826,13 +17030,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/northworks-software/",
       "hqCity": "Hamburg",
       "sources": [
@@ -17131,7 +17339,7 @@
           "postalCode": "10119",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.529914,
           "longitude": 13.402128
         }
@@ -17183,13 +17391,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/nyris-2/",
       "hqCity": "Berlin",
       "sources": [
@@ -17339,13 +17551,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/omeicos/",
       "hqCity": "Berlin",
       "sources": [
@@ -17441,13 +17657,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/outfittery/",
       "hqCity": "Berlin",
       "sources": [
@@ -17803,13 +18023,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/payever/",
       "hqCity": "Hamburg",
       "sources": [
@@ -17901,13 +18125,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/performanat/",
       "hqCity": "Berlin",
       "sources": [
@@ -17998,8 +18226,8 @@
           "city": "Allschwil",
           "country": null,
           "bundesland": null,
-          "latitude": 47.550719,
-          "longitude": 7.536433
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -18040,8 +18268,8 @@
           "city": "Utrecht",
           "country": null,
           "bundesland": null,
-          "latitude": 52.084192,
-          "longitude": 5.098803
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -18086,13 +18314,13 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Albert-Nestler-Str. 8",
-          "postalCode": "76131",
-          "city": "Karlsruhe",
+          "street": null,
+          "postalCode": null,
+          "city": "Eggenstein-Leopoldshafen",
           "country": "Germany",
           "bundesland": "BW",
-          "latitude": 49.00687,
-          "longitude": 8.40342
+          "latitude": 49.088332,
+          "longitude": 8.400311
         },
         {
           "role": "office",
@@ -18106,12 +18334,12 @@
         }
       ],
       "pin": {
-        "latitude": 49.00687,
-        "longitude": 8.40342,
+        "latitude": 49.088332,
+        "longitude": 8.400311,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/phytonics/",
-      "hqCity": "Karlsruhe",
+      "hqCity": "Eggenstein-Leopoldshafen",
       "sources": [
         "htgf",
         "pdf"
@@ -18149,22 +18377,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Burgstr. 2 \n\n",
-          "postalCode": "52146",
-          "city": "Würselen",
+          "street": null,
+          "postalCode": null,
+          "city": "Herzogenrath-Kohlscheid",
           "country": "Germany",
           "bundesland": "NW",
-          "latitude": 50.817868,
-          "longitude": 6.134111
+          "latitude": 50.868454,
+          "longitude": 6.095051
         }
       ],
       "pin": {
-        "latitude": 50.817868,
-        "longitude": 6.134111,
+        "latitude": 50.868454,
+        "longitude": 6.095051,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/picolas/",
-      "hqCity": "Würselen",
+      "hqCity": "Herzogenrath-Kohlscheid",
       "sources": [
         "htgf",
         "pdf"
@@ -18266,8 +18494,8 @@
           "city": "Sheffield",
           "country": null,
           "bundesland": null,
-          "latitude": 53.378371,
-          "longitude": -1.462138
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -18309,13 +18537,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/plancraft/",
       "hqCity": "Hamburg",
       "sources": [
@@ -18458,13 +18690,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/plista/",
       "hqCity": "Berlin",
       "sources": [
@@ -18560,7 +18796,7 @@
           "postalCode": "10179",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.511167,
           "longitude": 13.40624
         }
@@ -18616,22 +18852,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Ölmühlweg 31",
-          "postalCode": "61462",
-          "city": "Königstein im Taunus",
+          "street": null,
+          "postalCode": null,
+          "city": "Frankfurt am Main",
           "country": "Germany",
           "bundesland": "HE",
-          "latitude": 50.195133,
-          "longitude": 8.462817
+          "latitude": 50.110644,
+          "longitude": 8.682092
         }
       ],
       "pin": {
-        "latitude": 50.195133,
-        "longitude": 8.462817,
+        "latitude": 50.110644,
+        "longitude": 8.682092,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/praxiseins/",
-      "hqCity": "Königstein im Taunus",
+      "hqCity": "Frankfurt am Main",
       "sources": [
         "htgf",
         "pdf"
@@ -18670,8 +18906,8 @@
           "city": "Hombrechtikon",
           "country": null,
           "bundesland": null,
-          "latitude": 47.252212,
-          "longitude": 8.770135
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -18714,13 +18950,13 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Semmelweisstraße 3",
-          "postalCode": "82152",
-          "city": "Planegg/Steinkirchen",
+          "street": null,
+          "postalCode": null,
+          "city": "Planegg",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 48.109071,
-          "longitude": 11.433294
+          "latitude": 48.103742,
+          "longitude": 11.422003
         },
         {
           "role": "office",
@@ -18734,12 +18970,12 @@
         }
       ],
       "pin": {
-        "latitude": 48.109071,
-        "longitude": 11.433294,
+        "latitude": 48.103742,
+        "longitude": 11.422003,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/preomics-2/",
-      "hqCity": "Planegg/Steinkirchen",
+      "hqCity": "Planegg",
       "sources": [
         "htgf"
       ]
@@ -18780,7 +19016,7 @@
           "postalCode": "10117",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.514561,
           "longitude": 13.389048
         }
@@ -18942,13 +19178,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/product-value-systems/",
       "hqCity": "Berlin",
       "sources": [
@@ -19028,13 +19268,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/protected-networks/",
       "hqCity": "Berlin",
       "sources": [
@@ -19069,13 +19313,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/provecs-medical/",
       "hqCity": "Hamburg",
       "sources": [
@@ -19286,16 +19534,6 @@
       ],
       "offices": [
         {
-          "role": "hq",
-          "street": "Rautistrasse 33",
-          "postalCode": "8047",
-          "city": "Zürich",
-          "country": "Germany",
-          "bundesland": null,
-          "latitude": 52.631,
-          "longitude": 13.501132
-        },
-        {
           "role": "office",
           "street": "Siedlungsstraße 35",
           "postalCode": "13125",
@@ -19306,13 +19544,9 @@
           "longitude": null
         }
       ],
-      "pin": {
-        "latitude": 52.631,
-        "longitude": 13.501132,
-        "source": "hq"
-      },
+      "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/pxl-vision/",
-      "hqCity": "Zürich",
+      "hqCity": null,
       "sources": [
         "htgf",
         "pdf"
@@ -19389,8 +19623,8 @@
           "city": "Delft",
           "country": null,
           "bundesland": null,
-          "latitude": 52.011402,
-          "longitude": 4.35839
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -19433,13 +19667,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ecointense/",
       "hqCity": "Berlin",
       "sources": [
@@ -19478,13 +19716,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/quobyte/",
       "hqCity": "Berlin",
       "sources": [
@@ -19657,7 +19899,7 @@
           "postalCode": "20457",
           "city": "Hamburg",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "HH",
           "latitude": 53.546118,
           "longitude": 9.991552
         },
@@ -19801,13 +20043,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/raumfeld-2/",
       "hqCity": "Berlin",
       "sources": [
@@ -19842,22 +20088,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Königinstraße 28\n",
-          "postalCode": "80802",
-          "city": "München",
+          "street": null,
+          "postalCode": null,
+          "city": "Magdeburg",
           "country": "Germany",
           "bundesland": "ST",
-          "latitude": 52.082984,
-          "longitude": 12.08967
+          "latitude": 52.131478,
+          "longitude": 11.640079
         }
       ],
       "pin": {
-        "latitude": 52.082984,
-        "longitude": 12.08967,
+        "latitude": 52.131478,
+        "longitude": 11.640079,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/raydiax/",
-      "hqCity": "München",
+      "hqCity": "Magdeburg",
       "sources": [
         "htgf",
         "pdf"
@@ -19894,13 +20140,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/rebelle/",
       "hqCity": "Hamburg",
       "sources": [
@@ -19945,8 +20195,8 @@
           "city": "Ljubljana",
           "country": null,
           "bundesland": null,
-          "latitude": 46.050027,
-          "longitude": 14.506929
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -19996,7 +20246,7 @@
           "postalCode": "12439",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.453921,
           "longitude": 13.543865
         }
@@ -20104,7 +20354,7 @@
           "postalCode": "10245",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.511215,
           "longitude": 13.454314
         }
@@ -20200,16 +20450,20 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "Dresden, Germany",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "city": "Dresden",
+          "country": "Germany",
+          "bundesland": "SN",
+          "latitude": 51.049329,
+          "longitude": 13.738144
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.049329,
+        "longitude": 13.738144,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/refuel-green/",
-      "hqCity": "Dresden, Germany",
+      "hqCity": "Dresden",
       "sources": [
         "htgf"
       ]
@@ -20292,8 +20546,8 @@
           "city": "Zürich",
           "country": null,
           "bundesland": null,
-          "latitude": 47.374449,
-          "longitude": 8.541042
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -20393,13 +20647,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/remind-me/",
       "hqCity": "Berlin",
       "sources": [
@@ -20535,13 +20793,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/resourcify-de/",
       "hqCity": "Hamburg",
       "sources": [
@@ -20590,7 +20852,7 @@
           "postalCode": "10789",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.502209,
           "longitude": 13.333087
         }
@@ -20729,7 +20991,7 @@
           "role": "hq",
           "street": "Nattermannallee 1\n\n\n",
           "postalCode": "50829",
-          "city": "Cologne",
+          "city": "Köln",
           "country": "Germany",
           "bundesland": "NW",
           "latitude": 50.938361,
@@ -20752,7 +21014,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/rimasys-2/",
-      "hqCity": "Cologne",
+      "hqCity": "Köln",
       "sources": [
         "htgf"
       ]
@@ -20790,7 +21052,7 @@
           "postalCode": "12435",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.493073,
           "longitude": 13.446756
         }
@@ -20842,8 +21104,8 @@
           "city": "Paris, France",
           "country": null,
           "bundesland": null,
-          "latitude": 48.85889,
-          "longitude": 2.320041
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -20981,13 +21243,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/scopis/",
       "hqCity": "Berlin",
       "sources": [
@@ -21022,13 +21288,13 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Leopoldstrasse 23",
-          "postalCode": "80802",
-          "city": "Munich",
+          "street": null,
+          "postalCode": null,
+          "city": "Strasslach",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 48.137108,
-          "longitude": 11.575382
+          "latitude": 48.006706,
+          "longitude": 11.513911
         },
         {
           "role": "office",
@@ -21042,12 +21308,12 @@
         }
       ],
       "pin": {
-        "latitude": 48.137108,
-        "longitude": 11.575382,
+        "latitude": 48.006706,
+        "longitude": 11.513911,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/sedivention/",
-      "hqCity": "Munich",
+      "hqCity": "Strasslach",
       "sources": [
         "htgf",
         "pdf"
@@ -21085,13 +21351,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/selfapy/",
       "hqCity": "Berlin",
       "sources": [
@@ -21126,13 +21396,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/semasio/",
       "hqCity": "Hamburg",
       "sources": [
@@ -21326,7 +21600,7 @@
           "postalCode": "10999",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.500698,
           "longitude": 13.420664
         }
@@ -21378,13 +21652,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/serenedb/",
       "hqCity": "Berlin",
       "sources": [
@@ -21472,16 +21750,20 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "München, Deutschland",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "city": "München",
+          "country": "Germany",
+          "bundesland": "BY",
+          "latitude": 48.137108,
+          "longitude": 11.575382
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/sewts/",
-      "hqCity": "München, Deutschland",
+      "hqCity": "München",
       "sources": [
         "htgf",
         "pdf"
@@ -21518,13 +21800,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/sidecaps/",
       "hqCity": "Hamburg",
       "sources": [
@@ -21559,13 +21845,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/sierra-sensors/",
       "hqCity": "Hamburg",
       "sources": [
@@ -21716,22 +22006,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Ridlerstraße 31B",
-          "postalCode": "80339",
-          "city": "Munich",
+          "street": null,
+          "postalCode": null,
+          "city": "Garching bei München",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 48.137108,
-          "longitude": 11.575382
+          "latitude": 48.251388,
+          "longitude": 11.650966
         }
       ],
       "pin": {
-        "latitude": 48.137108,
-        "longitude": 11.575382,
+        "latitude": 48.251388,
+        "longitude": 11.650966,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/simscale/",
-      "hqCity": "Munich",
+      "hqCity": "Garching bei München",
       "sources": [
         "htgf",
         "pdf"
@@ -21930,13 +22220,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/skoove-2/",
       "hqCity": "Berlin",
       "sources": [
@@ -21979,8 +22273,8 @@
           "city": "London",
           "country": null,
           "bundesland": null,
-          "latitude": 51.515618,
-          "longitude": -0.091998
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -22023,22 +22317,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Landstraße 1",
-          "postalCode": "85764",
-          "city": "Oberschleißheim",
+          "street": null,
+          "postalCode": null,
+          "city": "Munich",
           "country": "Germany",
           "bundesland": null,
-          "latitude": 48.254938,
-          "longitude": 11.554606
+          "latitude": 48.137108,
+          "longitude": 11.575382
         }
       ],
       "pin": {
-        "latitude": 48.254938,
-        "longitude": 11.554606,
+        "latitude": 48.137108,
+        "longitude": 11.575382,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/smartbax/",
-      "hqCity": "Oberschleißheim",
+      "hqCity": "Munich",
       "sources": [
         "htgf",
         "pdf"
@@ -22079,13 +22373,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/smarterials-technology/",
       "hqCity": "Berlin",
       "sources": [
@@ -22189,7 +22487,7 @@
           "postalCode": "10789",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.503835,
           "longitude": 13.336765
         }
@@ -22242,7 +22540,7 @@
           "role": "hq",
           "street": "Luisenstr. 14",
           "postalCode": "80333",
-          "city": "Munich",
+          "city": "München",
           "country": "Germany",
           "bundesland": "BY",
           "latitude": 48.137108,
@@ -22255,7 +22553,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/soley-2/",
-      "hqCity": "Munich",
+      "hqCity": "München",
       "sources": [
         "htgf",
         "pdf"
@@ -22299,13 +22597,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/sonormed/",
       "hqCity": "Hamburg",
       "sources": [
@@ -22348,7 +22650,7 @@
           "postalCode": "12099",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.458788,
           "longitude": 13.419486
         }
@@ -22446,22 +22748,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Ginsterweg 7\n",
-          "postalCode": "70794",
-          "city": "Filderstadt",
+          "street": null,
+          "postalCode": null,
+          "city": "Stuttgart",
           "country": "Germany",
           "bundesland": "BW",
-          "latitude": 48.6664,
-          "longitude": 9.219965
+          "latitude": 48.778449,
+          "longitude": 9.180013
         }
       ],
       "pin": {
-        "latitude": 48.6664,
-        "longitude": 9.219965,
+        "latitude": 48.778449,
+        "longitude": 9.180013,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/spacegoats-2/",
-      "hqCity": "Filderstadt",
+      "hqCity": "Stuttgart",
       "sources": [
         "htgf",
         "pdf"
@@ -22508,13 +22810,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/spherity-2/",
       "hqCity": "Berlin",
       "sources": [
@@ -22550,13 +22856,13 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Gabelsbergerstraße 28",
-          "postalCode": "80333",
-          "city": "München",
+          "street": null,
+          "postalCode": null,
+          "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
-          "latitude": 48.148745,
-          "longitude": 11.564527
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         },
         {
           "role": "office",
@@ -22570,12 +22876,12 @@
         }
       ],
       "pin": {
-        "latitude": 48.148745,
-        "longitude": 11.564527,
+        "latitude": 52.517389,
+        "longitude": 13.395131,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/spoks/",
-      "hqCity": "München",
+      "hqCity": "Berlin",
       "sources": [
         "htgf"
       ]
@@ -22670,13 +22976,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/stackgini/",
       "hqCity": "Hamburg",
       "sources": [
@@ -22963,8 +23273,8 @@
           "city": "London",
           "country": null,
           "bundesland": null,
-          "latitude": 51.515618,
-          "longitude": -0.091998
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -23158,8 +23468,8 @@
           "city": "Allschwil",
           "country": null,
           "bundesland": null,
-          "latitude": 47.550719,
-          "longitude": 7.536433
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -23248,8 +23558,8 @@
           "city": "Zug",
           "country": null,
           "bundesland": null,
-          "latitude": 47.16799,
-          "longitude": 8.517365
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -23357,7 +23667,7 @@
           "postalCode": "12489",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.427095,
           "longitude": 13.536199
         }
@@ -23513,13 +23823,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/taxdoo-2/",
       "hqCity": "Hamburg",
       "sources": [
@@ -23605,8 +23919,8 @@
           "city": "Basel",
           "country": null,
           "bundesland": null,
-          "latitude": 47.558108,
-          "longitude": 7.587826
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -23694,13 +24008,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/textunes/",
       "hqCity": "Berlin",
       "sources": [
@@ -23741,8 +24059,8 @@
           "city": "London",
           "country": null,
           "bundesland": null,
-          "latitude": 51.515618,
-          "longitude": -0.091998
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -24045,13 +24363,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/today/",
       "hqCity": "Berlin",
       "sources": [
@@ -24350,7 +24672,7 @@
           "postalCode": "21079",
           "city": "Hamburg",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "HH",
           "latitude": 53.458318,
           "longitude": 10.012224
         }
@@ -24409,7 +24731,7 @@
           "postalCode": "10405",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.530289,
           "longitude": 13.412804
         }
@@ -24464,7 +24786,7 @@
           "postalCode": "12203",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.445324,
           "longitude": 13.320985
         }
@@ -24562,8 +24884,8 @@
           "city": "International",
           "country": null,
           "bundesland": null,
-          "latitude": 32.777809,
-          "longitude": 35.009851
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -24669,13 +24991,17 @@
           "street": null,
           "postalCode": null,
           "city": "Hamburg",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "HH",
+          "latitude": 53.550172,
+          "longitude": 10.001316
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.550172,
+        "longitude": 10.001316,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/trustnxt/",
       "hqCity": "Hamburg",
       "sources": [
@@ -24773,16 +25099,16 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "Amsterdam",
+          "city": "International",
           "country": null,
           "bundesland": null,
-          "latitude": 52.37308,
-          "longitude": 4.892453
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/tweezr/",
-      "hqCity": "Amsterdam",
+      "hqCity": "International",
       "sources": [
         "htgf"
       ]
@@ -24823,13 +25149,13 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Allmandring 3",
-          "postalCode": "70569",
-          "city": "Stuttgart",
+          "street": null,
+          "postalCode": null,
+          "city": "Neckartenzlingen",
           "country": "Germany",
           "bundesland": "BW",
-          "latitude": 48.778449,
-          "longitude": 9.180013
+          "latitude": 48.590597,
+          "longitude": 9.233006
         },
         {
           "role": "office",
@@ -24853,12 +25179,12 @@
         }
       ],
       "pin": {
-        "latitude": 48.778449,
-        "longitude": 9.180013,
+        "latitude": 48.590597,
+        "longitude": 9.233006,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/twenty-one-semiconductors/",
-      "hqCity": "Stuttgart",
+      "hqCity": "Neckartenzlingen",
       "sources": [
         "htgf"
       ]
@@ -24951,13 +25277,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ubermetrics/",
       "hqCity": "Berlin",
       "sources": [
@@ -25047,22 +25377,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Feringastr. 4\n        \n",
-          "postalCode": "85744",
-          "city": "Unterföhring",
+          "street": null,
+          "postalCode": null,
+          "city": "München",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 48.192063,
-          "longitude": 11.640188
+          "latitude": 48.137108,
+          "longitude": 11.575382
         }
       ],
       "pin": {
-        "latitude": 48.192063,
-        "longitude": 11.640188,
+        "latitude": 48.137108,
+        "longitude": 11.575382,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/uniki/",
-      "hqCity": "Unterföhring",
+      "hqCity": "München",
       "sources": [
         "htgf",
         "pdf"
@@ -25099,13 +25429,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/urbanground/",
       "hqCity": "Berlin",
       "sources": [
@@ -25144,13 +25478,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/urge-io/",
       "hqCity": "Berlin",
       "sources": [
@@ -25235,7 +25573,7 @@
           "role": "hq",
           "street": "St.-Martin-Straße 102",
           "postalCode": "81669",
-          "city": "Munich",
+          "city": "München",
           "country": "Germany",
           "bundesland": "BY",
           "latitude": 48.137108,
@@ -25248,7 +25586,7 @@
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/userlane/",
-      "hqCity": "Munich",
+      "hqCity": "München",
       "sources": [
         "htgf",
         "pdf"
@@ -25288,8 +25626,8 @@
           "city": "Geleen",
           "country": null,
           "bundesland": null,
-          "latitude": 50.95797,
-          "longitude": 5.807699
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -25370,18 +25708,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "15 Wayside Rd, Suite 400",
-          "postalCode": "01803",
-          "city": "Burlington",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "street": null,
+          "postalCode": null,
+          "city": "München",
+          "country": "Germany",
+          "bundesland": "BY",
+          "latitude": 48.137108,
+          "longitude": 11.575382
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/vanatec/",
-      "hqCity": "Burlington",
+      "hqCity": "München",
       "sources": [
         "htgf"
       ]
@@ -25470,8 +25812,8 @@
           "city": "Willebroek",
           "country": null,
           "bundesland": null,
-          "latitude": 51.062696,
-          "longitude": 4.357177
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -25510,13 +25852,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/veodin/",
       "hqCity": "Berlin",
       "sources": [
@@ -25562,8 +25908,8 @@
           "city": "London",
           "country": null,
           "bundesland": null,
-          "latitude": 51.515618,
-          "longitude": -0.091998
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -25662,13 +26008,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/vertama/",
       "hqCity": "Berlin",
       "sources": [
@@ -25758,8 +26108,8 @@
           "city": "Dübendorf",
           "country": null,
           "bundesland": null,
-          "latitude": 47.395413,
-          "longitude": 8.639921
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,
@@ -25857,22 +26207,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Spittastraße 2\n",
-          "postalCode": "70193",
-          "city": "Stuttgart",
+          "street": null,
+          "postalCode": null,
+          "city": "Berlin",
           "country": "Germany",
           "bundesland": "BW",
-          "latitude": 48.778449,
-          "longitude": 9.180013
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
       "pin": {
-        "latitude": 48.778449,
-        "longitude": 9.180013,
+        "latitude": 52.517389,
+        "longitude": 13.395131,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/virtualq/",
-      "hqCity": "Stuttgart",
+      "hqCity": "Berlin",
       "sources": [
         "htgf"
       ]
@@ -25909,22 +26259,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Leopoldstr. 21",
-          "postalCode": "80802",
-          "city": "Munich",
+          "street": null,
+          "postalCode": null,
+          "city": "Osnabrück",
           "country": "Germany",
-          "bundesland": null,
-          "latitude": 48.157581,
-          "longitude": 11.584198
+          "bundesland": "NI",
+          "latitude": 52.27196,
+          "longitude": 8.047635
         }
       ],
       "pin": {
-        "latitude": 48.157581,
-        "longitude": 11.584198,
+        "latitude": 52.27196,
+        "longitude": 8.047635,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/visiolab/",
-      "hqCity": "Munich",
+      "hqCity": "Osnabrück",
       "sources": [
         "htgf",
         "pdf"
@@ -26161,7 +26511,7 @@
           "postalCode": "10827",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.55559,
           "longitude": 13.34748
         }
@@ -26256,13 +26606,17 @@
           "street": null,
           "postalCode": null,
           "city": "Darmstadt",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BW",
+          "latitude": 49.872775,
+          "longitude": 8.651177
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 49.872775,
+        "longitude": 8.651177,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/wetransform/",
       "hqCity": "Darmstadt",
       "sources": [
@@ -26308,22 +26662,22 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Elektrastraße 6\n",
-          "postalCode": "81925",
-          "city": "München",
+          "street": null,
+          "postalCode": null,
+          "city": "Freiburg",
           "country": "Germany",
-          "bundesland": null,
-          "latitude": 48.152583,
-          "longitude": 11.620732
+          "bundesland": "BW",
+          "latitude": 47.99609,
+          "longitude": 7.8494
         }
       ],
       "pin": {
-        "latitude": 48.152583,
-        "longitude": 11.620732,
+        "latitude": 47.99609,
+        "longitude": 7.8494,
         "source": "hq"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/wiferion/",
-      "hqCity": "München",
+      "hqCity": "Freiburg",
       "sources": [
         "htgf"
       ]
@@ -26458,13 +26812,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/wise/",
       "hqCity": "Berlin",
       "sources": [
@@ -26807,7 +27165,7 @@
           "postalCode": "10117",
           "city": "Berlin",
           "country": "Germany",
-          "bundesland": null,
+          "bundesland": "BE",
           "latitude": 52.517401,
           "longitude": 13.388589
         }
@@ -26856,13 +27214,17 @@
           "street": null,
           "postalCode": null,
           "city": "Berlin",
-          "country": null,
-          "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "country": "Germany",
+          "bundesland": "BE",
+          "latitude": 52.517389,
+          "longitude": 13.395131
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/zentio/",
       "hqCity": "Berlin",
       "sources": [
@@ -26952,8 +27314,8 @@
           "city": "Deinze",
           "country": null,
           "bundesland": null,
-          "latitude": 50.978386,
-          "longitude": 3.535249
+          "latitude": null,
+          "longitude": null
         }
       ],
       "pin": null,

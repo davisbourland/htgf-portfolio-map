@@ -14,7 +14,9 @@ geocoding so hand fixes survive the next refresh.
 Writes data/portfolio.json and data/unpinned-companies.md.
 The company list is the HTGF portfolio pages. The Portfoliomatrix PDF
 fills fields on those companies and does not add rows of its own.
-Company websites override HTGF and the portfolio matrix when they disagree.
+Headquarters are the Hauptsitz on the HTGF company page. That city is
+not replaced by the company website or the PDF. A pin is that place
+when it is in Germany.
 """
 
 from __future__ import annotations
@@ -214,8 +216,10 @@ def clean_city(value: str | None) -> str | None:
     if not value:
         return None
     value = unescape(value)
+    value = unicodedata.normalize("NFC", value)
     value = value.split("/")[0].split("|")[0].split("(")[0]
     value = re.sub(r"\s+", " ", value).strip(" ,;-")
+    value = re.sub(r",?\s*(germany|deutschland)$", "", value, flags=re.I).strip(" ,;")
     if not value or len(value) > 48:
         return None
     return value
@@ -827,8 +831,86 @@ def point_from_hit(hit: dict | None) -> dict | None:
         "longitude": round(lng, 6),
         "countryCode": (address.get("country_code") or "").lower(),
         "state": address.get("state") or "",
-        "city": address.get("city") or address.get("town") or address.get("village") or "",
+        "city": address.get("city") or address.get("town") or address.get("village") or address.get("municipality") or "",
+        "name": hit.get("name") or "",
+        "kind": hit.get("addresstype") or hit.get("type") or "",
     }
+
+
+LOCALITY_KINDS = {
+    "city",
+    "town",
+    "village",
+    "municipality",
+    "administrative",
+    "hamlet",
+    "suburb",
+    "borough",
+    "quarter",
+    "city_district",
+    "state",
+    "county",
+    "locality",
+}
+
+# Nominatim returns the English name for some German cities.
+CITY_EQUIV = {
+    "munich": "munchen",
+    "cologne": "koln",
+    "nuremberg": "nurnberg",
+    "nurnberg": "nurnberg",
+    "vienna": "wien",
+    "copenhagen": "kopenhagen",
+    "kopenhagen": "kopenhagen",
+    "geneva": "genf",
+    "brussels": "brussel",
+    "brussel": "brussel",
+    "strasbourg": "strassburg",
+    "strassburg": "strassburg",
+    "zurich": "zurich",
+    "zuerich": "zurich",
+    "frankfurt am main": "frankfurt",
+}
+
+
+def fold_place(value: str) -> str:
+    text = unicodedata.normalize("NFKD", value or "")
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = text.replace("ß", "ss").lower()
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return CITY_EQUIV.get(text, text)
+
+
+def place_aligns(query: str, value: str) -> bool:
+    name = fold_place(value)
+    if not query or not name:
+        return False
+    return query == name or name.startswith(query + " ") or query.startswith(name + " ")
+
+
+def city_matches(city: str, point: dict) -> bool:
+    query = fold_place(re.split(r",", city or "")[0])
+    if len(query) < 3:
+        return False
+    return place_aligns(query, point.get("city") or "") or place_aligns(query, point.get("name") or "")
+
+
+def accept_headquarters(point: dict | None, city: str | None) -> bool:
+    """Pin the Hauptsitz only when the geocoder returned that place in Germany."""
+    if not in_germany(point) or not city:
+        return False
+    kind = point.get("kind") or ""
+    if kind not in LOCALITY_KINDS:
+        return False
+    query = fold_place(re.split(r",", city)[0])
+    if not city_matches(city, point):
+        return False
+    parent = fold_place(point.get("city") or "")
+    # A hamlet or shop named like the query, sitting inside a different city, is not the Hauptsitz.
+    if parent and not place_aligns(query, parent) and kind in {"hamlet", "suburb", "borough", "quarter", "city_district"}:
+        return False
+    return True
 
 
 def state_matches(code: str | None, state: str) -> bool:
@@ -844,22 +926,31 @@ def in_germany(point: dict | None) -> bool:
 
 
 def geocode_place(city: str | None, street: str | None, postal: str | None, bundesland: str | None, country_hint: str | None) -> dict | None:
-    city = (city or "").strip()
+    city = clean_city(city) or ""
     if not city and not street:
         return None
-    state = BUNDESLAND.get(bundesland or "", "")
-    if bundesland == "INT":
-        state = ""
+    state = "" if bundesland in {None, "INT"} else BUNDESLAND.get(bundesland, "")
     queries = []
     if street and postal and city:
-        queries.append(f"{street}, {postal} {city}")
-    if city and state and (not country_hint or "german" in country_hint.lower() or country_hint.lower() in {"de", "germany", "deutschland"}):
+        queries.append(f"{street}, {postal} {city}, Germany")
+    if city and state:
         queries.append(f"{city}, {state}, Germany")
-    if city and country_hint and bundesland == "INT":
-        queries.append(f"{city}, {country_hint}")
-    if city and bundesland and bundesland != "INT":
+    if city and bundesland != "INT":
         queries.append(f"{city}, Germany")
-    if city and bundesland == "INT":
+        queries.append(f"{city}, Deutschland")
+        primary = re.split(r",", city)[0].strip()
+        if primary and primary != city:
+            if state:
+                queries.append(f"{primary}, {state}, Germany")
+            queries.append(f"{primary}, Germany")
+        # "Strasslach" and "Herzogenrath-Kohlscheid" are the same places under another spelling.
+        if "ss" in city.lower():
+            queries.append(f"{city.replace('ss', 'ß').replace('SS', 'ß')}, Germany")
+        if "-" in primary and bundesland != "INT":
+            left = primary.split("-", 1)[0].strip()
+            if len(left) >= 4:
+                queries.append(f"{left}, Germany")
+    elif city:
         queries.append(city)
     seen = set()
     for query in queries:
@@ -869,11 +960,12 @@ def geocode_place(city: str | None, street: str | None, postal: str | None, bund
         point = point_from_hit(nominatim(query))
         if not point:
             continue
-        if bundesland and bundesland != "INT":
-            if in_germany(point) and state_matches(bundesland, point.get("state") or ""):
+        if street and postal:
+            if in_germany(point):
                 return point
             continue
-        return point
+        if accept_headquarters(point, city):
+            return point
     return None
 
 
@@ -988,20 +1080,14 @@ def build() -> None:
         if site.get("management"):
             company["management"] = [{"name": name} for name in site["management"]]
         if site.get("description"):
-            # Company site wins when both sources describe the business.
             if company["longDescription"]["en"] and site["description"] not in company["longDescription"]["en"]:
                 company["longDescription"]["en"] = site["description"]
             elif not company["longDescription"]["en"]:
                 company["longDescription"]["en"] = site["description"]
-        site_city = site.get("hqCity")
-        if site_city and company.get("hqCity") and norm_name(site_city) != norm_name(company["hqCity"]):
-            company["hqCity"] = site_city
-            company["hqFromWebsite"] = True
-        elif site_city and not company.get("hqCity"):
-            company["hqCity"] = site_city
+        # Hauptsitz stays the headquarters. Website offices are listed beside it.
         company["siteOffices"] = site.get("offices") or []
 
-    # First pass: HTGF / website HQ city.
+    # Pin the Hauptsitz when that place is in Germany.
     print("geocoding headquarters")
     for index, company in enumerate(companies, start=1):
         if index % 25 == 0:
@@ -1023,8 +1109,7 @@ def build() -> None:
                     company.get("bundesland") if in_germany(hq_point) else None,
                 )
             )
-        # Street-level geocoding is reserved for the second pass. Listing the
-        # address text here does not spend a Nominatim query per office.
+        # Other offices stay on the company page. They do not replace Hauptsitz.
         for raw in company.get("siteOffices") or []:
             if raw.get("city") and company.get("hqCity") and norm_name(raw["city"]) == norm_name(company["hqCity"]):
                 if offices and raw.get("street"):
@@ -1038,63 +1123,6 @@ def build() -> None:
                 "latitude": hq_point["latitude"],
                 "longitude": hq_point["longitude"],
                 "source": "hq",
-            }
-
-    # Second pass for companies that still have no pin.
-    print("second pass for missing coordinates")
-    for company in companies:
-        if company.get("pin"):
-            continue
-        queries = []
-        if company.get("hqCity") and company.get("bundesland") and company["bundesland"] != "INT":
-            queries.append((f"{company['hqCity']}, {BUNDESLAND[company['bundesland']]}, Deutschland", company["bundesland"]))
-            queries.append((f"{company['hqCity']}, Deutschland", company["bundesland"]))
-        elif company.get("hqCity"):
-            queries.append((f"{company['hqCity']}", "INT"))
-        for raw in company.get("siteOffices") or []:
-            if raw.get("city"):
-                queries.append((f"{raw.get('street') or ''} {raw.get('postalCode') or ''} {raw['city']}, Germany".strip(), "DE"))
-        for query, kind in queries:
-            point = point_from_hit(nominatim(query))
-            if not in_germany(point):
-                continue
-            if kind not in {"INT", "DE"} and not state_matches(kind, point.get("state") or ""):
-                continue
-            company["pin"] = {
-                "latitude": point["latitude"],
-                "longitude": point["longitude"],
-                "source": "hq",
-            }
-            if company["offices"]:
-                company["offices"][0]["latitude"] = point["latitude"]
-                company["offices"][0]["longitude"] = point["longitude"]
-                company["offices"][0]["country"] = "Germany"
-            break
-        if company.get("pin"):
-            continue
-        german_offices = []
-        for office in company.get("offices") or []:
-            if office.get("role") == "hq":
-                continue
-            point = geocode_place(
-                office.get("city"),
-                office.get("street"),
-                office.get("postalCode"),
-                None,
-                "Germany",
-            )
-            if not in_germany(point):
-                continue
-            office["latitude"] = point["latitude"]
-            office["longitude"] = point["longitude"]
-            office["country"] = "Germany"
-            german_offices.append(office)
-        if len(german_offices) == 1:
-            only = german_offices[0]
-            company["pin"] = {
-                "latitude": only["latitude"],
-                "longitude": only["longitude"],
-                "source": "german-office",
             }
 
     overrides = {}
@@ -1115,7 +1143,6 @@ def build() -> None:
     cleaned = []
     for company in companies:
         company.pop("siteOffices", None)
-        company.pop("hqFromWebsite", None)
         pin = company.get("pin")
         if pin and (pin.get("latitude") is None or pin.get("longitude") is None):
             company["pin"] = None
@@ -1151,12 +1178,10 @@ def write_unpinned(companies: list[dict]) -> None:
         hq = company.get("hqCity") or "—"
         state = BUNDESLAND.get(company.get("bundesland") or "", company.get("bundesland") or "—")
         website = company.get("website") or "—"
-        if company.get("bundesland") == "INT":
-            why = "HQ is outside Germany and there is not exactly one German office with coordinates"
-        elif not company.get("hqCity"):
-            why = "No headquarters city on the HTGF page or the company website"
-        else:
-            why = "Geocoding did not return a coordinate in the HTGF Bundesland"
+        if not company.get("hqCity"):
+            why = "No Hauptsitz on the HTGF company page"
+        elif company.get("bundesland") == "INT" or not company.get("pin"):
+            why = "Hauptsitz is outside Germany" if company.get("bundesland") == "INT" else "Geocoding did not place the Hauptsitz in Germany"
         lines.append(
             f"| {company['name'].replace('|', '/')} | `{company['slug']}` | {hq}, {state} | {website} | {why} |"
         )
