@@ -21,11 +21,12 @@ export function PortfolioMapPopup({
     <article className={isLgUp ? "w-[min(100vw-2rem,20rem)] p-3 pr-7" : "w-[min(100vw-3rem,18rem)] p-3 pr-7"}>
       <div className="min-w-0">
         {hasLogo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={company.logoUrl ?? ""}
-            alt={company.name}
-            className="h-14 w-auto max-w-full object-contain object-left"
+          <CompanyLogo
+            url={company.logoUrl}
+            name={company.name}
+            missing={company.logoMissing}
+            decorative={false}
+            className="h-16 w-full"
           />
         ) : (
           <h3 className="font-display text-base leading-snug text-ink dark:text-fond">{company.name}</h3>
