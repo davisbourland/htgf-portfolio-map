@@ -5,7 +5,6 @@ import {
   COMPANY_STATUSES,
   bundeslandOptions,
   filterCompanies,
-  foundedYears,
   investedYears,
   sectorOptions,
   selectedRegions,
@@ -96,7 +95,6 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     sectorMatch: readString(raw, "sectorMatch") === "all" ? "all" : "any",
     stage: readString(raw, "stage"),
     bundesland: readString(raw, "bundesland"),
-    foundedYears: readYears(raw, "founded"),
     investedYears: readYears(raw, "invested"),
     regions: readRegions(raw),
   };
@@ -133,7 +131,6 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     allStages: t("allStages"),
     bundesland: t("bundesland"),
     allStates: t("allStates"),
-    yearBasisFounded: t("yearBasisFounded"),
     yearBasisInvested: t("yearBasisInvested"),
     yearsSelected: t("yearsSelected", { count: "{count}" }),
     anyYear: t("anyYear"),
@@ -151,7 +148,6 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     sectors: sectorOptions(),
     stages,
     states: stateCodes,
-    foundedYears: foundedYears(),
     investedYears: investedYears(),
     current: query,
     labels,
@@ -162,7 +158,6 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     query.sectors?.length ? "sector" : undefined,
     query.stage,
     query.bundesland,
-    query.foundedYears?.length ? "founded" : undefined,
     query.investedYears?.length ? "invested" : undefined,
   ].filter(Boolean).length;
 

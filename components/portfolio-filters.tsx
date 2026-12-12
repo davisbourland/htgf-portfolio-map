@@ -37,7 +37,6 @@ export type FilterLabels = {
   allStages: string;
   bundesland: string;
   allStates: string;
-  yearBasisFounded: string;
   yearBasisInvested: string;
   yearsSelected: string;
   anyYear: string;
@@ -62,7 +61,6 @@ function buildMapHref(locale: string, state: PortfolioQuery) {
   }
   if (state.stage) params.set("stage", state.stage);
   if (state.bundesland) params.set("bundesland", state.bundesland);
-  for (const year of state.foundedYears ?? []) params.append("founded", String(year));
   for (const year of state.investedYears ?? []) params.append("invested", String(year));
   const regions = state.regions;
   if (regions?.includes("us")) params.append("area", "us");
@@ -79,7 +77,6 @@ export function PortfolioFilters({
   sectors,
   stages,
   states,
-  foundedYears,
   investedYears,
   current,
   labels,
@@ -89,7 +86,6 @@ export function PortfolioFilters({
   sectors: string[];
   stages: string[];
   states: string[];
-  foundedYears: number[];
   investedYears: number[];
   current: PortfolioQuery;
   labels: FilterLabels;
@@ -221,18 +217,6 @@ export function PortfolioFilters({
           className={row ? "w-44 shrink-0" : undefined}
         />
       ) : null}
-      <YearMultiSelect
-        years={foundedYears}
-        selected={current.foundedYears ?? []}
-        label={labels.yearBasisFounded}
-        clearLabel={labels.anyYear}
-        manyLabel={labels.yearsSelected}
-        storageKey="founded"
-        onChange={(foundedYears) =>
-          applyFilters({ ...current, foundedYears: foundedYears.length ? foundedYears : undefined })
-        }
-        className={row ? "w-44 shrink-0" : undefined}
-      />
       <YearMultiSelect
         years={investedYears}
         selected={current.investedYears ?? []}
