@@ -107,15 +107,15 @@ const PIN_RADIUS: ExpressionSpecification = [
   ["linear"],
   ["zoom"],
   1,
-  7,
+  6,
   5,
-  4.5,
+  4,
   8,
-  7,
+  6,
   11,
-  9,
+  8,
   14,
-  13,
+  11,
 ];
 
 const SELECTED_PIN_RADIUS: ExpressionSpecification = [
@@ -123,15 +123,15 @@ const SELECTED_PIN_RADIUS: ExpressionSpecification = [
   ["linear"],
   ["zoom"],
   1,
-  10,
+  9,
   5,
-  7,
+  6,
   8,
-  10,
+  9,
   11,
-  13,
+  11,
   14,
-  17,
+  15,
 ];
 
 const PIN_STROKE_WIDTH: ExpressionSpecification = [

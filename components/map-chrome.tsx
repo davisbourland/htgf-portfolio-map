@@ -64,12 +64,12 @@ export function MapChrome({
 
   return (
     <>
-      <header className="relative isolate shrink-0 overflow-hidden border-b border-ink/20">
+      <header className="relative isolate shrink-0 overflow-hidden border-b border-ink/10 dark:border-white/10">
+        <div className="pointer-events-none absolute inset-0 bg-fond/92 backdrop-blur-[60px] dark:bg-ink/92" aria-hidden />
         <div
-          className="pointer-events-none absolute inset-0 bg-[url('/brand/htgf-gradient.webp')] bg-[length:220%_100%] bg-left"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#fa6446]/8 from-0% via-[#f6dcc8]/5 via-[18%] to-transparent to-[42%] dark:from-[#fa6446]/10 dark:via-transparent dark:to-[36%]"
           aria-hidden
         />
-        <div className="pointer-events-none absolute inset-0 bg-fond/55 backdrop-blur-[60px] dark:bg-ink/80" aria-hidden />
         <div className="relative flex h-14 items-center justify-between gap-2 px-3 sm:h-[3.75rem] sm:gap-4 sm:px-10">
           <div className="flex min-w-0 items-center gap-2 sm:gap-10">
             <Link href={mapHref} onClick={onLogoClick} className="shrink-0" aria-label="HTGF">

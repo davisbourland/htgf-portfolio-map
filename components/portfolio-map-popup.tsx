@@ -14,21 +14,22 @@ export function PortfolioMapPopup({
 }) {
   const isLgUp = useIsLgUp();
 
+  const hasLogo = Boolean(company.logoUrl) && !company.logoMissing;
+
   return (
     <article className={isLgUp ? "w-[min(100vw-2rem,20rem)] p-3 pr-7" : "w-[min(100vw-3rem,18rem)] p-3 pr-7"}>
-      <div className="flex items-start gap-2">
-        <CompanyLogo
-          url={company.logoUrl}
-          name={company.name}
-          missing={company.logoMissing}
-          className="size-14 rounded-2xl"
-        />
-        <div className="min-w-0 flex-1">
-          <h3 className="font-display text-base leading-snug text-ink dark:text-fond">
-            {company.name}
-          </h3>
-          <TileMeta company={company} />
-        </div>
+      <div className="min-w-0">
+        {hasLogo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={company.logoUrl ?? ""}
+            alt={company.name}
+            className="h-14 w-auto max-w-full object-contain object-left"
+          />
+        ) : (
+          <h3 className="font-display text-base leading-snug text-ink dark:text-fond">{company.name}</h3>
+        )}
+        <TileMeta company={company} />
       </div>
       {company.htgfUrl ? (
         <a

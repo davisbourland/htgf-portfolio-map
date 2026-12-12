@@ -14,7 +14,7 @@ import {
 } from "@/lib/portfolio";
 
 const fieldClassName =
-  "h-9 w-full rounded-full border border-brand-200 bg-white px-3 text-sm text-ink outline-none focus:border-berry focus:ring-2 focus:ring-berry/40 dark:border-white/20 dark:bg-ink dark:text-fond";
+  "h-8 w-full rounded-full border border-ink/10 bg-white px-2.5 text-[13px] font-normal! text-ink shadow-sm outline-none transition-colors focus:border-berry focus:ring-2 focus:ring-berry/25 dark:border-white/15 dark:bg-ink dark:text-fond dark:shadow-none";
 
 const SECTOR_KEEP_OPEN_KEY = "htgf-portfolio.keep-sector-filter-open";
 const STATUS_KEEP_OPEN_KEY = "htgf-portfolio.keep-status-filter-open";
@@ -143,13 +143,11 @@ export function PortfolioFilters({
       data-pending={isPending ? "true" : undefined}
     >
       <div
-        className="inline-flex shrink-0 items-center gap-2 border border-brand-200 bg-fond px-2 py-1 dark:border-white/15 dark:bg-white/5"
+        className="inline-flex shrink-0 items-baseline gap-2.5"
         role="group"
         aria-label={labels.regionLabel}
       >
-        <span className="text-[0.7rem] font-medium uppercase tracking-[0.08em] text-ink/55 dark:text-fond/55">
-          {labels.regionLabel}
-        </span>
+        <span className="text-[13px] text-ink dark:text-fond">{labels.regionLabel}</span>
         {REGIONS.map((mode) => {
           const active = regions.includes(mode);
           return (
@@ -161,8 +159,8 @@ export function PortfolioFilters({
               onClick={() => toggleRegion(mode)}
               className={
                 active
-                  ? "border-b-2 border-ink px-1 py-0.5 text-sm font-medium text-ink dark:border-fond dark:text-fond"
-                  : "border-b-2 border-transparent px-1 py-0.5 text-sm text-ink/45 hover:text-ink dark:text-fond/45 dark:hover:text-fond"
+                  ? "border-b-2 border-berry pb-0.5 text-[13px] font-medium text-ink dark:text-fond"
+                  : "border-b-2 border-transparent pb-0.5 text-[13px] text-ink/40 hover:text-ink/70 dark:text-fond/40 dark:hover:text-fond/70"
               }
             >
               {regionShort[mode]}
@@ -179,7 +177,7 @@ export function PortfolioFilters({
             status: next.length === 0 || next.length === COMPANY_STATUSES.length ? undefined : next,
           })
         }
-        className={row ? "w-40 shrink-0" : undefined}
+        className={row ? "w-32 shrink-0" : undefined}
       />
 
       <SectorMultiSelect
@@ -189,7 +187,7 @@ export function PortfolioFilters({
         match={current.sectorMatch ?? "any"}
         onMatch={(sectorMatch) => applyFilters({ ...current, sectorMatch })}
         onChange={(next) => applyFilters({ ...current, sectors: next.length ? next : undefined })}
-        className={row ? "w-40 shrink-0" : undefined}
+        className={row ? "w-36 shrink-0" : undefined}
       />
       <SelectField
         label={labels.stage}
@@ -214,7 +212,7 @@ export function PortfolioFilters({
             value: code,
             label: labels.stateLabels[code] ?? code,
           }))}
-          className={row ? "w-44 shrink-0" : undefined}
+          className={row ? "w-36 shrink-0" : undefined}
         />
       ) : null}
       <YearMultiSelect
@@ -227,7 +225,7 @@ export function PortfolioFilters({
         onChange={(investedYears) =>
           applyFilters({ ...current, investedYears: investedYears.length ? investedYears : undefined })
         }
-        className={row ? "w-52 shrink-0" : undefined}
+        className={row ? "w-48 shrink-0" : undefined}
       />
       <Link
         href={buildMapHref(locale, { regions: current.regions })}
@@ -237,7 +235,7 @@ export function PortfolioFilters({
             writeMapViewState({ ...saved, geoQuery: "" });
           }
         }}
-        className="inline-flex h-9 shrink-0 items-center rounded-full border border-brand-200 px-3 text-sm font-medium text-ink hover:bg-white dark:border-white/20 dark:text-fond"
+        className="inline-flex h-8 shrink-0 items-center rounded-full border border-ink/10 bg-white px-2.5 text-[13px] text-ink shadow-sm hover:border-ink/25 dark:border-white/15 dark:bg-ink dark:text-fond dark:shadow-none"
       >
         {labels.resetButton}
       </Link>
@@ -298,13 +296,13 @@ function SelectField({
   allowEmpty?: boolean;
 }) {
   return (
-    <label className={className ?? "w-full"}>
+    <label className={`relative ${className ?? "w-full"}`}>
       <span className="sr-only">{label}</span>
       <select
         aria-label={label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className={fieldClassName}
+        className={`${fieldClassName} appearance-none pr-7`}
       >
         {allowEmpty ? <option value="">{placeholder}</option> : null}
         {options.map((option) => (
@@ -313,6 +311,9 @@ function SelectField({
           </option>
         ))}
       </select>
+      <span aria-hidden className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-[11px] text-ink/40 dark:text-fond/45">
+        ▾
+      </span>
     </label>
   );
 }
@@ -672,7 +673,7 @@ function YearMultiSelect({
         }`}
       >
         <span className="truncate">{summary}</span>
-        <span aria-hidden className="text-berry">
+        <span aria-hidden className="text-[11px] text-ink/40 dark:text-fond/45">
           ▾
         </span>
       </button>

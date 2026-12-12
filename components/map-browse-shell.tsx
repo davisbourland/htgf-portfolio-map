@@ -136,7 +136,6 @@ export function MapBrowseShell({
   const itemRefs = useRef(new Map<string, HTMLLIElement>());
   const didRestoreSelectionRef = useRef(false);
   const dragRef = useRef<{ startY: number; startSnap: SheetSnap } | null>(null);
-  const previousSheetSnapRef = useRef(sheetSnap);
 
   useEffect(() => {
     prefetchMapAssets();
@@ -177,40 +176,38 @@ export function MapBrowseShell({
 
   useEffect(() => {
     if (!selectedId) return;
-    if (!isLgUp && sheetSnap === "peek") {
-      previousSheetSnapRef.current = sheetSnap;
-      return;
-    }
-    const openedFromPeek = !isLgUp && previousSheetSnapRef.current === "peek" && sheetSnap !== "peek";
-    previousSheetSnapRef.current = sheetSnap;
+    if (!isLgUp && sheetSnap === "peek") return;
     let cancelled = false;
-    let attempts = 0;
-    const scrollSelectedIntoView = () => {
+    let frame = 0;
+
+    const alignToTop = () => {
       const item = itemRefs.current.get(selectedId);
       if (!item) return false;
       const container = item.closest("[data-map-list-scroll]") as HTMLElement | null;
       if (!container) return false;
       const style = window.getComputedStyle(container);
       if (style.display === "none" || container.clientHeight < 64) return false;
-      const containerRect = container.getBoundingClientRect();
-      const itemRect = item.getBoundingClientRect();
-      const itemTopInContent = itemRect.top - containerRect.top + container.scrollTop;
-      const target = Math.max(0, itemTopInContent - 12);
-      const maxScroll = Math.max(0, container.scrollHeight - container.clientHeight);
-      container.scrollTo({ top: Math.min(target, maxScroll), behavior: "auto" });
-      return true;
+      const delta = item.getBoundingClientRect().top - container.getBoundingClientRect().top;
+      if (Math.abs(delta) > 1) container.scrollTop += delta;
+      const remaining = item.getBoundingClientRect().top - container.getBoundingClientRect().top;
+      return Math.abs(remaining) <= 1;
     };
-    const tryScroll = () => {
+
+    const tick = () => {
       if (cancelled) return;
-      if (scrollSelectedIntoView()) return;
-      if (attempts++ < 16) requestAnimationFrame(tryScroll);
+      const settled = alignToTop();
+      frame += 1;
+      // The sheet height eases for 200ms. Stop once the row is on the top edge,
+      // and always stop so a row near the end of the list cannot loop forever.
+      if (!settled && frame < 24) requestAnimationFrame(tick);
     };
-    const timer = window.setTimeout(() => requestAnimationFrame(tryScroll), openedFromPeek ? 220 : 0);
+
+    const start = requestAnimationFrame(tick);
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
+      cancelAnimationFrame(start);
     };
-  }, [selectedId, companies, sheetSnap, isLgUp]);
+  }, [selectedId, visibleCompanies, sheetSnap, isLgUp]);
 
   useEffect(() => {
     if (!filtersOpen) return;
@@ -257,7 +254,6 @@ export function MapBrowseShell({
           {visibleCompanies.map((company) => (
             <li
               key={company.id}
-              className="[content-visibility:auto] [contain-intrinsic-size:auto_8.5rem]"
               ref={(node) => {
                 if (node) itemRefs.current.set(company.id, node);
                 else itemRefs.current.delete(company.id);
