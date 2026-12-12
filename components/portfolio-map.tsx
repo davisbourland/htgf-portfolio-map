@@ -144,21 +144,31 @@ const PIN_STROKE_WIDTH: ExpressionSpecification = [
   2,
 ];
 
-/** Quiet paper basemap. Status pins stay easier to see than the ground. */
-const QUIET_MAP = {
-  background: "#f4f2ef",
-  land: "#e7ece6",
-  landOutline: "#d8dfd6",
-  residential: "hsla(40, 8%, 94%, 0.7)",
-  water: "#d5e1e8",
-  waterway: "#c3d3dc",
-  building: "#f7f5f2",
-  buildingOutline: "#e4e0da",
-  road: "#ffffff",
-  roadCasing: "#ddd8d1",
-  highway: "#ebe6df",
-  highwayCasing: "#d4cec6",
-  path: "#f7f5f2",
+/**
+ * Google Maps colors, pulled back to pastel so the status pins stay clearer
+ * than the ground. Shaded relief stays off.
+ */
+const GOOGLE_PASTEL = {
+  background: "#f4f1ea",
+  park: "#c3e4b0",
+  parkOutline: "#a8d48f",
+  grass: "#d2ebc0",
+  wood: "#b5dba6",
+  pitch: "#c9e6b4",
+  cemetery: "#d8ead0",
+  sand: "#f6edd0",
+  residential: "hsla(40, 28%, 96%, 0.6)",
+  water: "#aed8f7",
+  waterway: "#96c9f2",
+  building: "#f6f3ee",
+  buildingOutline: "#e0d9cc",
+  roadFill: "#ffffff",
+  roadMinorCasing: "#e4ddd2",
+  roadMajorFill: "#ffe9a8",
+  roadMajorCasing: "#f3d48a",
+  motorwayFill: "#f6c96a",
+  motorwayCasing: "#e8b15a",
+  path: "#ffffff",
 } as const;
 
 type MapStyleJson = {
@@ -197,33 +207,49 @@ async function buildFlatMapStyle(): Promise<StyleSpecification> {
         const { maxzoom: _maxzoom, ...rest } = layer;
         void _maxzoom;
         paintLayer(rest, {
-          "fill-color": QUIET_MAP.building,
-          "fill-outline-color": QUIET_MAP.buildingOutline,
+          "fill-color": GOOGLE_PASTEL.building,
+          "fill-outline-color": GOOGLE_PASTEL.buildingOutline,
         });
         return { ...rest, minzoom: layer.minzoom ?? 13 };
       }
-      if (id === "background") paintLayer(layer, { "background-color": QUIET_MAP.background });
-      else if (id === "park_outline") paintLayer(layer, { "line-color": QUIET_MAP.landOutline });
-      else if (id === "water") paintLayer(layer, { "fill-color": QUIET_MAP.water });
-      else if (layer.type === "line" && id.startsWith("waterway")) {
-        paintLayer(layer, { "line-color": QUIET_MAP.waterway });
-      } else if (id === "landcover_wetland") {
+      if (id === "background") paintLayer(layer, { "background-color": GOOGLE_PASTEL.background });
+      else if (id === "park") {
+        paintLayer(layer, {
+          "fill-color": GOOGLE_PASTEL.park,
+          "fill-opacity": 0.9,
+          "fill-outline-color": GOOGLE_PASTEL.parkOutline,
+        });
+      } else if (id === "park_outline") paintLayer(layer, { "line-color": GOOGLE_PASTEL.parkOutline });
+      else if (id === "landcover_grass") {
+        paintLayer(layer, { "fill-color": GOOGLE_PASTEL.grass, "fill-opacity": 0.7 });
+      } else if (id === "landcover_wood") {
+        paintLayer(layer, { "fill-color": GOOGLE_PASTEL.wood, "fill-opacity": 0.65 });
+      } else if (id === "landcover_sand") paintLayer(layer, { "fill-color": GOOGLE_PASTEL.sand, "fill-opacity": 0.7 });
+      else if (id === "landcover_wetland") {
         const paint = { ...(layer.paint ?? {}) };
         delete paint["fill-pattern"];
-        layer.paint = { ...paint, "fill-color": QUIET_MAP.land, "fill-opacity": 0.35 };
-      } else if (layer.type === "fill" && (id === "park" || id.startsWith("landcover_") || id.startsWith("landuse_"))) {
-        paintLayer(layer, {
-          "fill-color": id === "landuse_residential" ? QUIET_MAP.residential : QUIET_MAP.land,
-          "fill-opacity": id === "landuse_residential" ? 0.7 : 0.45,
-        });
-      } else if (layer.type === "line" && /^(road|tunnel|bridge)_motorway/.test(id)) {
-        paintLayer(layer, {
-          "line-color": id.endsWith("_casing") ? QUIET_MAP.highwayCasing : QUIET_MAP.highway,
-        });
-      } else if (layer.type === "line" && /^(road|tunnel|bridge)_/.test(id)) {
-        paintLayer(layer, {
-          "line-color": id.includes("casing") ? QUIET_MAP.roadCasing : id.includes("path") ? QUIET_MAP.path : QUIET_MAP.road,
-        });
+        layer.paint = { ...paint, "fill-color": GOOGLE_PASTEL.grass, "fill-opacity": 0.45 };
+      } else if (id === "landuse_pitch" || id === "landuse_track") {
+        paintLayer(layer, { "fill-color": GOOGLE_PASTEL.pitch });
+      } else if (id === "landuse_cemetery") paintLayer(layer, { "fill-color": GOOGLE_PASTEL.cemetery });
+      else if (id === "landuse_residential") paintLayer(layer, { "fill-color": GOOGLE_PASTEL.residential });
+      else if (id === "water") paintLayer(layer, { "fill-color": GOOGLE_PASTEL.water });
+      else if (layer.type === "line" && id.startsWith("waterway")) {
+        paintLayer(layer, { "line-color": GOOGLE_PASTEL.waterway });
+      } else if (layer.type === "line" && (/^(road|tunnel|bridge)_(minor|service_track|street)$/.test(id) || id === "bridge_street" || id === "tunnel_minor")) {
+        paintLayer(layer, { "line-color": GOOGLE_PASTEL.roadFill });
+      } else if (layer.type === "line" && (/^(road|tunnel|bridge)_(minor|service_track|street)_casing$/.test(id) || id === "bridge_path_pedestrian_casing")) {
+        paintLayer(layer, { "line-color": GOOGLE_PASTEL.roadMinorCasing });
+      } else if (layer.type === "line" && /^(road|tunnel|bridge)_(secondary_tertiary|trunk_primary|link)$/.test(id)) {
+        paintLayer(layer, { "line-color": GOOGLE_PASTEL.roadMajorFill });
+      } else if (layer.type === "line" && /^(road|tunnel|bridge)_(secondary_tertiary|trunk_primary|link)_casing$/.test(id)) {
+        paintLayer(layer, { "line-color": GOOGLE_PASTEL.roadMajorCasing });
+      } else if (layer.type === "line" && /^(road|tunnel|bridge)_motorway(_link)?$/.test(id)) {
+        paintLayer(layer, { "line-color": GOOGLE_PASTEL.motorwayFill });
+      } else if (layer.type === "line" && /^(road|tunnel|bridge)_motorway(_link)?_casing$/.test(id)) {
+        paintLayer(layer, { "line-color": GOOGLE_PASTEL.motorwayCasing });
+      } else if (layer.type === "line" && (id === "road_path_pedestrian" || id === "bridge_path_pedestrian" || id === "tunnel_path_pedestrian")) {
+        paintLayer(layer, { "line-color": GOOGLE_PASTEL.path });
       }
       return layer;
     });
