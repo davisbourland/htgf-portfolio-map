@@ -30,6 +30,7 @@
     "sectorMatchLabel": "Sektoren passen",
     "stage": "Letzte Runde",
     "allStages": "Letzte Runde",
+    "roundsSelected": "{count} Runden",
     "bundesland": "Bundesland",
     "regionLabel": "Region",
     "regionGermany": "Deutschland",

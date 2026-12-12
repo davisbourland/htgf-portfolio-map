@@ -19,6 +19,7 @@ const fieldClassName =
 const SECTOR_KEEP_OPEN_KEY = "htgf-portfolio.keep-sector-filter-open";
 const STATUS_KEEP_OPEN_KEY = "htgf-portfolio.keep-status-filter-open";
 const YEAR_KEEP_OPEN_KEY = "htgf-portfolio.keep-year-filter-open";
+const ROUND_KEEP_OPEN_KEY = "htgf-portfolio.keep-round-filter-open";
 
 export type FilterLabels = {
   searchPlaceholder: string;
@@ -35,13 +36,13 @@ export type FilterLabels = {
   sectorMatchLabel: string;
   stage: string;
   allStages: string;
+  roundsSelected: string;
   bundesland: string;
   allStates: string;
   yearBasisInvested: string;
   yearsSelected: string;
   anyYear: string;
   statusLabels: Record<CompanyStatus, string>;
-  stageLabels: Record<string, string>;
   stateLabels: Record<string, string>;
   regionLabel: string;
   regionGermany: string;
@@ -60,6 +61,7 @@ function buildMapHref(locale: string, state: PortfolioQuery) {
     params.set("sectorMatch", "all");
   }
   if (state.stage) params.set("stage", state.stage);
+  for (const round of state.lastRounds ?? []) params.append("round", round);
   if (state.bundesland) params.set("bundesland", state.bundesland);
   for (const year of state.investedYears ?? []) params.append("invested", String(year));
   const regions = state.regions;
@@ -75,7 +77,7 @@ function buildMapHref(locale: string, state: PortfolioQuery) {
 export function PortfolioFilters({
   locale,
   sectors,
-  stages,
+  rounds,
   states,
   investedYears,
   current,
@@ -84,7 +86,7 @@ export function PortfolioFilters({
 }: {
   locale: string;
   sectors: string[];
-  stages: string[];
+  rounds: string[];
   states: string[];
   investedYears: number[];
   current: PortfolioQuery;
@@ -189,16 +191,17 @@ export function PortfolioFilters({
         onChange={(next) => applyFilters({ ...current, sectors: next.length ? next : undefined })}
         className={row ? "w-36 shrink-0" : undefined}
       />
-      <SelectField
-        label={labels.stage}
-        value={current.stage ?? ""}
-        placeholder={labels.allStages}
-        onChange={(stage) => applyFilters({ ...current, stage: stage || undefined })}
-        options={stages.map((stage) => ({
-          value: stage,
-          label: labels.stageLabels[stage] ?? stage,
-        }))}
-        className={row ? "w-36 shrink-0" : undefined}
+      <RoundMultiSelect
+        rounds={rounds}
+        selected={current.lastRounds ?? []}
+        labels={labels}
+        onChange={(next) =>
+          applyFilters({
+            ...current,
+            lastRounds: next.length === 0 || next.length === rounds.length ? undefined : next,
+          })
+        }
+        className={row ? "w-40 shrink-0" : undefined}
       />
       {germanyOnly ? (
         <SelectField
@@ -468,6 +471,126 @@ function SectorMultiSelect({
               </label>
             );
           })}
+            </div>,
+            document.body,
+          )
+        : null}
+    </div>
+  );
+}
+
+function RoundMultiSelect({
+  rounds,
+  selected,
+  labels,
+  onChange,
+  className,
+}: {
+  rounds: string[];
+  selected: string[];
+  labels: FilterLabels;
+  onChange: (next: string[]) => void;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+  const menuStyle = useFixedMenu(open, rootRef, 280);
+  const chosen = selected.length > 0 ? selected : rounds;
+  const allOn = chosen.length === rounds.length;
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(ROUND_KEEP_OPEN_KEY) === "1") {
+        sessionStorage.removeItem(ROUND_KEEP_OPEN_KEY);
+        queueMicrotask(() => setOpen(true));
+      }
+    } catch {
+      // Ignore storage failures.
+    }
+  }, [selected]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onPointerDown(event: MouseEvent) {
+      const target = event.target as Node;
+      if (!rootRef.current?.contains(target) && !menuRef.current?.contains(target)) setOpen(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const summary = allOn
+    ? labels.allStages
+    : chosen.length === 1
+      ? chosen[0]
+      : labels.roundsSelected.replace("{count}", String(chosen.length));
+
+  return (
+    <div ref={rootRef} className={`relative ${className ?? "w-full"}`}>
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-label={labels.stage}
+        onClick={() => setOpen((value) => !value)}
+        className={`${fieldClassName} flex items-center justify-between gap-2 text-left ${
+          allOn ? "" : "border-ink"
+        }`}
+      >
+        <span className="truncate">{summary}</span>
+        <span aria-hidden className="text-ink/50 dark:text-fond/50">
+          ▾
+        </span>
+      </button>
+      {open
+        ? createPortal(
+            <div
+              ref={menuRef}
+              id={listId}
+              role="listbox"
+              aria-multiselectable="true"
+              aria-label={labels.stage}
+              style={menuStyle}
+              className="max-h-64 overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
+            >
+              {rounds.map((round) => {
+                const checked = chosen.includes(round);
+                return (
+                  <label
+                    key={round}
+                    className="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm text-ink hover:bg-fond dark:text-fond dark:hover:bg-white/5"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => {
+                        const next = checked
+                          ? chosen.filter((item) => item !== round)
+                          : [...chosen, round];
+                        if (next.length === 0) return;
+                        try {
+                          sessionStorage.setItem(ROUND_KEEP_OPEN_KEY, "1");
+                        } catch {
+                          // Ignore storage failures.
+                        }
+                        onChange(next);
+                      }}
+                      className="size-4 accent-ink"
+                    />
+                    <span>{round}</span>
+                  </label>
+                );
+              })}
             </div>,
             document.body,
           )

@@ -125,7 +125,13 @@ export function MapBrowseShell({
     const needle = listQuery.trim().toLowerCase();
     return companies.filter((company) => {
       if (!needle) return !company.unplaced;
-      const blob = [company.name, company.shortDescription, company.sectors.join(" "), company.stageLabel ?? ""]
+      const blob = [
+        company.name,
+        company.shortDescription,
+        company.sectors.join(" "),
+        company.stageLabel ?? "",
+        company.lastRound ?? "",
+      ]
         .join("\n")
         .toLowerCase();
       return blob.includes(needle);

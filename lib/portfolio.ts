@@ -95,6 +95,8 @@ export type Company = {
   sectorGuessed: boolean;
   streetMissing: boolean;
   stage: string | null;
+  /** Latest funding round for an active company. Absent for exited and IPO companies. */
+  lastRound?: string | null;
   bundesland: string | null;
   foundedYear: number | null;
   investedSince: number | null;
@@ -119,6 +121,7 @@ export type MapCompany = {
   sectors: string[];
   stage: string | null;
   stageLabel: string | null;
+  lastRound: string | null;
   foundedYear: number | null;
   shortDescription: string;
   logoUrl: string | null;
@@ -138,6 +141,8 @@ export type PortfolioQuery = {
   sectors?: string[];
   sectorMatch?: "any" | "all";
   stage?: string;
+  /** Last funding rounds to include. Empty or missing means every company. */
+  lastRounds?: string[];
   bundesland?: string;
   /** Founded years to include. Empty means every year. */
   foundedYears?: number[];
@@ -174,6 +179,30 @@ export function textFor(locale: string, value: LocalizedText | undefined): strin
   if (!value) return "";
   if (locale === "en") return value.en || value.de || "";
   return value.de || value.en || "";
+}
+
+function roundSortKey(label: string): string {
+  const text = label.toLowerCase();
+  let family = "9";
+  if (text.includes("pre-seed") || text.includes("pre seed")) family = "0";
+  else if (/\bseed\b/.test(text)) family = "1";
+  else if (text.includes("pre-series") || text.includes("pre series")) family = "2";
+  else if (/series\s*a\b/.test(text)) family = "3";
+  else if (/series\s*b\b/.test(text)) family = "4";
+  else if (/series\s*c\b/.test(text)) family = "5";
+  else if (/series\s*d\b/.test(text)) family = "6";
+  else if (/series\s*[ef]\b/.test(text)) family = "7";
+  return `${family} ${text}`;
+}
+
+export function lastRoundOptions(): string[] {
+  const present = new Set<string>();
+  for (const company of file.companies) {
+    if (company.lastRound) present.add(company.lastRound);
+  }
+  return [...present].sort(
+    (a, b) => roundSortKey(a).localeCompare(roundSortKey(b), "en") || a.localeCompare(b, "en"),
+  );
 }
 
 export function stageOptions(): string[] {
@@ -267,6 +296,7 @@ export function filterCompanies(query: PortfolioQuery): Company[] {
       if (matchAll ? !sectors.every(has) : !sectors.some(has)) return false;
     }
     if (query.stage && company.stage !== query.stage) return false;
+    if (query.lastRounds?.length && !query.lastRounds.includes(company.lastRound ?? "")) return false;
     const regions = selectedRegions(query);
     const germanyOnly = regions.length === 1 && regions[0] === "germany";
     if (germanyOnly && query.bundesland && company.bundesland !== query.bundesland) return false;
@@ -316,6 +346,7 @@ export function toMapCompany(
     sectors: company.sectors,
     stage: company.stage,
     stageLabel,
+    lastRound: company.lastRound ?? null,
     foundedYear: company.foundedYear,
     shortDescription:
       textFor(locale, company.longDescription) || textFor(locale, company.shortDescription),

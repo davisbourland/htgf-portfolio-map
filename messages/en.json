@@ -30,6 +30,7 @@
     "sectorMatchLabel": "Sectors match",
     "stage": "Last round",
     "allStages": "Last round",
+    "roundsSelected": "{count} rounds",
     "bundesland": "Bundesland",
     "regionLabel": "Region",
     "regionGermany": "Germany",

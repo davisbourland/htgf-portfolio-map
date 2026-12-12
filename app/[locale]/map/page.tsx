@@ -6,6 +6,7 @@ import {
   bundeslandOptions,
   filterCompanies,
   investedYears,
+  lastRoundOptions,
   sectorOptions,
   selectedRegions,
   stageOptions,
@@ -94,12 +95,14 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     sectors: readList(raw, "sector"),
     sectorMatch: readString(raw, "sectorMatch") === "all" ? "all" : "any",
     stage: readString(raw, "stage"),
+    lastRounds: readList(raw, "round"),
     bundesland: readString(raw, "bundesland"),
     investedYears: readYears(raw, "invested"),
     regions: readRegions(raw),
   };
 
   const companies = filterCompanies(query);
+  const rounds = lastRoundOptions();
   const stages = stageOptions();
   const stageLabels = Object.fromEntries(
     stages.map((stage) => [stage, tStage.has(stage) ? tStage(stage) : stage]),
@@ -129,13 +132,13 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     sectorMatchLabel: t("sectorMatchLabel"),
     stage: t("stage"),
     allStages: t("allStages"),
+    roundsSelected: t("roundsSelected", { count: "{count}" }),
     bundesland: t("bundesland"),
     allStates: t("allStates"),
     yearBasisInvested: t("yearBasisInvested"),
     yearsSelected: t("yearsSelected", { count: "{count}" }),
     anyYear: t("anyYear"),
     statusLabels,
-    stageLabels,
     stateLabels,
     regionLabel: t("regionLabel"),
     regionGermany: t("regionGermany"),
@@ -146,7 +149,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
   const filterProps = {
     locale,
     sectors: sectorOptions(),
-    stages,
+    rounds,
     states: stateCodes,
     investedYears: investedYears(),
     current: query,
@@ -157,6 +160,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     query.status?.length ? "status" : undefined,
     query.sectors?.length ? "sector" : undefined,
     query.stage,
+    query.lastRounds?.length ? "round" : undefined,
     query.bundesland,
     query.investedYears?.length ? "invested" : undefined,
   ].filter(Boolean).length;

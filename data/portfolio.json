@@ -121,6 +121,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2020,
@@ -176,6 +177,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "Series A extension",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2019,
@@ -228,6 +230,7 @@
         "Optics/Photonics"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2024,
@@ -280,6 +283,7 @@
         "Immunology"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": null,
       "foundedYear": null,
       "investedSince": 2021,
@@ -480,6 +484,7 @@
         "Marketing"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2016,
@@ -530,6 +535,7 @@
         "Healthcare IT / Infrastructure"
       ],
       "stage": null,
+      "lastRound": "erste Finanzierungsrunde",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2012,
@@ -592,6 +598,7 @@
         "Quantum"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -644,6 +651,7 @@
         "Green Chemicals"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2024,
@@ -695,6 +703,7 @@
         "Digital Tech"
       ],
       "stage": null,
+      "lastRound": "Pre-Series A+",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2019,
@@ -750,6 +759,7 @@
         "Energy Generation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2022,
@@ -801,6 +811,7 @@
         "Sensor Technology & Digital Chemistry"
       ],
       "stage": null,
+      "lastRound": "HTGF first investment",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2023,
@@ -860,6 +871,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2023,
@@ -914,6 +926,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2020,
@@ -967,6 +980,7 @@
         "Sensor Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2025,
@@ -1019,6 +1033,7 @@
         "Mobility & Logistics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": 1991,
       "investedSince": 2018,
@@ -1076,6 +1091,7 @@
         "Vertical OS"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2023,
@@ -1140,6 +1156,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2025,
@@ -1195,6 +1212,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "Series D",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2019,
@@ -1247,6 +1265,7 @@
         "Pain"
       ],
       "stage": null,
+      "lastRound": "financing round",
       "bundesland": "NW",
       "foundedYear": 1984,
       "investedSince": 2012,
@@ -1303,6 +1322,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "Wachstumsfinanzierung",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2014,
@@ -1354,6 +1374,7 @@
         "Defense Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2025,
@@ -1410,6 +1431,7 @@
         "Rehabilitation"
       ],
       "stage": null,
+      "lastRound": "Series A2",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2021,
@@ -1468,6 +1490,7 @@
         "Mobility & Logistics"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2023,
@@ -1573,6 +1596,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2017,
@@ -1629,6 +1653,7 @@
         "Future of Work"
       ],
       "stage": null,
+      "lastRound": "HTGF first investment",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2025,
@@ -1812,6 +1837,7 @@
         "Cardiac Devices"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2020,
@@ -1873,6 +1899,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "Finanzierung",
       "bundesland": "BY",
       "foundedYear": 2019,
       "investedSince": 2021,
@@ -2033,6 +2060,7 @@
         "Cyber Security"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2026,
@@ -2091,6 +2119,7 @@
         "Cardiac Devices"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -2204,6 +2233,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "BE",
       "foundedYear": 2015,
       "investedSince": 2015,
@@ -2257,6 +2287,7 @@
         "New Space"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2023,
@@ -2311,6 +2342,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2019,
@@ -2363,6 +2395,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2024,
@@ -2424,6 +2457,7 @@
         "Hearing Loss"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2012,
@@ -2475,6 +2509,7 @@
         "RegTech / LegalTech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2023,
@@ -2532,6 +2567,7 @@
         "Energy Generation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2024,
@@ -2585,6 +2621,7 @@
         "Mobility & Logistics"
       ],
       "stage": null,
+      "lastRound": "Wachstumsfinanzierung",
       "bundesland": "BE",
       "foundedYear": 2008,
       "investedSince": 2009,
@@ -2651,6 +2688,7 @@
         "RegTech / LegalTech"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2026,
@@ -2703,6 +2741,7 @@
         "Vertical OS"
       ],
       "stage": null,
+      "lastRound": "strategic investment",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2021,
@@ -2820,6 +2859,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "strategic investment",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2021,
@@ -2887,6 +2927,7 @@
         "Future of Work"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2022,
@@ -2938,6 +2979,7 @@
         "Fintech"
       ],
       "stage": "series-a",
+      "lastRound": "Seed",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2023,
@@ -2992,6 +3034,7 @@
         "Advanced Materials"
       ],
       "stage": "series-a",
+      "lastRound": "funding round",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2020,
@@ -3197,6 +3240,7 @@
         "Sustainable Raw Materials"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2015,
@@ -3247,6 +3291,7 @@
         "Drug Delivery"
       ],
       "stage": null,
+      "lastRound": "financing round",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2019,
@@ -3305,6 +3350,7 @@
         "New Materials"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2024,
@@ -3417,6 +3463,7 @@
         "Mobility & Logistics"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2018,
@@ -3470,6 +3517,7 @@
         "Other"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2026,
@@ -3523,6 +3571,7 @@
         "New Materials"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2023,
@@ -3628,6 +3677,7 @@
         "Digital Therapeutics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2022,
@@ -3730,6 +3780,7 @@
         "Marketing"
       ],
       "stage": null,
+      "lastRound": "Wachstumsfinanzierung",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2011,
@@ -3787,6 +3838,7 @@
         "Energy Generation"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2023,
@@ -3838,6 +3890,7 @@
         "Diagnostics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2025,
@@ -3999,6 +4052,7 @@
         "Healthcare IT / Infrastructure"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HB",
       "foundedYear": null,
       "investedSince": 2023,
@@ -4051,6 +4105,7 @@
         "Vertical OS"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2016,
@@ -4159,6 +4214,7 @@
         "Neuromodulation"
       ],
       "stage": null,
+      "lastRound": "Series C",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2019,
@@ -4212,6 +4268,7 @@
         "RegTech / LegalTech"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2022,
@@ -4312,6 +4369,7 @@
         "Semiconductors"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2023,
@@ -4418,6 +4476,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BB",
       "foundedYear": null,
       "investedSince": 2020,
@@ -4473,6 +4532,7 @@
         "Patient monitoring"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2026,
@@ -4529,6 +4589,7 @@
         "Data Analytics"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2007,
@@ -4580,6 +4641,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Folgefinanzierungsrunde",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2015,
@@ -4633,6 +4695,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2024,
@@ -4687,6 +4750,7 @@
         "Performance Materials"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2025,
@@ -4791,6 +4855,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2019,
@@ -4842,6 +4907,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -4894,6 +4960,7 @@
         "Carbon Capture & Utilization"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2024,
@@ -4945,6 +5012,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2026,
@@ -5241,6 +5309,7 @@
         "Food"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2015,
@@ -5292,6 +5361,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2019,
@@ -5446,6 +5516,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "zweite Finanzierungsrunde",
       "bundesland": null,
       "foundedYear": null,
       "investedSince": 2010,
@@ -5503,6 +5574,7 @@
         "Semiconductors"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2025,
@@ -5555,6 +5627,7 @@
         "Cardiac Devices"
       ],
       "stage": null,
+      "lastRound": "EIC Accelerator blended financing",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2014,
@@ -5711,6 +5784,7 @@
         "Neuromodulation"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2011,
@@ -5764,6 +5838,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Seed extension",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2022,
@@ -5817,6 +5892,7 @@
         "Marketing"
       ],
       "stage": null,
+      "lastRound": "Series C",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2009,
@@ -5877,6 +5953,7 @@
         "Semiconductors"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2022,
@@ -5996,6 +6073,7 @@
         "Cardiology"
       ],
       "stage": null,
+      "lastRound": "Series B extension",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2009,
@@ -6049,6 +6127,7 @@
         "Data Analytics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": 2020,
       "investedSince": 2024,
@@ -6312,6 +6391,7 @@
         "Orthopedics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2023,
@@ -6364,6 +6444,7 @@
         "Immunology"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -6416,6 +6497,7 @@
         "Optics/Photonics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HH",
       "foundedYear": 2015,
       "investedSince": 2016,
@@ -6470,6 +6552,7 @@
         "Sustainable Raw Materials"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2024,
@@ -6625,6 +6708,7 @@
         "Data Analytics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2019,
@@ -6676,6 +6760,7 @@
         "New Space"
       ],
       "stage": null,
+      "lastRound": "Series A+",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2020,
@@ -6741,6 +6826,7 @@
         "Future of Work"
       ],
       "stage": null,
+      "lastRound": "Pre-Series A",
       "bundesland": "BE",
       "foundedYear": 2017,
       "investedSince": 2019,
@@ -6805,6 +6891,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2022,
@@ -6862,6 +6949,7 @@
         "Future of Work"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2022,
@@ -6917,6 +7005,7 @@
         "Quantum"
       ],
       "stage": null,
+      "lastRound": "Series A extension",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -6974,6 +7063,7 @@
         "RegTech / LegalTech"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2024,
@@ -7031,6 +7121,7 @@
         "Vertical OS"
       ],
       "stage": "seed",
+      "lastRound": "Pre-Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2026,
@@ -7092,6 +7183,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "NI",
       "foundedYear": null,
       "investedSince": 2025,
@@ -7149,6 +7241,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2019,
@@ -7251,6 +7344,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2019,
@@ -7302,6 +7396,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2023,
@@ -7357,6 +7452,7 @@
         "Performance Materials"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -7408,6 +7504,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2023,
@@ -7464,6 +7561,7 @@
         "EdTech"
       ],
       "stage": null,
+      "lastRound": "Seed extension",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2023,
@@ -7518,6 +7616,7 @@
         "Vertical OS"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": null,
       "foundedYear": null,
       "investedSince": 2022,
@@ -7569,6 +7668,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2025,
@@ -7676,6 +7776,7 @@
         "Cardiology"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2018,
@@ -7780,6 +7881,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2025,
@@ -7831,6 +7933,7 @@
         "Other"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2022,
@@ -7892,6 +7995,7 @@
         "Circular Economy"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2022,
@@ -7951,6 +8055,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NI",
       "foundedYear": null,
       "investedSince": 2014,
@@ -8002,6 +8107,7 @@
         "Sustainable Raw Materials"
       ],
       "stage": "series-a",
+      "lastRound": "Series A",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2022,
@@ -8053,6 +8159,7 @@
         "Healthcare IT / Infrastructure"
       ],
       "stage": null,
+      "lastRound": "new equity investments",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2011,
@@ -8153,6 +8260,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2021,
@@ -8204,6 +8312,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2024,
@@ -8370,6 +8479,7 @@
         "Cyber Security"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "INT",
       "foundedYear": 2020,
       "investedSince": 2022,
@@ -8426,6 +8536,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "NW",
       "foundedYear": 2017,
       "investedSince": 2019,
@@ -8485,6 +8596,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "zweite Finanzierungsrunde",
       "bundesland": "HE",
       "foundedYear": 2011,
       "investedSince": 2012,
@@ -8541,6 +8653,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2009,
@@ -8802,6 +8915,7 @@
         "Business Software"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2026,
@@ -8868,6 +8982,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": 2019,
       "investedSince": 2020,
@@ -8922,6 +9037,7 @@
         "Data Analytics"
       ],
       "stage": null,
+      "lastRound": "HTGF first investment",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2023,
@@ -8978,6 +9094,7 @@
         "Sustainable Raw Materials"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": 2018,
       "investedSince": 2022,
@@ -9082,6 +9199,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": 2017,
       "investedSince": 2019,
@@ -9140,6 +9258,7 @@
         "ClimateTech & Energy Software"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2024,
@@ -9197,6 +9316,7 @@
         "Cardiology"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2025,
@@ -9352,6 +9472,7 @@
         "Sensor Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2013,
@@ -9402,6 +9523,7 @@
         "Semiconductors"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2012,
@@ -9503,6 +9625,7 @@
         "Optics/Photonics"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2025,
@@ -9606,6 +9729,7 @@
         "Energy Storage"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2025,
@@ -9660,6 +9784,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2018,
@@ -9711,6 +9836,7 @@
         "Future of Work"
       ],
       "stage": null,
+      "lastRound": "erste Finanzierungsrunde",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2011,
@@ -9936,6 +10062,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2016,
@@ -9988,6 +10115,7 @@
         "Food"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BY",
       "foundedYear": 2025,
       "investedSince": 2026,
@@ -10048,6 +10176,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2022,
@@ -10151,6 +10280,7 @@
         "Industrial Tech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2013,
@@ -10202,6 +10332,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "erste Finanzierungsrunde",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2021,
@@ -10258,6 +10389,7 @@
         "Energy Storage"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2025,
@@ -10320,6 +10452,7 @@
         "RegTech / LegalTech"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2016,
@@ -10373,6 +10506,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "SN",
       "foundedYear": 2015,
       "investedSince": 2017,
@@ -10438,6 +10572,7 @@
         "Semiconductors"
       ],
       "stage": null,
+      "lastRound": "Series C",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2017,
@@ -10644,6 +10779,7 @@
         "Neuromodulation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2021,
@@ -10752,6 +10888,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2025,
@@ -10950,6 +11087,7 @@
         "ClimateTech & Energy Software"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2020,
@@ -11061,6 +11199,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": 2018,
       "investedSince": 2022,
@@ -11114,6 +11253,7 @@
         "InfraTech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2023,
@@ -11322,6 +11462,7 @@
         "Sensor Technology & Digital Chemistry"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2020,
@@ -11378,6 +11519,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NI",
       "foundedYear": null,
       "investedSince": 2022,
@@ -11478,6 +11620,7 @@
         "Cyber Security"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2013,
@@ -11583,6 +11726,7 @@
         "Advanced Materials"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2022,
@@ -11684,6 +11828,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "SH",
       "foundedYear": null,
       "investedSince": 2020,
@@ -11785,6 +11930,7 @@
         "Emergency care"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": 2021,
       "investedSince": 2023,
@@ -11845,6 +11991,7 @@
         "Healthcare IT / Infrastructure"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2015,
@@ -11897,6 +12044,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2024,
@@ -11954,6 +12102,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2023,
@@ -12014,6 +12163,7 @@
         "Rejuventation"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2016,
@@ -12066,6 +12216,7 @@
         "Energy Generation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2021,
@@ -12417,6 +12568,7 @@
         "Quantum"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2019,
@@ -12529,6 +12681,7 @@
         "Sensor Tech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "MV",
       "foundedYear": null,
       "investedSince": 2018,
@@ -12582,6 +12735,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2014,
@@ -12737,6 +12891,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "TH",
       "foundedYear": null,
       "investedSince": 2020,
@@ -12797,6 +12952,7 @@
         "Digital Tech"
       ],
       "stage": null,
+      "lastRound": "Wachstumskapital",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2014,
@@ -12898,6 +13054,7 @@
         "Patient monitoring"
       ],
       "stage": null,
+      "lastRound": "Series C",
       "bundesland": "NI",
       "foundedYear": null,
       "investedSince": 2010,
@@ -12949,6 +13106,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2014,
@@ -13053,6 +13211,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "HTGF first investment",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2023,
@@ -13109,6 +13268,7 @@
         "Semiconductors"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2022,
@@ -13160,6 +13320,7 @@
         "Patient monitoring"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2023,
@@ -13264,6 +13425,7 @@
         "EdTech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2022,
@@ -13316,6 +13478,7 @@
         "Green Chemicals"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2018,
@@ -13368,6 +13531,7 @@
         "Optics/Photonics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NI",
       "foundedYear": 2023,
       "investedSince": 2025,
@@ -13419,6 +13583,7 @@
         "RegTech / LegalTech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2019,
@@ -13471,6 +13636,7 @@
         "Orthopedics"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2021,
@@ -13522,6 +13688,7 @@
         "Energy Storage"
       ],
       "stage": null,
+      "lastRound": "Series C",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2018,
@@ -13574,6 +13741,7 @@
         "New Materials"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2006,
@@ -13632,6 +13800,7 @@
         "Mobility & Logistics"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "SH",
       "foundedYear": null,
       "investedSince": 2026,
@@ -13690,6 +13859,7 @@
         "Circular Economy"
       ],
       "stage": null,
+      "lastRound": "erste Finanzierungsrunde",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2024,
@@ -13799,6 +13969,7 @@
         "Deep Tech"
       ],
       "stage": null,
+      "lastRound": "HTGF first investment",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2008,
@@ -13849,6 +14020,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Pre-Series A",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2022,
@@ -13900,6 +14072,7 @@
         "New Space"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2024,
@@ -13951,6 +14124,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2013,
@@ -14006,6 +14180,7 @@
         "Vertical OS"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2026,
@@ -14107,6 +14282,7 @@
         "Future of Work"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2007,
@@ -14207,6 +14383,7 @@
         "RegTech / LegalTech"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2024,
@@ -14270,6 +14447,7 @@
         "Vertical OS"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2026,
@@ -14467,6 +14645,7 @@
         "Quantum"
       ],
       "stage": null,
+      "lastRound": "Series A2",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2019,
@@ -14616,6 +14795,7 @@
         "Cyber Security"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2026,
@@ -14668,6 +14848,7 @@
         "Digital Therapeutics"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2021,
@@ -14818,6 +14999,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BB",
       "foundedYear": null,
       "investedSince": 2022,
@@ -14873,6 +15055,7 @@
         "Mobility & Logistics"
       ],
       "stage": null,
+      "lastRound": "extended Series A",
       "bundesland": "BE",
       "foundedYear": 2026,
       "investedSince": 2015,
@@ -14925,6 +15108,7 @@
         "Other"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2019,
@@ -15027,6 +15211,7 @@
         "Sustainable Raw Materials"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2020,
@@ -15131,6 +15316,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "follow-on financing round",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2019,
@@ -15483,6 +15669,7 @@
         "Cardiac Devices"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2020,
@@ -15535,6 +15722,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2025,
@@ -15741,6 +15929,7 @@
         "New Space"
       ],
       "stage": "seed",
+      "lastRound": "Seed extension",
       "bundesland": "HB",
       "foundedYear": 2024,
       "investedSince": 2025,
@@ -15802,6 +15991,7 @@
         "Advanced Materials"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2023,
@@ -15859,6 +16049,7 @@
         "Industrial Biotech"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2023,
@@ -15969,6 +16160,7 @@
         "Immunology"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2023,
@@ -16027,6 +16219,7 @@
         "Imaging & Navigation"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2019,
@@ -16082,6 +16275,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2025,
@@ -16385,6 +16579,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2018,
@@ -16499,6 +16694,7 @@
         "Green Chemicals"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2025,
@@ -16601,6 +16797,7 @@
         "Optics/Photonics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2023,
@@ -16768,6 +16965,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HH",
       "foundedYear": 2013,
       "investedSince": 2013,
@@ -16836,6 +17034,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HB",
       "foundedYear": null,
       "investedSince": 2018,
@@ -16944,6 +17143,7 @@
         "Cyber Security"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BB",
       "foundedYear": null,
       "investedSince": 2021,
@@ -16994,6 +17194,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2025,
@@ -17045,6 +17246,7 @@
         "Future of Work"
       ],
       "stage": null,
+      "lastRound": "Pre-Series A",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2016,
@@ -17096,6 +17298,7 @@
         "Vertical OS"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2025,
@@ -17200,6 +17403,7 @@
         "Metabolic Diseases"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2023,
@@ -17350,6 +17554,7 @@
         "Industrial Biotech"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2026,
@@ -17496,6 +17701,7 @@
         "Industrial Biotech"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2026,
@@ -17596,6 +17802,7 @@
         "MedTech"
       ],
       "stage": null,
+      "lastRound": "Finanzierungsrunde",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2011,
@@ -17646,6 +17853,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2019,
@@ -17701,6 +17909,7 @@
         "Sustainable Raw Materials"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "MV",
       "foundedYear": null,
       "investedSince": 2021,
@@ -17752,6 +17961,7 @@
         "Digital Therapeutics"
       ],
       "stage": null,
+      "lastRound": "Pre-Series A",
       "bundesland": "ST",
       "foundedYear": null,
       "investedSince": 2017,
@@ -17803,6 +18013,7 @@
         "Industrial Software"
       ],
       "stage": "series-c",
+      "lastRound": "Series C",
       "bundesland": "INT",
       "foundedYear": 2019,
       "investedSince": 2019,
@@ -17967,6 +18178,7 @@
         "R&D Tools"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": 2019,
       "investedSince": 2023,
@@ -18026,6 +18238,7 @@
         "ClimateTech & Energy Software"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2017,
@@ -18085,6 +18298,7 @@
         "Data Analytics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2018,
@@ -18240,6 +18454,7 @@
         "Energy Storage"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2015,
@@ -18295,6 +18510,7 @@
         "Rehabilitation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2025,
@@ -18350,6 +18566,7 @@
         "Industrial Biotech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2017,
@@ -18403,6 +18620,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2025,
@@ -18461,6 +18679,7 @@
         "Neuromodulation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2024,
@@ -18572,6 +18791,7 @@
         "New Materials"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2023,
@@ -18624,6 +18844,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": null,
       "foundedYear": null,
       "investedSince": 2023,
@@ -18684,6 +18905,7 @@
         "Cardiology"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2013,
@@ -18794,6 +19016,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "interne Finanzierungsrunde",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2012,
@@ -18849,6 +19072,7 @@
         "Vertical OS"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BY",
       "foundedYear": 2023,
       "investedSince": 2025,
@@ -18910,6 +19134,7 @@
         "EdTech"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2025,
@@ -18972,6 +19197,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2024,
@@ -19029,6 +19255,7 @@
         "Digital Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2021,
@@ -19228,6 +19455,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Start-Up-Finanzierung",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2010,
@@ -19280,6 +19508,7 @@
         "Food"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2017,
@@ -19337,6 +19566,7 @@
         "Patient monitoring"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2010,
@@ -19387,6 +19617,7 @@
         "Immunology"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2022,
@@ -19438,6 +19669,7 @@
         "Deep Tech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2013,
@@ -19489,6 +19721,7 @@
         "Energy Generation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": 2021,
       "investedSince": 2023,
@@ -19557,6 +19790,7 @@
         "Optics/Photonics"
       ],
       "stage": null,
+      "lastRound": "HTGF first investment",
       "bundesland": "NW",
       "foundedYear": 2005,
       "investedSince": 2007,
@@ -19617,6 +19851,7 @@
         "Sensor Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2021,
@@ -19673,6 +19908,7 @@
         "Semiconductors"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2026,
@@ -19729,6 +19965,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2022,
@@ -19833,6 +20070,7 @@
         "Advanced Materials"
       ],
       "stage": null,
+      "lastRound": "Wachstumsfinanzierung",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2023,
@@ -19994,6 +20232,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2014,
@@ -20053,6 +20292,7 @@
         "Healthcare IT / Infrastructure"
       ],
       "stage": null,
+      "lastRound": "Kapitalerhöhung",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2022,
@@ -20114,6 +20354,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -20288,6 +20529,7 @@
         "Other"
       ],
       "stage": null,
+      "lastRound": "Wachstums-Finanzierungsrunde",
       "bundesland": "TH",
       "foundedYear": null,
       "investedSince": 2014,
@@ -20349,6 +20591,7 @@
         "Industrial Biotech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2025,
@@ -20607,6 +20850,7 @@
         "Energy Generation"
       ],
       "stage": null,
+      "lastRound": "Series A2",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2023,
@@ -20777,6 +21021,7 @@
         "Cyber Security"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": 2017,
       "investedSince": 2020,
@@ -20911,6 +21156,7 @@
         "Quantum"
       ],
       "stage": null,
+      "lastRound": "EIC STEP equity investment",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -21017,6 +21263,7 @@
         "InfraTech"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2013,
@@ -21069,6 +21316,7 @@
         "Energy Generation"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BW",
       "foundedYear": 2026,
       "investedSince": 2026,
@@ -21147,6 +21395,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2018,
@@ -21201,6 +21450,7 @@
         "Other"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2022,
@@ -21412,6 +21662,7 @@
         "Imaging & Navigation"
       ],
       "stage": null,
+      "lastRound": "Series A1",
       "bundesland": "ST",
       "foundedYear": null,
       "investedSince": 2023,
@@ -21518,6 +21769,7 @@
         "Sustainable Raw Materials"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2023,
@@ -21570,6 +21822,7 @@
         "Cyber Security"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2025,
@@ -21630,6 +21883,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2022,
@@ -21682,6 +21936,7 @@
         "New Space"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BE",
       "foundedYear": 2021,
       "investedSince": 2022,
@@ -21740,6 +21995,7 @@
         "Rejuventation"
       ],
       "stage": null,
+      "lastRound": "Seed extension",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2024,
@@ -21791,6 +22047,7 @@
         "Green Chemicals"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2022,
@@ -21890,6 +22147,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -21943,6 +22201,7 @@
         "Green Chemicals"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2025,
@@ -22002,6 +22261,7 @@
         "ConsumerTech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2018,
@@ -22102,6 +22362,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2020,
@@ -22156,6 +22417,7 @@
         "ClimateTech & Energy Software"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2018,
@@ -22209,6 +22471,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2026,
@@ -22269,6 +22532,7 @@
         "Neurology"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2025,
@@ -22536,6 +22800,7 @@
         "Data Analytics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2024,
@@ -22587,6 +22852,7 @@
         "Immunology"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2016,
@@ -22687,6 +22953,7 @@
         "Metabolic Diseases"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": 2021,
       "investedSince": 2024,
@@ -22903,6 +23170,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "SN",
       "foundedYear": null,
       "investedSince": 2022,
@@ -22957,6 +23225,7 @@
         "Diagnostics & R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NI",
       "foundedYear": null,
       "investedSince": 2015,
@@ -23015,6 +23284,7 @@
         "Agritech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2024,
@@ -23066,6 +23336,7 @@
         "InfraTech"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2025,
@@ -23123,6 +23394,7 @@
         "Vertical OS"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "RP",
       "foundedYear": null,
       "investedSince": 2019,
@@ -23173,6 +23445,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2021,
@@ -23224,6 +23497,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2021,
@@ -23323,6 +23597,7 @@
         "R&D Tools"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2016,
@@ -23374,6 +23649,7 @@
         "Sensor Technology & Digital Chemistry"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2019,
@@ -23430,6 +23706,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "Series C extension",
       "bundesland": "BY",
       "foundedYear": 2012,
       "investedSince": 2012,
@@ -23598,6 +23875,7 @@
         "Healthcare IT / Infrastructure"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "HB",
       "foundedYear": 2024,
       "investedSince": 2023,
@@ -23666,6 +23944,7 @@
         "EdTech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2015,
@@ -23719,6 +23998,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -23771,6 +24051,7 @@
         "Infectious diseases"
       ],
       "stage": null,
+      "lastRound": "Pre-Series A",
       "bundesland": null,
       "foundedYear": 2021,
       "investedSince": 2022,
@@ -23826,6 +24107,7 @@
         "New Materials"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2021,
@@ -23882,6 +24164,7 @@
         "InsurTech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "SH",
       "foundedYear": null,
       "investedSince": 2024,
@@ -23999,6 +24282,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2015,
@@ -24173,6 +24457,7 @@
         "Mobility & Logistics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2023,
@@ -24224,6 +24509,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": 2019,
       "investedSince": 2020,
@@ -24282,6 +24568,7 @@
         "RegTech / LegalTech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2019,
@@ -24340,6 +24627,7 @@
         "Mobility & Logistics"
       ],
       "stage": null,
+      "lastRound": "HTGF first investment",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2025,
@@ -24400,6 +24688,7 @@
         "Oncology"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2024,
@@ -24457,6 +24746,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2024,
@@ -24513,6 +24803,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2025,
@@ -24564,6 +24855,7 @@
         "Orthopedics"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": null,
       "foundedYear": 2015,
       "investedSince": 2017,
@@ -24668,6 +24960,7 @@
         "Marketing"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2020,
@@ -24768,6 +25061,7 @@
         "Future of Work"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": 2019,
       "investedSince": 2023,
@@ -24824,6 +25118,7 @@
         "Endoscopy"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2024,
@@ -24924,6 +25219,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Series C2",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2012,
@@ -24982,6 +25278,7 @@
         "Neuromodulation"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2020,
@@ -25083,6 +25380,7 @@
         "Semiconductors"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2020,
@@ -25137,6 +25435,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "NW",
       "foundedYear": 2021,
       "investedSince": 2022,
@@ -25195,6 +25494,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "Seed extension",
       "bundesland": "BE",
       "foundedYear": 2019,
       "investedSince": 2019,
@@ -25253,6 +25553,7 @@
         "Data Analytics"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2018,
@@ -25305,6 +25606,7 @@
         "RegTech / LegalTech"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2020,
@@ -25365,6 +25667,7 @@
         "Regulatory"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2017,
@@ -25465,6 +25768,7 @@
         "Rejuventation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2024,
@@ -25620,6 +25924,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "INT",
       "foundedYear": 2018,
       "investedSince": 2019,
@@ -25672,6 +25977,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2020,
@@ -25831,6 +26137,7 @@
         "InfraTech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "NI",
       "foundedYear": null,
       "investedSince": 2010,
@@ -25949,6 +26256,7 @@
         "InsurTech"
       ],
       "stage": "seed",
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2026,
@@ -26000,6 +26308,7 @@
         "Immunology"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BW",
       "foundedYear": 2016,
       "investedSince": 2016,
@@ -26055,6 +26364,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2024,
@@ -26108,6 +26418,7 @@
         "Robotics & Automation"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2022,
@@ -26159,6 +26470,7 @@
         "Immunology"
       ],
       "stage": null,
+      "lastRound": "HTGF first investment",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2024,
@@ -26212,6 +26524,7 @@
         "RegTech / LegalTech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2015,
@@ -26269,6 +26582,7 @@
         "Sustainable Raw Materials"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2021,
@@ -26380,6 +26694,7 @@
         "ConsumerTech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2023,
@@ -26437,6 +26752,7 @@
         "Gastrointestinal"
       ],
       "stage": null,
+      "lastRound": "zweite Finanzierungsrunde",
       "bundesland": null,
       "foundedYear": null,
       "investedSince": 2022,
@@ -26488,6 +26804,7 @@
         "Neuromodulation"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2025,
@@ -26535,6 +26852,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2018,
@@ -26601,6 +26919,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "HH",
       "foundedYear": null,
       "investedSince": 2025,
@@ -26707,6 +27026,7 @@
         "Vertical OS"
       ],
       "stage": null,
+      "lastRound": "HTGF first investment",
       "bundesland": "INT",
       "foundedYear": 2024,
       "investedSince": 2025,
@@ -26766,6 +27086,7 @@
         "Optics/Photonics"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2020,
@@ -26843,6 +27164,7 @@
         "Industrial Biotech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2025,
@@ -26954,6 +27276,7 @@
         "Oncology"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2024,
@@ -27007,6 +27330,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2019,
@@ -27062,6 +27386,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2021,
@@ -27113,6 +27438,7 @@
         "Marketing"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2012,
@@ -27215,6 +27541,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "growth capital financing",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2016,
@@ -27267,6 +27594,7 @@
         "New Materials"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2019,
@@ -27419,6 +27747,7 @@
         "Sensor Tech"
       ],
       "stage": null,
+      "lastRound": "Wachstumsfinanzierungsrunde",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2022,
@@ -27470,6 +27799,7 @@
         "Fintech"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2021,
@@ -27573,6 +27903,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2026,
@@ -27629,6 +27960,7 @@
         "Infectious diseases"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": null,
       "foundedYear": null,
       "investedSince": 2017,
@@ -27688,6 +28020,7 @@
         "Healthcare IT / Infrastructure"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2023,
@@ -27790,6 +28123,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2023,
@@ -27898,6 +28232,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Wachstumsfinanzierung",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2015,
@@ -27955,6 +28290,7 @@
         "Retail / e-Commerce"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "NI",
       "foundedYear": null,
       "investedSince": 2022,
@@ -28011,6 +28347,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2018,
@@ -28111,6 +28448,7 @@
         "Cyber Security"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "NW",
       "foundedYear": null,
       "investedSince": 2014,
@@ -28211,6 +28549,7 @@
         "PropTech / Contruction Tech"
       ],
       "stage": null,
+      "lastRound": "Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2026,
@@ -28323,6 +28662,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Pre-Series A",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2017,
@@ -28487,6 +28827,7 @@
         "Mobility & Logistics"
       ],
       "stage": null,
+      "lastRound": "Series B Erweiterung",
       "bundesland": "BY",
       "foundedYear": null,
       "investedSince": 2018,
@@ -28541,6 +28882,7 @@
         "Neuromodulation"
       ],
       "stage": null,
+      "lastRound": "Series D",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2013,
@@ -28592,6 +28934,7 @@
         "Immunology"
       ],
       "stage": null,
+      "lastRound": "funding round",
       "bundesland": "BW",
       "foundedYear": null,
       "investedSince": 2021,
@@ -28644,6 +28987,7 @@
         "Future of Work"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "BY",
       "foundedYear": 2017,
       "investedSince": 2019,
@@ -28747,6 +29091,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2023,
@@ -28798,6 +29143,7 @@
         "Energy Generation"
       ],
       "stage": null,
+      "lastRound": "Series B",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2020,
@@ -28850,6 +29196,7 @@
         "Metabolic Diseases"
       ],
       "stage": null,
+      "lastRound": "Kapitalerhöhung",
       "bundesland": "HE",
       "foundedYear": null,
       "investedSince": 2007,
@@ -28902,6 +29249,7 @@
         "Productivity Tools"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2025,
@@ -28964,6 +29312,7 @@
         "Industrial Software"
       ],
       "stage": null,
+      "lastRound": "Pre-Seed",
       "bundesland": "BE",
       "foundedYear": null,
       "investedSince": 2025,
@@ -29068,6 +29417,7 @@
         "Sustainable Raw Materials"
       ],
       "stage": null,
+      "lastRound": "Series A",
       "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2024,
