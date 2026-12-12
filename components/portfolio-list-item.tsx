@@ -44,9 +44,10 @@ export function PortfolioListItem({
           url={company.logoUrl}
           name={company.name}
           missing={company.logoMissing}
+          className="size-16 rounded-2xl"
         />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-heading text-base text-ink dark:text-fond">
+          <h3 className="truncate font-display text-lg text-ink dark:text-fond">
             {company.name}
           </h3>
           <TileMeta company={company} />

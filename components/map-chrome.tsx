@@ -23,14 +23,16 @@ export function MapChrome({
 
   return (
     <>
-      <header className="flex h-[4.5rem] shrink-0 items-center justify-between gap-4 border-b border-brand-200 bg-fond px-4 lg:px-6 dark:border-white/10 dark:bg-ink">
-        <div className="min-w-0">
-          <h1 className="truncate font-heading text-xl leading-none text-ink dark:text-fond">
+      <header className="relative flex h-16 shrink-0 items-center justify-between gap-4 overflow-hidden border-b border-brand-200 bg-white px-4 lg:px-6 dark:border-white/10 dark:bg-ink">
+        <div className="htgf-wash pointer-events-none absolute inset-y-0 right-0 w-[22rem] opacity-70" aria-hidden />
+        <div className="relative flex min-w-0 items-center gap-4">
+          <a href="https://www.htgf.de/" className="shrink-0">
+            <img src="/brand/htgf-logo.svg" alt="HTGF" className="h-8 w-auto dark:invert" />
+          </a>
+          <h1 className="truncate font-display text-[1.65rem] leading-none text-ink dark:text-fond">
             {title}
           </h1>
-          <p className="mt-1 truncate text-sm leading-tight text-ink/75 dark:text-fond/75">
-            {description}
-          </p>
+          <p className="sr-only">{description}</p>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Suspense

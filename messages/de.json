@@ -5,8 +5,8 @@
     "themeDark": "Dunkles Design"
   },
   "MapPage": {
-    "title": "HTGF Portfolio",
-    "description": "Das Portfolio des High-Tech Gründerfonds auf einer Karte von Deutschland.",
+    "title": "Portfolio Map",
+    "description": "Das Portfolio des High-Tech Gründerfonds auf einer Karte.",
     "results": "{count} Unternehmen",
     "noResults": "Keine Unternehmen für diese Filter.",
     "noMapPoints": "Für diese Auswahl gibt es keine Koordinaten auf der Karte.",
@@ -32,10 +32,13 @@
     "bundesland": "Bundesland",
     "regionLabel": "Karte",
     "regionGermany": "Deutschland",
-    "regionWorld": "Außerhalb Deutschlands",
+    "regionEurope": "Europa",
+    "regionUs": "USA",
     "allStates": "Alle Bundesländer",
-    "foundedFrom": "Gegründet ab",
-    "foundedTo": "Gegründet bis",
+    "yearFrom": "Von",
+    "yearTo": "Bis",
+    "yearBasisFounded": "Gründungsjahr",
+    "yearBasisInvested": "HTGF-Investment",
     "anyYear": "Jedes Jahr",
     "loadingMap": "Karte wird geladen…"
   },

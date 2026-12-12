@@ -25,11 +25,40 @@ import {
 import "maplibre-gl/dist/maplibre-gl.css";
 
 const GERMANY_CENTER: [number, number] = [10.4515, 51.1657];
-const WORLD_CENTER: [number, number] = [10, 25];
+const EUROPE_CENTER: [number, number] = [10, 51];
+const US_CENTER: [number, number] = [-98.5, 39.5];
 const GERMANY_BOUNDS: [[number, number], [number, number]] = [
   [5.8663, 47.2701],
   [15.0419, 55.0583],
 ];
+const EUROPE_BOUNDS: [[number, number], [number, number]] = [
+  [-11, 35],
+  [32, 71],
+];
+const US_BOUNDS: [[number, number], [number, number]] = [
+  [-125, 24.5],
+  [-66.5, 49.5],
+];
+
+type MapView = "germany" | "europe" | "us";
+
+function viewCenter(view: MapView): [number, number] {
+  if (view === "europe") return EUROPE_CENTER;
+  if (view === "us") return US_CENTER;
+  return GERMANY_CENTER;
+}
+
+function viewZoom(view: MapView) {
+  if (view === "europe") return 3.3;
+  if (view === "us") return 3.4;
+  return 5;
+}
+
+function viewBounds(view: MapView): [[number, number], [number, number]] {
+  if (view === "europe") return EUROPE_BOUNDS;
+  if (view === "us") return US_BOUNDS;
+  return GERMANY_BOUNDS;
+}
 const SOURCE_ID = "companies";
 const LAYER_ID = "companies-circles";
 const SELECTED_LAYER_ID = "companies-selected";
@@ -39,15 +68,15 @@ const PIN_RADIUS: ExpressionSpecification = [
   ["linear"],
   ["zoom"],
   1,
-  5,
-  5,
-  3,
-  8,
-  5,
-  11,
   7,
+  5,
+  4.5,
+  8,
+  7,
+  11,
+  9,
   14,
-  10,
+  13,
 ];
 
 const SELECTED_PIN_RADIUS: ExpressionSpecification = [
@@ -55,15 +84,15 @@ const SELECTED_PIN_RADIUS: ExpressionSpecification = [
   ["linear"],
   ["zoom"],
   1,
-  8,
+  10,
   5,
-  5,
+  7,
   8,
-  8,
+  10,
   11,
-  11,
+  13,
   14,
-  14,
+  17,
 ];
 
 const PIN_STROKE_WIDTH: ExpressionSpecification = [
@@ -77,24 +106,24 @@ const PIN_STROKE_WIDTH: ExpressionSpecification = [
 ];
 
 const GOOGLE_LIKE = {
-  background: "#e8eaed",
-  park: "#c8e6c9",
-  parkOutline: "#a5d6a7",
-  grass: "#cde7c5",
-  wood: "#b7d9a8",
-  pitch: "#d4edc6",
-  cemetery: "#d8e8d0",
-  residential: "hsla(0, 0%, 92%, 0.45)",
-  water: "#aadaff",
-  waterway: "#a0c8f0",
-  building: "#f1f3f4",
-  buildingOutline: "#dadce0",
+  background: "#f4f1ea",
+  park: "#b6e3a1",
+  parkOutline: "#8dce78",
+  grass: "#c5e6b0",
+  wood: "#9ed184",
+  pitch: "#bfe8a4",
+  cemetery: "#d5e8c8",
+  residential: "hsla(40, 30%, 96%, 0.55)",
+  water: "#7ec8f8",
+  waterway: "#5eb0ea",
+  building: "#f7f4ef",
+  buildingOutline: "#e0d9cc",
   roadFill: "#ffffff",
-  roadMinorCasing: "#dadce0",
-  roadMajorFill: "#fde293",
-  roadMajorCasing: "#f9c784",
-  motorwayFill: "#fbbc04",
-  motorwayCasing: "#e37400",
+  roadMinorCasing: "#e4ddd2",
+  roadMajorFill: "#ffe082",
+  roadMajorCasing: "#f5c16c",
+  motorwayFill: "#ffb300",
+  motorwayCasing: "#ef6c00",
   path: "#ffffff",
 } as const;
 
@@ -230,7 +259,7 @@ export function PortfolioMap({
   chooseLabel: string;
   loadingLabel: string;
   fitOverviewToken?: number;
-  view: "germany" | "world";
+  view: MapView;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MaplibreMap | null>(null);
@@ -336,8 +365,8 @@ export function PortfolioMap({
         map = new maplibre.Map({
           container: containerRef.current,
           style,
-          center: restored?.center ?? (viewRef.current === "world" ? WORLD_CENTER : GERMANY_CENTER),
-          zoom: restored?.zoom ?? (viewRef.current === "world" ? 1.6 : 5),
+          center: restored?.center ?? viewCenter(viewRef.current),
+          zoom: restored?.zoom ?? viewZoom(viewRef.current),
           maxPitch: 0,
           pitchWithRotate: false,
           dragRotate: false,
@@ -360,8 +389,8 @@ export function PortfolioMap({
         map.on("load", () => {
           if (cancelled || !map) return;
           const liveMap = map;
-          if (!restoredViewRef.current && viewRef.current !== "world") {
-            liveMap.fitBounds(GERMANY_BOUNDS, { padding: 24, duration: 0 });
+          if (!restoredViewRef.current) {
+            liveMap.fitBounds(viewBounds(viewRef.current), { padding: 24, duration: 0 });
           }
           setMapReady(true);
           setMapLoading(false);
@@ -406,6 +435,7 @@ export function PortfolioMap({
           "circle-radius": PIN_RADIUS,
           "circle-stroke-width": PIN_STROKE_WIDTH,
           "circle-stroke-color": "#ffffff",
+          "circle-stroke-opacity": 0.95,
         },
       });
       map.addLayer({
@@ -416,7 +446,7 @@ export function PortfolioMap({
         paint: {
           "circle-color": SELECTED_PIN_COLOR,
           "circle-radius": SELECTED_PIN_RADIUS,
-          "circle-stroke-width": PIN_STROKE_WIDTH,
+          "circle-stroke-width": 3,
           "circle-stroke-color": "#ffffff",
         },
       });
@@ -454,8 +484,8 @@ export function PortfolioMap({
       restoredViewRef.current = null;
       fittedGeoQueryRef.current = geoQuery;
     } else if (!alreadyFittedForQuery) {
-      if (!geoQuery) {
-        map.fitBounds(GERMANY_BOUNDS, { padding: 24, duration: 0 });
+      if (!geoQuery || geoQuery === "?region=europe" || geoQuery === "?region=us") {
+        map.fitBounds(viewBounds(viewRef.current), { padding: 24, duration: 0 });
       } else {
         void loadMaplibre().then((maplibre) => {
           const bounds = new maplibre.LngLatBounds();
@@ -584,7 +614,7 @@ export function PortfolioMap({
   const showPopup = (popupCompany || pickerMembers.length > 1) && popupPosition;
 
   return (
-    <div className="relative h-full min-h-[320px] w-full bg-[#e8eaed]">
+    <div className="relative h-full min-h-[320px] w-full bg-[#f4f1ea]">
       <div ref={containerRef} className="htgf-map-basemap absolute inset-0" />
       {showPopup ? (
         <div
@@ -624,8 +654,8 @@ export function PortfolioMap({
         </div>
       ) : null}
       {mapLoading ? (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-fond/70 text-sm text-ink/70">
-          {loadingLabel}
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+          <p className="rounded-full bg-white px-4 py-2 text-sm text-ink shadow-sm">{loadingLabel}</p>
         </div>
       ) : null}
       {mapError ? (

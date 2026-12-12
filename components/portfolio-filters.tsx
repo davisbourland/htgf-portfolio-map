@@ -4,10 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition, type FormEvent } from "react";
 import { isBrowseMapQuery, readMapViewState, writeMapViewState } from "@/lib/map-view-state";
-import { COMPANY_STATUSES, type CompanyStatus, type PortfolioQuery } from "@/lib/portfolio";
+import {
+  COMPANY_STATUSES,
+  type CompanyStatus,
+  type PortfolioQuery,
+  type YearBasis,
+} from "@/lib/portfolio";
 
 const fieldClassName =
-  "w-full rounded-full border border-brand-200 bg-white px-4 py-2.5 text-sm text-ink outline-none focus:ring-2 focus:ring-berry dark:border-white/20 dark:bg-ink dark:text-fond";
+  "h-9 w-full rounded-full border border-brand-200 bg-white px-3 text-sm text-ink outline-none focus:ring-2 focus:ring-berry dark:border-white/20 dark:bg-ink dark:text-fond";
 
 const SECTOR_KEEP_OPEN_KEY = "htgf-portfolio.keep-sector-filter-open";
 
@@ -27,16 +32,21 @@ export type FilterLabels = {
   allStages: string;
   bundesland: string;
   allStates: string;
-  foundedFrom: string;
-  foundedTo: string;
+  yearFrom: string;
+  yearTo: string;
+  yearBasisFounded: string;
+  yearBasisInvested: string;
   anyYear: string;
   statusLabels: Record<CompanyStatus, string>;
   stageLabels: Record<string, string>;
   stateLabels: Record<string, string>;
   regionLabel: string;
   regionGermany: string;
-  regionWorld: string;
+  regionEurope: string;
+  regionUs: string;
 };
+
+const REGIONS = ["germany", "europe", "us"] as const;
 
 function buildMapHref(locale: string, state: PortfolioQuery) {
   const params = new URLSearchParams();
@@ -48,9 +58,10 @@ function buildMapHref(locale: string, state: PortfolioQuery) {
   }
   if (state.stage) params.set("stage", state.stage);
   if (state.bundesland) params.set("bundesland", state.bundesland);
-  if (state.foundedFrom) params.set("foundedFrom", String(state.foundedFrom));
-  if (state.foundedTo) params.set("foundedTo", String(state.foundedTo));
-  if (state.region === "world") params.set("region", "world");
+  if (state.yearBasis === "invested") params.set("yearBasis", "invested");
+  if (state.yearFrom) params.set("yearFrom", String(state.yearFrom));
+  if (state.yearTo) params.set("yearTo", String(state.yearTo));
+  if (state.region === "europe" || state.region === "us") params.set("region", state.region);
   const query = params.toString();
   return `/${locale}/map${query ? `?${query}` : ""}`;
 }
@@ -60,17 +71,21 @@ export function PortfolioFilters({
   sectors,
   stages,
   states,
-  years,
+  foundedYears,
+  investedYears,
   current,
   labels,
+  variant = "bar",
 }: {
   locale: string;
   sectors: string[];
   stages: string[];
   states: string[];
-  years: number[];
+  foundedYears: number[];
+  investedYears: number[];
   current: PortfolioQuery;
   labels: FilterLabels;
+  variant?: "bar" | "sheet";
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -102,42 +117,58 @@ export function PortfolioFilters({
     applyFilters({ ...current, q: String(formData.get("q") ?? "") });
   }
 
-  const world = current.region === "world";
+  const region = current.region === "europe" || current.region === "us" ? current.region : "germany";
+  const yearBasis: YearBasis = current.yearBasis === "invested" ? "invested" : "founded";
+  const yearOptions = (yearBasis === "invested" ? investedYears : foundedYears).map((year) => ({
+    value: String(year),
+    label: String(year),
+  }));
+  const regionLabels: Record<(typeof REGIONS)[number], string> =
+    variant === "sheet"
+      ? { germany: "DE", europe: "EU", us: "US" }
+      : {
+          germany: labels.regionGermany,
+          europe: labels.regionEurope,
+          us: labels.regionUs,
+        };
+  const row = variant === "bar";
 
   return (
-    <div className="flex flex-col gap-3" data-pending={isPending ? "true" : undefined}>
+    <div
+      className={row ? "flex flex-nowrap items-center gap-1.5 overflow-x-auto" : "flex flex-col gap-3"}
+      data-pending={isPending ? "true" : undefined}
+    >
       <div
-        className="hidden w-fit items-center rounded-full border border-brand-200 bg-white p-0.5 lg:inline-flex dark:border-white/20 dark:bg-ink"
+        className="inline-flex shrink-0 items-center rounded-full border border-brand-200 bg-white p-0.5 dark:border-white/20 dark:bg-ink"
         role="group"
         aria-label={labels.regionLabel}
       >
-        {(
-          [
-            ["germany", labels.regionGermany],
-            ["world", labels.regionWorld],
-          ] as const
-        ).map(([mode, label]) => {
-          const active = world ? mode === "world" : mode === "germany";
+        {REGIONS.map((mode) => {
+          const active = region === mode;
           return (
             <button
               key={mode}
               type="button"
               aria-pressed={active}
               onClick={() =>
-                applyFilters({ ...current, region: mode === "world" ? "world" : undefined })
+                applyFilters({
+                  ...current,
+                  region: mode === "germany" ? undefined : mode,
+                  bundesland: mode === "germany" ? current.bundesland : undefined,
+                })
               }
               className={
                 active
-                  ? "rounded-full bg-ink px-4 py-2 font-heading text-sm text-white"
-                  : "rounded-full px-4 py-2 font-heading text-sm text-ink dark:text-fond"
+                  ? "rounded-full bg-ink px-3 py-1.5 text-sm font-medium text-white dark:bg-white dark:text-ink"
+                  : "rounded-full px-3 py-1.5 text-sm font-medium text-ink dark:text-fond"
               }
             >
-              {label}
+              {regionLabels[mode]}
             </button>
           );
         })}
       </div>
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={labels.status}>
+      <div className={row ? "flex shrink-0 items-center gap-1.5" : "flex flex-wrap items-center gap-2"} role="group" aria-label={labels.status}>
         {COMPANY_STATUSES.map((status) => {
           const on = selectedStatuses.includes(status);
           return (
@@ -148,8 +179,8 @@ export function PortfolioFilters({
               onClick={() => toggleStatus(status)}
               className={
                 on
-                  ? "rounded-full bg-ink px-4 py-2 font-heading text-sm text-white"
-                  : "rounded-full border border-brand-200 bg-white px-4 py-2 font-heading text-sm text-ink dark:border-white/20 dark:bg-ink dark:text-fond"
+                  ? "rounded-full bg-ink px-3 py-1.5 text-sm font-medium text-white dark:bg-white dark:text-ink"
+                  : "rounded-full border border-brand-200 bg-white px-3 py-1.5 text-sm font-medium text-ink dark:border-white/20 dark:bg-ink dark:text-fond"
               }
             >
               {labels.statusLabels[status]}
@@ -158,7 +189,7 @@ export function PortfolioFilters({
         })}
       </div>
 
-      <form onSubmit={onSearchSubmit} className="flex min-w-0 flex-1 gap-2">
+      <form onSubmit={onSearchSubmit} className={row ? "flex w-48 shrink-0 gap-1.5" : "flex min-w-0 gap-2"}>
         <label className="min-w-0 flex-1">
           <span className="sr-only">{labels.searchPlaceholder}</span>
           <input
@@ -171,57 +202,33 @@ export function PortfolioFilters({
         </label>
         <button
           type="submit"
-          className="shrink-0 rounded-full bg-ink px-5 py-2.5 font-heading text-sm text-white"
+          className="h-9 shrink-0 rounded-full bg-ink px-3 text-sm font-medium text-white dark:bg-white dark:text-ink"
         >
           {labels.searchButton}
         </button>
       </form>
 
-      <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center">
-        <SectorMultiSelect
-          sectors={sectors}
-          selected={current.sectors ?? []}
-          labels={labels}
-          onChange={(next) =>
-            applyFilters({ ...current, sectors: next.length ? next : undefined })
-          }
-        />
-        <div
-          className="inline-flex items-center rounded-full border border-brand-200 bg-white p-0.5 dark:border-white/20 dark:bg-ink"
-          role="group"
-          aria-label={labels.sectorMatchLabel}
-        >
-          {(["any", "all"] as const).map((mode) => {
-            const active = (current.sectorMatch ?? "any") === mode;
-            return (
-              <button
-                key={mode}
-                type="button"
-                aria-pressed={active}
-                onClick={() => applyFilters({ ...current, sectorMatch: mode })}
-                className={
-                  active
-                    ? "rounded-full bg-ink px-3 py-1.5 font-heading text-sm text-white"
-                    : "rounded-full px-3 py-1.5 font-heading text-sm text-ink dark:text-fond"
-                }
-              >
-                {mode === "any" ? labels.sectorMatchAny : labels.sectorMatchAll}
-              </button>
-            );
-          })}
-        </div>
-
-        <SelectField
-          label={labels.stage}
-          value={current.stage ?? ""}
-          placeholder={labels.allStages}
-          onChange={(stage) => applyFilters({ ...current, stage: stage || undefined })}
-          options={stages.map((stage) => ({
-            value: stage,
-            label: labels.stageLabels[stage] ?? stage,
-          }))}
-          className="lg:w-44"
-        />
+      <SectorMultiSelect
+        sectors={sectors}
+        selected={current.sectors ?? []}
+        labels={labels}
+        match={current.sectorMatch ?? "any"}
+        onMatch={(sectorMatch) => applyFilters({ ...current, sectorMatch })}
+        onChange={(next) => applyFilters({ ...current, sectors: next.length ? next : undefined })}
+        className={row ? "w-40 shrink-0" : undefined}
+      />
+      <SelectField
+        label={labels.stage}
+        value={current.stage ?? ""}
+        placeholder={labels.allStages}
+        onChange={(stage) => applyFilters({ ...current, stage: stage || undefined })}
+        options={stages.map((stage) => ({
+          value: stage,
+          label: labels.stageLabels[stage] ?? stage,
+        }))}
+        className={row ? "w-36 shrink-0" : undefined}
+      />
+      {region === "germany" ? (
         <SelectField
           label={labels.bundesland}
           value={current.bundesland ?? ""}
@@ -233,44 +240,60 @@ export function PortfolioFilters({
             value: code,
             label: labels.stateLabels[code] ?? code,
           }))}
-          className="lg:w-56"
+          className={row ? "w-44 shrink-0" : undefined}
         />
-        <SelectField
-          label={labels.foundedFrom}
-          value={current.foundedFrom ? String(current.foundedFrom) : ""}
-          placeholder={labels.anyYear}
-          onChange={(value) =>
-            applyFilters({
-              ...current,
-              foundedFrom: value ? Number(value) : undefined,
-            })
+      ) : null}
+      <SelectField
+        label={yearBasis === "invested" ? labels.yearBasisInvested : labels.yearBasisFounded}
+        value={yearBasis}
+        placeholder={labels.yearBasisFounded}
+        allowEmpty={false}
+        onChange={(value) =>
+          applyFilters({
+            ...current,
+            yearBasis: value === "invested" ? "invested" : undefined,
+            yearFrom: undefined,
+            yearTo: undefined,
+          })
+        }
+        options={[
+          { value: "founded", label: labels.yearBasisFounded },
+          { value: "invested", label: labels.yearBasisInvested },
+        ]}
+        className={row ? "w-44 shrink-0" : undefined}
+      />
+      <SelectField
+        label={labels.yearFrom}
+        value={current.yearFrom ? String(current.yearFrom) : ""}
+        placeholder={labels.yearFrom}
+        onChange={(value) =>
+          applyFilters({ ...current, yearFrom: value ? Number(value) : undefined })
+        }
+        options={yearOptions}
+        className={row ? "w-32 shrink-0" : undefined}
+      />
+      <SelectField
+        label={labels.yearTo}
+        value={current.yearTo ? String(current.yearTo) : ""}
+        placeholder={labels.yearTo}
+        onChange={(value) =>
+          applyFilters({ ...current, yearTo: value ? Number(value) : undefined })
+        }
+        options={yearOptions}
+        className={row ? "w-32 shrink-0" : undefined}
+      />
+      <Link
+        href={buildMapHref(locale, { region: current.region })}
+        onClick={() => {
+          const saved = readMapViewState();
+          if (saved && isBrowseMapQuery(saved.geoQuery)) {
+            writeMapViewState({ ...saved, geoQuery: "" });
           }
-          options={years.map((year) => ({ value: String(year), label: String(year) }))}
-          className="lg:w-40"
-        />
-        <SelectField
-          label={labels.foundedTo}
-          value={current.foundedTo ? String(current.foundedTo) : ""}
-          placeholder={labels.anyYear}
-          onChange={(value) =>
-            applyFilters({ ...current, foundedTo: value ? Number(value) : undefined })
-          }
-          options={years.map((year) => ({ value: String(year), label: String(year) }))}
-          className="lg:w-40"
-        />
-        <Link
-          href={`/${locale}/map`}
-          onClick={() => {
-            const saved = readMapViewState();
-            if (saved && isBrowseMapQuery(saved.geoQuery)) {
-              writeMapViewState({ ...saved, geoQuery: "" });
-            }
-          }}
-          className="inline-flex shrink-0 items-center rounded-full border border-brand-200 px-5 py-2.5 font-heading text-sm text-ink hover:bg-white dark:border-white/20 dark:text-fond"
-        >
-          {labels.resetButton}
-        </Link>
-      </div>
+        }}
+        className="inline-flex h-9 shrink-0 items-center rounded-full border border-brand-200 px-3 text-sm font-medium text-ink hover:bg-white dark:border-white/20 dark:text-fond"
+      >
+        {labels.resetButton}
+      </Link>
     </div>
   );
 }
@@ -282,6 +305,7 @@ function SelectField({
   options,
   onChange,
   className,
+  allowEmpty = true,
 }: {
   label: string;
   value: string;
@@ -289,9 +313,10 @@ function SelectField({
   options: { value: string; label: string }[];
   onChange: (value: string) => void;
   className?: string;
+  allowEmpty?: boolean;
 }) {
   return (
-    <label className={`w-full ${className ?? ""}`}>
+    <label className={className ?? "w-full"}>
       <span className="sr-only">{label}</span>
       <select
         aria-label={label}
@@ -299,7 +324,7 @@ function SelectField({
         onChange={(event) => onChange(event.target.value)}
         className={fieldClassName}
       >
-        <option value="">{placeholder}</option>
+        {allowEmpty ? <option value="">{placeholder}</option> : null}
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
@@ -314,12 +339,18 @@ function SectorMultiSelect({
   sectors,
   selected,
   labels,
+  match,
+  onMatch,
   onChange,
+  className,
 }: {
   sectors: string[];
   selected: string[];
   labels: FilterLabels;
+  match: "any" | "all";
+  onMatch: (mode: "any" | "all") => void;
   onChange: (next: string[]) => void;
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -362,7 +393,7 @@ function SectorMultiSelect({
         : labels.sectorsSelected.replace("{count}", String(selected.length));
 
   return (
-    <div ref={rootRef} className="relative w-full lg:w-64">
+    <div ref={rootRef} className={`relative ${className ?? "w-full"}`}>
       <button
         type="button"
         aria-haspopup="listbox"
@@ -386,11 +417,35 @@ function SectorMultiSelect({
           className="absolute z-40 mt-1 max-h-64 w-full overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
         >
           <div className="border-b border-brand-200 px-2 py-1.5 dark:border-white/10">
+            <div className="mb-1 flex rounded-full bg-fond p-0.5 dark:bg-white/10" role="group" aria-label={labels.sectorMatchLabel}>
+              {(["any", "all"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-pressed={match === mode}
+                  onClick={() => {
+                    try {
+                      sessionStorage.setItem(SECTOR_KEEP_OPEN_KEY, "1");
+                    } catch {
+                      // Ignore storage failures.
+                    }
+                    onMatch(mode);
+                  }}
+                  className={
+                    match === mode
+                      ? "flex-1 rounded-full bg-ink px-2 py-1 text-sm font-medium text-white"
+                      : "flex-1 rounded-full px-2 py-1 text-sm font-medium text-ink dark:text-fond"
+                  }
+                >
+                  {mode === "any" ? labels.sectorMatchAny : labels.sectorMatchAll}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               disabled={selected.length === 0}
               onClick={() => onChange([])}
-              className="w-full rounded-full px-3 py-1.5 text-left font-heading text-sm text-ink disabled:text-ink/40 dark:text-fond"
+              className="w-full rounded-full px-3 py-1.5 text-left text-sm font-medium text-ink disabled:text-ink/40 dark:text-fond"
             >
               {labels.clearSectors}
             </button>

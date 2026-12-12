@@ -19,8 +19,8 @@
   --color-brand-800: #221f19;
   --color-brand-900: #221f19;
   --color-brand-950: #221f19;
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-sans: "League Spartan", "Avenir Next", "Century Gothic", sans-serif;
+  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), "Avenir Next", "Segoe UI", sans-serif;
 }
 
 html {
@@ -34,9 +34,10 @@ html.dark {
 }
 
 body {
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  line-height: 1.25;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
   background: inherit;
   color: inherit;
 }
@@ -44,14 +45,24 @@ body {
 h1,
 h2,
 h3,
-h4,
-h5,
-h6,
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 button,
 .font-heading {
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0;
+}
+
+.htgf-wash {
+  background-image: url("/brand/htgf-gradient.webp");
+  background-size: cover;
+  background-position: left center;
+  mask-image: linear-gradient(90deg, transparent, #000 55%);
 }
 
 a {
@@ -63,10 +74,6 @@ a {
   width: 100%;
   height: 100%;
   outline: none;
-}
-
-.dark .htgf-map-basemap {
-  filter: brightness(0.72) contrast(1.08) saturate(0.72);
 }
 
 .htgf-map-basemap .maplibregl-ctrl-group {

@@ -21,7 +21,7 @@ export function CompanyLogo({
     <span className={frame}>
       {/* Logos are public files on htgf.de. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={url} alt="" className="h-full w-full object-contain p-1" />
+      <img src={url} alt="" className="h-full w-full object-contain p-1.5" />
     </span>
   );
 }

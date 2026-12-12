@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Geist, Lora } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,12 +8,19 @@ import { MapChrome } from "@/components/map-chrome";
 import { ThemeProvider } from "@/components/theme-provider";
 import { routing } from "@/i18n/routing";
 import { themeInitScript } from "@/lib/theme";
-import "@fontsource/source-serif-4/400.css";
-import "@fontsource/source-serif-4/400-italic.css";
-import "@fontsource/source-serif-4/600.css";
-import "@fontsource/source-serif-4/700.css";
-import "@fontsource/league-spartan/700.css";
 import "../globals.css";
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+});
+
+const lora = Lora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-lora",
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -46,7 +54,7 @@ export default async function LocaleLayout({
   const footer = await getTranslations("Footer");
 
   return (
-    <html lang={locale} className="h-full" suppressHydrationWarning>
+    <html lang={locale} className={`${geist.variable} ${lora.variable} h-full`} suppressHydrationWarning>
       <head>
         <InlineScript html={themeInitScript} />
       </head>

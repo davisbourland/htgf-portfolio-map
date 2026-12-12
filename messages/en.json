@@ -5,8 +5,8 @@
     "themeDark": "Dark theme"
   },
   "MapPage": {
-    "title": "HTGF Portfolio",
-    "description": "The High-Tech Gründerfonds portfolio on a map of Germany.",
+    "title": "Portfolio Map",
+    "description": "The High-Tech Gründerfonds portfolio on a map.",
     "results": "{count} companies",
     "noResults": "No companies match these filters.",
     "noMapPoints": "None of the matching companies have coordinates on the map.",
@@ -32,10 +32,13 @@
     "bundesland": "State",
     "regionLabel": "Map",
     "regionGermany": "Germany",
-    "regionWorld": "Outside Germany",
+    "regionEurope": "Europe",
+    "regionUs": "U.S.",
     "allStates": "All states",
-    "foundedFrom": "Founded from",
-    "foundedTo": "Founded to",
+    "yearFrom": "From",
+    "yearTo": "To",
+    "yearBasisFounded": "Year founded",
+    "yearBasisInvested": "Year HTGF invested",
     "anyYear": "Any year",
     "loadingMap": "Loading map…"
   },

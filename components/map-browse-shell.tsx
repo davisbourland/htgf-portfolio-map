@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PortfolioListItem } from "@/components/portfolio-list-item";
 import { prefetchMapAssets } from "@/lib/map-assets";
@@ -90,16 +89,12 @@ export function MapBrowseShell({
     filters: string;
     closeFilters: string;
     showAllPins: string;
-    regionLabel: string;
-    regionGermany: string;
-    regionWorld: string;
   };
   mobileFilters?: ReactNode;
   activeFilterCount?: number;
   loadingLabel: string;
-  view: "germany" | "world";
+  view: "germany" | "europe" | "us";
 }) {
-  const router = useRouter();
   const isLgUp = useIsLgUp();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
@@ -113,14 +108,6 @@ export function MapBrowseShell({
   useEffect(() => {
     prefetchMapAssets();
   }, []);
-
-  function setRegion(next: "germany" | "world") {
-    const params = new URLSearchParams(window.location.search);
-    if (next === "world") params.set("region", "world");
-    else params.delete("region");
-    const query = params.toString();
-    router.push(`/${locale}/map${query ? `?${query}` : ""}`);
-  }
 
   useEffect(() => {
     if (!didRestoreSelectionRef.current) {
@@ -269,37 +256,6 @@ export function MapBrowseShell({
           fitOverviewToken={fitOverviewToken}
           view={view}
         />
-        <div
-          className="absolute left-3 top-16 z-20 lg:hidden"
-          role="group"
-          aria-label={labels.regionLabel}
-        >
-          <div className="inline-flex items-center rounded-full border border-brand-200 bg-white/95 p-0.5 shadow-md dark:border-white/20 dark:bg-ink/95">
-            {(
-              [
-                ["germany", labels.regionGermany],
-                ["world", labels.regionWorld],
-              ] as const
-            ).map(([mode, label]) => {
-              const active = view === mode;
-              return (
-                <button
-                  key={mode}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setRegion(mode)}
-                  className={
-                    active
-                      ? "rounded-full bg-ink px-3 py-2 font-heading text-sm text-white"
-                      : "rounded-full px-3 py-2 font-heading text-sm text-ink dark:text-fond"
-                  }
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
         <div className="absolute left-3 top-3 z-20 flex items-center gap-2">
           {!isLgUp && mobileFilters ? (
             <button
@@ -329,7 +285,8 @@ export function MapBrowseShell({
       </section>
 
       {isLgUp ? (
-        <aside className="flex min-h-0 w-full flex-col border-t border-brand-200 bg-fond lg:w-[min(100%,28rem)] lg:border-l lg:border-t-0 dark:border-white/10 dark:bg-ink">
+        <aside className="relative flex min-h-0 w-full flex-col overflow-hidden border-t border-brand-200 bg-fond lg:w-[min(100%,28rem)] lg:border-l lg:border-t-0 dark:border-white/10 dark:bg-ink">
+          <div className="h-1.5 shrink-0 bg-[url('/brand/htgf-gradient.webp')] bg-cover" aria-hidden />
           <div data-map-list-scroll className="min-h-0 flex-1 overflow-y-auto">
             {listBody}
           </div>

@@ -127,6 +127,9 @@ export type MapCompany = {
   longitude: number | null;
 };
 
+export type MapRegion = "germany" | "europe" | "us";
+export type YearBasis = "founded" | "invested";
+
 export type PortfolioQuery = {
   q?: string;
   status?: CompanyStatus[];
@@ -134,10 +137,11 @@ export type PortfolioQuery = {
   sectorMatch?: "any" | "all";
   stage?: string;
   bundesland?: string;
-  foundedFrom?: number;
-  foundedTo?: number;
-  /** Default is the Germany map. "world" is the outside-Germany set. */
-  region?: "world";
+  yearBasis?: YearBasis;
+  yearFrom?: number;
+  yearTo?: number;
+  /** Default is Germany. Europe and the U.S. are the other two maps. */
+  region?: "europe" | "us";
 };
 
 type PortfolioFile = {
@@ -198,11 +202,32 @@ export function bundeslandOptions(): string[] {
 }
 
 export function foundedYears(): number[] {
+  return yearsOf((company) => company.foundedYear);
+}
+
+export function investedYears(): number[] {
+  return yearsOf((company) => company.investedSince);
+}
+
+function yearsOf(read: (company: Company) => number | null): number[] {
   const years = new Set<number>();
   for (const company of file.companies) {
-    if (company.foundedYear) years.add(company.foundedYear);
+    const year = read(company);
+    if (year) years.add(year);
   }
   return [...years].sort((a, b) => a - b);
+}
+
+const US_COUNTRY = /^(united states(?: of america)?|usa|u\.s\.a\.|u\.s\.)$/i;
+
+/** Germany, Europe outside Germany, the United States, or no place we can put on a map. */
+export function companyMapRegion(company: Company): MapRegion | "unplaced" {
+  if (company.bundesland !== "INT") return "germany";
+  const country = company.offices.find((office) => office.country)?.country?.trim() ?? "";
+  const city = company.hqCity?.trim() ?? "";
+  if (US_COUNTRY.test(country) || /,\s*(usa|united states)$/i.test(city)) return "us";
+  if (!country && (!city || /^international$/i.test(city))) return "unplaced";
+  return "europe";
 }
 
 function includesText(haystack: string, needle: string) {
@@ -227,12 +252,19 @@ export function filterCompanies(query: PortfolioQuery): Company[] {
     }
     if (query.stage && company.stage !== query.stage) return false;
     if (query.bundesland && company.bundesland !== query.bundesland) return false;
-    const outsideGermany = company.bundesland === "INT";
-    if (query.region === "world" ? !outsideGermany : outsideGermany) return false;
-    if (query.foundedFrom || query.foundedTo) {
-      if (!company.foundedYear) return false;
-      if (query.foundedFrom && company.foundedYear < query.foundedFrom) return false;
-      if (query.foundedTo && company.foundedYear > query.foundedTo) return false;
+    const placed = companyMapRegion(company);
+    const wanted: MapRegion =
+      query.region === "europe" || query.region === "us" ? query.region : "germany";
+    if (placed === "unplaced") {
+      if (!needle) return false;
+    } else if (placed !== wanted) {
+      return false;
+    }
+    if (query.yearFrom || query.yearTo) {
+      const year = query.yearBasis === "invested" ? company.investedSince : company.foundedYear;
+      if (!year) return false;
+      if (query.yearFrom && year < query.yearFrom) return false;
+      if (query.yearTo && year > query.yearTo) return false;
     }
     if (needle) {
       const blob = [
@@ -273,7 +305,8 @@ export function toMapCompany(
     stage: company.stage,
     stageLabel,
     foundedYear: company.foundedYear,
-    shortDescription: textFor(locale, company.shortDescription),
+    shortDescription:
+      textFor(locale, company.longDescription) || textFor(locale, company.shortDescription),
     logoUrl: company.logoUrl,
     logoMissing: company.logoMissing || !company.logoUrl,
     latitude: latitude != null && longitude != null ? latitude : null,
@@ -282,7 +315,7 @@ export function toMapCompany(
 }
 
 export const STATUS_COLORS: Record<CompanyStatus, { map: string; selected: string }> = {
-  active: { map: "#FA6446", selected: "#221F19" },
-  exited: { map: "#64C2C8", selected: "#221F19" },
-  ipo: { map: "#D9D464", selected: "#221F19" },
+  active: { map: "#FF4B2B", selected: "#FF4B2B" },
+  exited: { map: "#00A8B5", selected: "#00A8B5" },
+  ipo: { map: "#F0B400", selected: "#F0B400" },
 };

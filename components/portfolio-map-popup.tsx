@@ -6,24 +6,6 @@ import { TileMeta } from "@/components/portfolio-tile";
 import { useIsLgUp } from "@/lib/use-is-lg-up";
 import { STATUS_COLORS, type CompanyStatus, type MapCompany } from "@/lib/portfolio";
 
-function ProfileArrowIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.25"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M5 12h14" />
-      <path d="M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
 export function PortfolioMapPopup({
   company,
   locale,
@@ -38,40 +20,28 @@ export function PortfolioMapPopup({
   const openInNewTab = isLgUp ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
 
   return (
-    <article className={isLgUp ? "w-[min(100vw-2rem,18rem)] p-3" : "w-[min(100vw-3rem,16rem)] p-2.5 pr-7"}>
+    <article className={isLgUp ? "w-[min(100vw-2rem,20rem)] p-3 pr-7" : "w-[min(100vw-3rem,18rem)] p-3 pr-7"}>
       <div className="flex items-start gap-2">
         <CompanyLogo
           url={company.logoUrl}
           name={company.name}
           missing={company.logoMissing}
-          className="size-10"
+          className="size-14 rounded-2xl"
         />
         <div className="min-w-0 flex-1">
-          <h3 className="font-heading text-sm leading-snug text-ink dark:text-fond">
+          <h3 className="font-display text-base leading-snug text-ink dark:text-fond">
             {company.name}
           </h3>
           <TileMeta company={company} />
         </div>
-        {!isLgUp ? (
-          <Link
-            href={profileHref}
-            aria-label={viewProfileLabel}
-            title={viewProfileLabel}
-            className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-ink text-white"
-          >
-            <ProfileArrowIcon className="size-3.5" />
-          </Link>
-        ) : null}
       </div>
-      {isLgUp ? (
-        <Link
-          href={profileHref}
-          {...openInNewTab}
-          className="mt-2 inline-flex font-heading text-sm text-berry"
-        >
-          {viewProfileLabel} →
-        </Link>
-      ) : null}
+      <Link
+        href={profileHref}
+        {...openInNewTab}
+        className="mt-2 inline-flex text-sm font-medium text-berry"
+      >
+        {viewProfileLabel} →
+      </Link>
     </article>
   );
 }
