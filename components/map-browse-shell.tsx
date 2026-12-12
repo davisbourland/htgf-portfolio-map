@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PortfolioListItem } from "@/components/portfolio-list-item";
 import { prefetchMapAssets } from "@/lib/map-assets";
 import { readMapViewForQuery, readMapViewState, writeMapViewState } from "@/lib/map-view-state";
@@ -23,7 +23,7 @@ const PortfolioMap = dynamic(
 type SheetSnap = "peek" | "mid" | "full";
 
 const SHEET_HEIGHT: Record<SheetSnap, string> = {
-  peek: "5.75rem",
+  peek: "8.75rem",
   mid: "42dvh",
   full: "78dvh",
 };
@@ -53,6 +53,29 @@ function CloseIcon({ className }: { className?: string }) {
   );
 }
 
+function CompanySearch({
+  value,
+  onChange,
+  placeholder,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+}) {
+  return (
+    <label className="block">
+      <span className="sr-only">{placeholder}</span>
+      <input
+        type="search"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
+        className="h-9 w-full rounded-full border border-berry bg-white px-3 text-sm text-ink outline-none placeholder:text-ink/45 focus:ring-2 focus:ring-berry/45 dark:bg-ink dark:text-fond dark:placeholder:text-fond/45"
+      />
+    </label>
+  );
+}
+
 function WholeMapIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -65,7 +88,6 @@ function WholeMapIcon({ className }: { className?: string }) {
 }
 
 export function MapBrowseShell({
-  locale,
   companies,
   geoQuery,
   statusLabels,
@@ -75,7 +97,6 @@ export function MapBrowseShell({
   loadingLabel,
   views,
 }: {
-  locale: string;
   companies: MapCompany[];
   geoQuery: string;
   statusLabels: Record<CompanyStatus, string>;
@@ -89,6 +110,7 @@ export function MapBrowseShell({
     filters: string;
     closeFilters: string;
     showAllPins: string;
+    searchPlaceholder: string;
   };
   mobileFilters?: ReactNode;
   activeFilterCount?: number;
@@ -97,6 +119,17 @@ export function MapBrowseShell({
 }) {
   const isLgUp = useIsLgUp();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [listQuery, setListQuery] = useState("");
+  const visibleCompanies = useMemo(() => {
+    const needle = listQuery.trim().toLowerCase();
+    return companies.filter((company) => {
+      if (!needle) return !company.unplaced;
+      const blob = [company.name, company.shortDescription, company.sectors.join(" "), company.stageLabel ?? ""]
+        .join("\n")
+        .toLowerCase();
+      return blob.includes(needle);
+    });
+  }, [companies, listQuery]);
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [fitOverviewToken, setFitOverviewToken] = useState(0);
@@ -208,13 +241,20 @@ export function MapBrowseShell({
     }
   }
 
+  function onListQuery(value: string) {
+    setListQuery(value);
+    if (!isLgUp && value.trim() && sheetSnap === "peek") setSheetSnap("mid");
+  }
+
+  const resultsLabel = labels.results.replace("{count}", String(visibleCompanies.length));
+
   const listBody = (
     <>
-      {companies.length === 0 ? (
+      {visibleCompanies.length === 0 ? (
         <p className="p-8 text-center text-sm text-ink/70 dark:text-fond/70">{labels.noResults}</p>
       ) : (
         <ul>
-          {companies.map((company) => (
+          {visibleCompanies.map((company) => (
             <li
               key={company.id}
               className="[content-visibility:auto] [contain-intrinsic-size:auto_8.5rem]"
@@ -225,11 +265,9 @@ export function MapBrowseShell({
             >
               <PortfolioListItem
                 company={company}
-                locale={locale}
                 selected={selectedId === company.id}
                 onSelect={selectCompany}
                 viewProfileLabel={labels.viewProfile}
-                openProfileInNewTab={isLgUp}
               />
             </li>
           ))}
@@ -244,7 +282,6 @@ export function MapBrowseShell({
         <PortfolioMap
           geoQuery={geoQuery}
           companies={companies}
-          locale={locale}
           statusLabels={statusLabels}
           viewProfileLabel={labels.viewProfile}
           selectedId={selectedId}
@@ -287,6 +324,9 @@ export function MapBrowseShell({
       {isLgUp ? (
         <aside className="relative flex min-h-0 w-full flex-col overflow-hidden border-t border-brand-200 bg-fond lg:w-[min(100%,28rem)] lg:border-l lg:border-t-0 dark:border-white/10 dark:bg-ink">
           <div className="h-1.5 shrink-0 bg-[url('/brand/htgf-gradient.webp')] bg-cover" aria-hidden />
+          <div className="shrink-0 border-b border-brand-200 bg-fond px-3 py-2 dark:border-white/10 dark:bg-ink">
+            <CompanySearch value={listQuery} onChange={onListQuery} placeholder={labels.searchPlaceholder} />
+          </div>
           <div data-map-list-scroll className="min-h-0 flex-1 overflow-y-auto">
             {listBody}
           </div>
@@ -315,9 +355,12 @@ export function MapBrowseShell({
             >
               <span className="h-1 w-10 rounded-full bg-brand-200" />
               <span className="w-full text-left font-heading text-sm text-ink dark:text-fond">
-                {labels.results}
+                {resultsLabel}
               </span>
             </button>
+            <div className="shrink-0 px-3 pb-2">
+              <CompanySearch value={listQuery} onChange={onListQuery} placeholder={labels.searchPlaceholder} />
+            </div>
             <div
               data-map-list-scroll
               className={

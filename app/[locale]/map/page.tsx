@@ -91,7 +91,6 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     COMPANY_STATUSES.includes(status as CompanyStatus),
   );
   const query: PortfolioQuery = {
-    q: readString(raw, "q"),
     status: statuses,
     sectors: readList(raw, "sector"),
     sectorMatch: readString(raw, "sectorMatch") === "all" ? "all" : "any",
@@ -122,6 +121,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     searchButton: t("searchButton"),
     resetButton: t("resetButton"),
     status: t("status"),
+    statusAll: t("statusAll"),
     sector: t("sector"),
     allSectors: t("allSectors"),
     sectorsSelected: t("sectorsSelected", { count: "{count}" }),
@@ -158,7 +158,6 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
   };
 
   const activeFilterCount = [
-    query.q,
     query.status?.length ? "status" : undefined,
     query.sectors?.length ? "sector" : undefined,
     query.stage,
@@ -177,14 +176,14 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
         <PortfolioFilters {...filterProps} variant="bar" />
       </div>
       <MapBrowseShell
-        locale={locale}
         companies={mapCompanies}
         geoQuery={buildGeoQuery(raw)}
         statusLabels={statusLabels}
         loadingLabel={t("loadingMap")}
         views={selectedRegions(query)}
         labels={{
-          results: t("results", { count: companies.length }),
+          results: t("results", { count: "{count}" }),
+          searchPlaceholder: t("searchPlaceholder"),
           noResults: t("noResults"),
           noMapPoints: t("noMapPoints"),
           viewProfile: t("viewProfile"),

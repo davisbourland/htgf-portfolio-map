@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
 import { TileMeta } from "@/components/portfolio-tile";
 import { useIsLgUp } from "@/lib/use-is-lg-up";
@@ -8,16 +7,12 @@ import { STATUS_COLORS, type CompanyStatus, type MapCompany } from "@/lib/portfo
 
 export function PortfolioMapPopup({
   company,
-  locale,
   viewProfileLabel,
 }: {
   company: MapCompany;
-  locale: string;
   viewProfileLabel: string;
 }) {
   const isLgUp = useIsLgUp();
-  const profileHref = `/${locale}/companies/${company.slug}`;
-  const openInNewTab = isLgUp ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
 
   return (
     <article className={isLgUp ? "w-[min(100vw-2rem,20rem)] p-3 pr-7" : "w-[min(100vw-3rem,18rem)] p-3 pr-7"}>
@@ -35,13 +30,16 @@ export function PortfolioMapPopup({
           <TileMeta company={company} />
         </div>
       </div>
-      <Link
-        href={profileHref}
-        {...openInNewTab}
-        className="mt-2 inline-flex text-sm font-medium text-berry"
-      >
-        {viewProfileLabel} →
-      </Link>
+      {company.htgfUrl ? (
+        <a
+          href={company.htgfUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex text-sm font-medium text-berry"
+        >
+          {viewProfileLabel} →
+        </a>
+      ) : null}
     </article>
   );
 }

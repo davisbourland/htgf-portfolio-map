@@ -1,3 +1,5 @@
+// Archived company page. The map now links to the HTGF profile.
+// This file is kept so the page can be restored without rewriting it.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";

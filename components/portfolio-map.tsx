@@ -274,7 +274,6 @@ function toFeatureCollection(pins: MapPinStack[]) {
 export function PortfolioMap({
   geoQuery,
   companies,
-  locale,
   statusLabels,
   viewProfileLabel,
   selectedId,
@@ -288,7 +287,6 @@ export function PortfolioMap({
 }: {
   geoQuery: string;
   companies: MapCompany[];
-  locale: string;
   statusLabels: Record<CompanyStatus, string>;
   viewProfileLabel: string;
   selectedId: string | null;
@@ -716,11 +714,7 @@ export function PortfolioMap({
                 }}
               />
             ) : popupCompany ? (
-              <PortfolioMapPopup
-                company={popupCompany}
-                locale={locale}
-                viewProfileLabel={viewProfileLabel}
-              />
+              <PortfolioMapPopup company={popupCompany} viewProfileLabel={viewProfileLabel} />
             ) : null}
           </div>
           <div className="mx-auto h-2.5 w-2.5 rotate-45 border-b border-r border-brand-200 bg-white dark:border-white/15 dark:bg-ink" />

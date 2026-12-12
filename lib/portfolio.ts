@@ -125,6 +125,9 @@ export type MapCompany = {
   logoMissing: boolean;
   latitude: number | null;
   longitude: number | null;
+  htgfUrl: string;
+  /** No country on file. Shown in the list only while a search matches. */
+  unplaced: boolean;
 };
 
 export type MapRegion = "germany" | "europe" | "us";
@@ -268,11 +271,7 @@ export function filterCompanies(query: PortfolioQuery): Company[] {
     const germanyOnly = regions.length === 1 && regions[0] === "germany";
     if (germanyOnly && query.bundesland && company.bundesland !== query.bundesland) return false;
     const placed = companyMapRegion(company);
-    if (placed === "unplaced") {
-      if (!needle) return false;
-    } else if (!regions.includes(placed)) {
-      return false;
-    }
+    if (placed !== "unplaced" && !regions.includes(placed)) return false;
     if (query.foundedYears?.length) {
       if (!company.foundedYear || !query.foundedYears.includes(company.foundedYear)) return false;
     }
@@ -324,6 +323,8 @@ export function toMapCompany(
     logoMissing: company.logoMissing || !company.logoUrl,
     latitude: latitude != null && longitude != null ? latitude : null,
     longitude: latitude != null && longitude != null ? longitude : null,
+    htgfUrl: company.htgfUrl ?? "",
+    unplaced: companyMapRegion(company) === "unplaced",
   };
 }
 

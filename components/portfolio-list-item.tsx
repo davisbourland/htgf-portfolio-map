@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { CompanyLogo } from "@/components/company-logo";
 import { TileMeta } from "@/components/portfolio-tile";
@@ -8,18 +7,14 @@ import { STATUS_COLORS, type MapCompany } from "@/lib/portfolio";
 
 export function PortfolioListItem({
   company,
-  locale,
   selected = false,
   onSelect,
   viewProfileLabel = "View company",
-  openProfileInNewTab = false,
 }: {
   company: MapCompany;
-  locale: string;
   selected?: boolean;
   onSelect?: (id: string) => void;
   viewProfileLabel?: string;
-  openProfileInNewTab?: boolean;
 }) {
   const color = STATUS_COLORS[company.status].map;
 
@@ -51,16 +46,17 @@ export function PortfolioListItem({
             {company.name}
           </h3>
           <TileMeta company={company} />
-          <Link
-            href={`/${locale}/companies/${company.slug}`}
-            {...(openProfileInNewTab
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-            onClick={(event: MouseEvent<HTMLAnchorElement>) => event.stopPropagation()}
-            className="mt-2 inline-flex font-heading text-sm text-berry hover:text-ink dark:hover:text-fond"
-          >
-            {viewProfileLabel} →
-          </Link>
+          {company.htgfUrl ? (
+            <a
+              href={company.htgfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(event: MouseEvent<HTMLAnchorElement>) => event.stopPropagation()}
+              className="mt-2 inline-flex font-heading text-sm text-berry hover:text-ink dark:hover:text-fond"
+            >
+              {viewProfileLabel} →
+            </a>
+          ) : null}
         </div>
       </div>
     </div>

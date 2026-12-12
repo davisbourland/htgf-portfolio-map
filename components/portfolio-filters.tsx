@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState, useTransition, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { isBrowseMapQuery, readMapViewState, writeMapViewState } from "@/lib/map-view-state";
 import {
   COMPANY_STATUSES,
@@ -15,10 +16,8 @@ import {
 const fieldClassName =
   "h-9 w-full rounded-full border border-brand-200 bg-white px-3 text-sm text-ink outline-none focus:border-berry focus:ring-2 focus:ring-berry/40 dark:border-white/20 dark:bg-ink dark:text-fond";
 
-const searchClassName =
-  "h-9 w-full rounded-full border border-berry bg-white px-3 text-sm text-ink outline-none placeholder:text-ink/45 focus:ring-2 focus:ring-berry/45 dark:bg-ink dark:text-fond dark:placeholder:text-fond/45";
-
 const SECTOR_KEEP_OPEN_KEY = "htgf-portfolio.keep-sector-filter-open";
+const STATUS_KEEP_OPEN_KEY = "htgf-portfolio.keep-status-filter-open";
 const YEAR_KEEP_OPEN_KEY = "htgf-portfolio.keep-year-filter-open";
 
 export type FilterLabels = {
@@ -26,6 +25,7 @@ export type FilterLabels = {
   searchButton: string;
   resetButton: string;
   status: string;
+  statusAll: string;
   sector: string;
   allSectors: string;
   sectorsSelected: string;
@@ -106,18 +106,6 @@ export function PortfolioFilters({
     });
   }
 
-  function toggleStatus(status: CompanyStatus) {
-    const on = selectedStatuses.includes(status);
-    const next = on
-      ? selectedStatuses.filter((item) => item !== status)
-      : [...selectedStatuses, status];
-    if (next.length === 0) return;
-    applyFilters({
-      ...current,
-      status: next.length === COMPANY_STATUSES.length ? undefined : next,
-    });
-  }
-
   function toggleRegion(mode: MapRegion) {
     const active = selectedRegions(current);
     if (mode === "us") {
@@ -139,12 +127,6 @@ export function PortfolioFilters({
     });
   }
 
-  function onSearchSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    applyFilters({ ...current, q: String(formData.get("q") ?? "") });
-  }
-
   const regions = selectedRegions(current);
   const germanyOnly = regions.length === 1 && regions[0] === "germany";
   const regionShort: Record<(typeof REGIONS)[number], string> = {
@@ -164,30 +146,14 @@ export function PortfolioFilters({
       className={row ? "flex flex-nowrap items-center gap-1.5 overflow-x-auto" : "flex flex-col gap-3"}
       data-pending={isPending ? "true" : undefined}
     >
-      <form onSubmit={onSearchSubmit} className={row ? "flex w-72 shrink-0 gap-1.5" : "flex min-w-0 gap-2"}>
-        <label className="min-w-0 flex-1">
-          <span className="sr-only">{labels.searchPlaceholder}</span>
-          <input
-            type="search"
-            name="q"
-            defaultValue={current.q ?? ""}
-            placeholder={labels.searchPlaceholder}
-            className={searchClassName}
-          />
-        </label>
-        <button
-          type="submit"
-          className="h-9 shrink-0 rounded-full bg-berry px-3 text-sm font-medium text-white"
-        >
-          {labels.searchButton}
-        </button>
-      </form>
-
       <div
-        className="inline-flex shrink-0 items-center rounded-full border border-berry/60 bg-white p-0.5 dark:bg-ink"
+        className="inline-flex shrink-0 items-center gap-2 border border-brand-200 bg-fond px-2 py-1 dark:border-white/15 dark:bg-white/5"
         role="group"
         aria-label={labels.regionLabel}
       >
+        <span className="text-[0.7rem] font-medium uppercase tracking-[0.08em] text-ink/55 dark:text-fond/55">
+          {labels.regionLabel}
+        </span>
         {REGIONS.map((mode) => {
           const active = regions.includes(mode);
           return (
@@ -199,8 +165,8 @@ export function PortfolioFilters({
               onClick={() => toggleRegion(mode)}
               className={
                 active
-                  ? "rounded-full bg-berry px-3 py-1.5 text-sm font-medium text-white"
-                  : "rounded-full px-3 py-1.5 text-sm font-medium text-ink dark:text-fond"
+                  ? "border-b-2 border-ink px-1 py-0.5 text-sm font-medium text-ink dark:border-fond dark:text-fond"
+                  : "border-b-2 border-transparent px-1 py-0.5 text-sm text-ink/45 hover:text-ink dark:text-fond/45 dark:hover:text-fond"
               }
             >
               {regionShort[mode]}
@@ -208,30 +174,17 @@ export function PortfolioFilters({
           );
         })}
       </div>
-      <div
-        className="inline-flex shrink-0 items-center rounded-full border border-ink/20 bg-white p-0.5 dark:border-white/25 dark:bg-ink"
-        role="group"
-        aria-label={labels.status}
-      >
-        {COMPANY_STATUSES.map((status) => {
-          const on = selectedStatuses.includes(status);
-          return (
-            <button
-              key={status}
-              type="button"
-              aria-pressed={on}
-              onClick={() => toggleStatus(status)}
-              className={
-                on
-                  ? "rounded-full bg-ink px-3 py-1.5 text-sm font-medium text-white dark:bg-fond dark:text-ink"
-                  : "rounded-full px-3 py-1.5 text-sm font-medium text-ink dark:text-fond"
-              }
-            >
-              {labels.statusLabels[status]}
-            </button>
-          );
-        })}
-      </div>
+      <StatusMultiSelect
+        selected={selectedStatuses}
+        labels={labels}
+        onChange={(next) =>
+          applyFilters({
+            ...current,
+            status: next.length === 0 || next.length === COMPANY_STATUSES.length ? undefined : next,
+          })
+        }
+        className={row ? "w-40 shrink-0" : undefined}
+      />
 
       <SectorMultiSelect
         sectors={sectors}
@@ -399,6 +352,7 @@ function SectorMultiSelect({
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const listId = useId();
 
   useEffect(() => {
@@ -417,7 +371,8 @@ function SectorMultiSelect({
   useEffect(() => {
     if (!open) return;
     function onPointerDown(event: MouseEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+      const target = event.target as Node;
+      if (!rootRef.current?.contains(target) && !menuRef.current?.contains(target)) setOpen(false);
     }
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") setOpen(false);
@@ -455,15 +410,17 @@ function SectorMultiSelect({
           ▾
         </span>
       </button>
-      {open ? (
-        <div
-          id={listId}
-          role="listbox"
-          aria-multiselectable="true"
-          aria-label={labels.sector}
-          style={menuStyle}
-          className="max-h-64 overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
-        >
+      {open
+        ? createPortal(
+            <div
+              ref={menuRef}
+              id={listId}
+              role="listbox"
+              aria-multiselectable="true"
+              aria-label={labels.sector}
+              style={menuStyle}
+              className="max-h-64 overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
+            >,
           <div className="border-b border-brand-200 px-2 py-1.5 dark:border-white/10">
             <div className="mb-1 flex rounded-full bg-fond p-0.5 dark:bg-white/10" role="group" aria-label={labels.sectorMatchLabel}>
               {(["any", "all"] as const).map((mode) => (
@@ -526,8 +483,132 @@ function SectorMultiSelect({
               </label>
             );
           })}
-        </div>
-      ) : null}
+            </div>,
+            document.body,
+          )
+        : null}
+    </div>
+  );
+}
+
+function StatusMultiSelect({
+  selected,
+  labels,
+  onChange,
+  className,
+}: {
+  selected: CompanyStatus[];
+  labels: FilterLabels;
+  onChange: (next: CompanyStatus[]) => void;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+  const menuStyle = useFixedMenu(open, rootRef, 180);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(STATUS_KEEP_OPEN_KEY) === "1") {
+        sessionStorage.removeItem(STATUS_KEEP_OPEN_KEY);
+        queueMicrotask(() => setOpen(true));
+      }
+    } catch {
+      // Ignore storage failures.
+    }
+  }, [selected]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onPointerDown(event: MouseEvent) {
+      const target = event.target as Node;
+      if (!rootRef.current?.contains(target) && !menuRef.current?.contains(target)) setOpen(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const allOn = selected.length === COMPANY_STATUSES.length;
+  const summary = allOn
+    ? labels.statusAll
+    : selected.length === 1
+      ? labels.statusLabels[selected[0]]
+      : selected.map((status) => labels.statusLabels[status]).join(", ");
+
+  return (
+    <div ref={rootRef} className={`relative ${className ?? "w-full"}`}>
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-label={labels.status}
+        onClick={() => setOpen((value) => !value)}
+        className={`${fieldClassName} flex items-center justify-between gap-2 text-left ${
+          allOn ? "" : "border-ink"
+        }`}
+      >
+        <span className="truncate">{summary}</span>
+        <span aria-hidden className="text-ink/50 dark:text-fond/50">
+          ▾
+        </span>
+      </button>
+      {open
+        ? createPortal(
+            <div
+              ref={menuRef}
+              id={listId}
+              role="listbox"
+              aria-multiselectable="true"
+              aria-label={labels.status}
+              style={menuStyle}
+              className="max-h-64 overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
+            >,
+          {COMPANY_STATUSES.map((status) => {
+            const checked = selected.includes(status);
+            return (
+              <label
+                key={status}
+                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm text-ink hover:bg-fond dark:text-fond dark:hover:bg-white/5"
+              >
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() => {
+                    const next = checked
+                      ? selected.filter((item) => item !== status)
+                      : [...selected, status];
+                    if (next.length === 0) return;
+                    try {
+                      sessionStorage.setItem(STATUS_KEEP_OPEN_KEY, "1");
+                    } catch {
+                      // Ignore storage failures.
+                    }
+                    onChange(next);
+                  }}
+                  className="size-4 accent-ink"
+                />
+                <span
+                  className="inline-block size-2.5 rounded-full"
+                  style={{ backgroundColor: status === "active" ? "#FF4B2B" : status === "exited" ? "#00A8B5" : "#F0B400" }}
+                  aria-hidden
+                />
+                <span>{labels.statusLabels[status]}</span>
+              </label>
+            );
+          })}
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }
@@ -553,6 +634,7 @@ function YearMultiSelect({
 }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const listId = useId();
 
   useEffect(() => {
@@ -569,7 +651,8 @@ function YearMultiSelect({
   useEffect(() => {
     if (!open) return;
     function onPointerDown(event: MouseEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+      const target = event.target as Node;
+      if (!rootRef.current?.contains(target) && !menuRef.current?.contains(target)) setOpen(false);
     }
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") setOpen(false);
@@ -609,15 +692,17 @@ function YearMultiSelect({
           ▾
         </span>
       </button>
-      {open ? (
-        <div
-          id={listId}
-          role="listbox"
-          aria-multiselectable="true"
-          aria-label={label}
-          style={menuStyle}
-          className="max-h-64 overflow-auto rounded-2xl border border-berry/40 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
-        >
+      {open
+        ? createPortal(
+            <div
+              ref={menuRef}
+              id={listId}
+              role="listbox"
+              aria-multiselectable="true"
+              aria-label={label}
+              style={menuStyle}
+              className="max-h-64 overflow-auto rounded-2xl border border-berry/40 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
+            >,
           {selected.length > 0 ? (
             <button
               type="button"
@@ -655,8 +740,10 @@ function YearMultiSelect({
               </label>
             );
           })}
-        </div>
-      ) : null}
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }
