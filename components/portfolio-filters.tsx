@@ -10,6 +10,7 @@ import {
   type MapRegion,
   type PortfolioQuery,
 } from "@/lib/portfolio";
+import { sectorGroups } from "@/lib/sector-tree";
 
 const fieldClassName =
   "h-8 w-full rounded-full border border-ink/10 bg-white px-2.5 text-[13px] font-normal! text-ink shadow-sm outline-none transition-colors focus:border-berry focus:ring-2 focus:ring-berry/25 dark:border-white/15 dark:bg-ink dark:text-fond dark:shadow-none";
@@ -28,10 +29,6 @@ export type FilterLabels = {
   sector: string;
   allSectors: string;
   sectorsSelected: string;
-  clearSectors: string;
-  sectorMatchAny: string;
-  sectorMatchAll: string;
-  sectorMatchLabel: string;
   stage: string;
   allStages: string;
   roundsSelected: string;
@@ -181,8 +178,6 @@ export function PortfolioFilters({
         sectors={sectors}
         selected={current.sectors ?? []}
         labels={labels}
-        match={current.sectorMatch ?? "any"}
-        onMatch={(sectorMatch) => applyFilters({ ...current, sectorMatch })}
         onChange={(next) => applyFilters({ ...current, sectors: next.length ? next : undefined })}
         className={row ? "w-36 shrink-0" : undefined}
       />
@@ -246,6 +241,7 @@ function useFixedMenu(
   open: boolean,
   anchorRef: React.RefObject<HTMLElement | null>,
   minWidth: number,
+  menuHeight = 256,
 ) {
   // Always fixed from the first paint. An unpositioned portal was ending up in
   // normal document flow for one frame, shrinking the map and flashing tiles.
@@ -263,12 +259,16 @@ function useFixedMenu(
       if (!node) return;
       const rect = node.getBoundingClientRect();
       const width = Math.max(rect.width, minWidth);
-      const menuHeight = 256;
-      const openUp = rect.bottom + menuHeight > window.innerHeight && rect.top > menuHeight;
+      const gap = 8;
+      const spaceBelow = Math.max(0, window.innerHeight - rect.bottom - gap);
+      const spaceAbove = Math.max(0, rect.top - gap);
+      const openUp = spaceBelow < Math.min(menuHeight, 240) && spaceAbove > spaceBelow;
+      const maxHeight = Math.min(menuHeight, openUp ? spaceAbove : spaceBelow);
       setStyle({
         position: "fixed",
         left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)),
         width,
+        maxHeight,
         top: openUp ? rect.top - 4 : rect.bottom + 4,
         transform: openUp ? "translateY(-100%)" : undefined,
         visibility: "visible",
@@ -282,7 +282,7 @@ function useFixedMenu(
       window.removeEventListener("resize", place);
       window.removeEventListener("scroll", place, true);
     };
-  }, [open, anchorRef, minWidth]);
+  }, [open, anchorRef, minWidth, menuHeight]);
   return style;
 }
 
@@ -330,16 +330,12 @@ function SectorMultiSelect({
   sectors,
   selected,
   labels,
-  match,
-  onMatch,
   onChange,
   className,
 }: {
   sectors: string[];
   selected: string[];
   labels: FilterLabels;
-  match: "any" | "all";
-  onMatch: (mode: "any" | "all") => void;
   onChange: (next: string[]) => void;
   className?: string;
 }) {
@@ -347,6 +343,7 @@ function SectorMultiSelect({
   const rootRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  const groups = sectorGroups(sectors);
 
   useEffect(() => {
     try {
@@ -378,7 +375,7 @@ function SectorMultiSelect({
     };
   }, [open]);
 
-  const menuStyle = useFixedMenu(open, rootRef, 240);
+  const menuStyle = useFixedMenu(open, rootRef, 360, 448);
 
   const summary =
     selected.length === 0
@@ -386,6 +383,17 @@ function SectorMultiSelect({
       : selected.length === 1
         ? selected[0]
         : labels.sectorsSelected.replace("{count}", String(selected.length));
+
+  function toggle(label: string) {
+    try {
+      sessionStorage.setItem(SECTOR_KEEP_OPEN_KEY, "1");
+    } catch {
+      // Ignore storage failures.
+    }
+    onChange(
+      selected.includes(label) ? selected.filter((item) => item !== label) : [...selected, label],
+    );
+  }
 
   return (
     <div ref={rootRef} className={`relative ${className ?? "w-full"}`}>
@@ -412,70 +420,35 @@ function SectorMultiSelect({
               aria-multiselectable="true"
               aria-label={labels.sector}
               style={menuStyle}
-              className="max-h-64 overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
-            >,
-          <div className="border-b border-brand-200 px-2 py-1.5 dark:border-white/10">
-            <div className="mb-1 flex rounded-full bg-fond p-0.5 dark:bg-white/10" role="group" aria-label={labels.sectorMatchLabel}>
-              {(["any", "all"] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  aria-pressed={match === mode}
-                  onClick={() => {
-                    try {
-                      sessionStorage.setItem(SECTOR_KEEP_OPEN_KEY, "1");
-                    } catch {
-                      // Ignore storage failures.
-                    }
-                    onMatch(mode);
-                  }}
-                  className={
-                    match === mode
-                      ? "flex-1 rounded-full bg-ink px-2 py-1 text-sm font-medium text-white"
-                      : "flex-1 rounded-full px-2 py-1 text-sm font-medium text-ink dark:text-fond"
-                  }
-                >
-                  {mode === "any" ? labels.sectorMatchAny : labels.sectorMatchAll}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              disabled={selected.length === 0}
-              onClick={() => onChange([])}
-              className="w-full rounded-full px-3 py-1.5 text-left text-sm font-medium text-ink disabled:text-ink/40 dark:text-fond"
+              className="max-h-[min(28rem,70vh)] overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
             >
-              {labels.clearSectors}
-            </button>
-          </div>
-          {sectors.map((sector) => {
-            const checked = selected.includes(sector);
-            return (
-              <label
-                key={sector}
-                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm text-ink hover:bg-fond dark:text-fond dark:hover:bg-white/5"
-              >
-                <input
-                  type="checkbox"
-                  checked={checked}
-                  onChange={() => {
-                    try {
-                      sessionStorage.setItem(SECTOR_KEEP_OPEN_KEY, "1");
-                    } catch {
-                      // Ignore storage failures.
-                    }
-                    onChange(
-                      checked
-                        ? selected.filter((item) => item !== sector)
-                        : [...selected, sector],
-                    );
-                  }}
-                  className="size-4 rounded border-brand-200 text-ink"
-                />
-                <span>{sector}</span>
-              </label>
-            );
-          })}
+              {groups.map((group) => (
+                <div
+                  key={group.name}
+                  className="border-t border-brand-200 first:border-t-0 dark:border-white/10"
+                >
+                  {group.selectable ? (
+                    <SectorOption
+                      label={group.name}
+                      checked={selected.includes(group.name)}
+                      onToggle={() => toggle(group.name)}
+                    />
+                  ) : (
+                    <div className="px-3 py-1.5 text-sm font-medium text-ink dark:text-fond">
+                      {group.name}
+                    </div>
+                  )}
+                  {group.children.map((child) => (
+                    <SectorOption
+                      key={`${group.name}:${child}`}
+                      label={child}
+                      checked={selected.includes(child)}
+                      nested
+                      onToggle={() => toggle(child)}
+                    />
+                  ))}
+                </div>
+              ))}
             </div>,
             document.body,
           )
@@ -602,6 +575,34 @@ function RoundMultiSelect({
   );
 }
 
+function SectorOption({
+  label,
+  checked,
+  nested = false,
+  onToggle,
+}: {
+  label: string;
+  checked: boolean;
+  nested?: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <label
+      className={`flex cursor-pointer items-start gap-2 py-1.5 text-sm text-ink hover:bg-fond dark:text-fond dark:hover:bg-white/5 ${
+        nested ? "pr-3 pl-8 font-normal" : "px-3 font-medium"
+      }`}
+    >
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onToggle}
+        className="mt-0.5 size-4 shrink-0 accent-ink"
+      />
+      <span>{label}</span>
+    </label>
+  );
+}
+
 function StatusMultiSelect({
   selected,
   labels,
@@ -682,7 +683,7 @@ function StatusMultiSelect({
               aria-label={labels.status}
               style={menuStyle}
               className="max-h-64 overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
-            >,
+            >
           {COMPANY_STATUSES.map((status) => {
             const checked = selected.includes(status);
             return (
@@ -812,7 +813,7 @@ function YearMultiSelect({
               aria-label={label}
               style={menuStyle}
               className="max-h-64 overflow-auto rounded-2xl border border-berry/40 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
-            >,
+            >
           {selected.length > 0 ? (
             <button
               type="button"
