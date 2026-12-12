@@ -119,6 +119,7 @@ export function MapBrowseShell({
 }) {
   const isLgUp = useIsLgUp();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [listQuery, setListQuery] = useState("");
   const visibleCompanies = useMemo(() => {
     const needle = listQuery.trim().toLowerCase();
@@ -263,6 +264,7 @@ export function MapBrowseShell({
                 company={company}
                 selected={selectedId === company.id}
                 onSelect={selectCompany}
+                onHover={isLgUp ? setHoveredId : undefined}
                 viewProfileLabel={labels.viewProfile}
               />
             </li>
@@ -281,6 +283,7 @@ export function MapBrowseShell({
           statusLabels={statusLabels}
           viewProfileLabel={labels.viewProfile}
           selectedId={selectedId}
+          hoveredId={isLgUp ? hoveredId : null}
           onSelect={selectCompany}
           emptyMessage={labels.noMapPoints}
           pinCountLabel={(count: number) => labels.pinCount.replace("{count}", String(count))}
@@ -323,7 +326,11 @@ export function MapBrowseShell({
           <div className="shrink-0 border-b border-brand-200 bg-fond px-3 py-2 dark:border-white/10 dark:bg-ink">
             <CompanySearch value={listQuery} onChange={onListQuery} placeholder={labels.searchPlaceholder} />
           </div>
-          <div data-map-list-scroll className="min-h-0 flex-1 overflow-y-auto">
+          <div
+            data-map-list-scroll
+            className="min-h-0 flex-1 overflow-y-auto"
+            onMouseLeave={() => setHoveredId(null)}
+          >
             {listBody}
           </div>
         </aside>

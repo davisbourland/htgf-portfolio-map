@@ -9,11 +9,13 @@ export function PortfolioListItem({
   company,
   selected = false,
   onSelect,
+  onHover,
   viewProfileLabel = "View company",
 }: {
   company: MapCompany;
   selected?: boolean;
   onSelect?: (id: string) => void;
+  onHover?: (id: string) => void;
   viewProfileLabel?: string;
 }) {
   const color = STATUS_COLORS[company.status].map;
@@ -23,6 +25,8 @@ export function PortfolioListItem({
       role="button"
       tabIndex={0}
       onClick={() => onSelect?.(company.id)}
+      onMouseEnter={() => onHover?.(company.id)}
+      onFocus={() => onHover?.(company.id)}
       onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();

@@ -100,7 +100,10 @@ function restoredZoomIsTooClose(zoom: number, views: MapRegion[]) {
 }
 const SOURCE_ID = "companies";
 const LAYER_ID = "companies-circles";
+const HOVER_HALO_LAYER_ID = "companies-hover-halo";
+const HOVER_LAYER_ID = "companies-hover";
 const SELECTED_LAYER_ID = "companies-selected";
+const NO_PIN_FILTER: ExpressionSpecification = ["==", ["to-string", ["get", "id"]], ""];
 
 const PIN_RADIUS: ExpressionSpecification = [
   "interpolate",
@@ -142,6 +145,39 @@ const PIN_STROKE_WIDTH: ExpressionSpecification = [
   1,
   14,
   2,
+];
+
+/** A little larger than the resting pin, still smaller than a selected pin. */
+const HOVER_PIN_RADIUS: ExpressionSpecification = [
+  "interpolate",
+  ["linear"],
+  ["zoom"],
+  1,
+  8,
+  5,
+  6,
+  8,
+  8,
+  11,
+  11,
+  14,
+  14,
+];
+
+const HOVER_HALO_RADIUS: ExpressionSpecification = [
+  "interpolate",
+  ["linear"],
+  ["zoom"],
+  1,
+  12,
+  5,
+  10,
+  8,
+  13,
+  11,
+  16,
+  14,
+  19,
 ];
 
 /**
@@ -293,6 +329,7 @@ export function PortfolioMap({
   statusLabels,
   viewProfileLabel,
   selectedId,
+  hoveredId = null,
   onSelect,
   emptyMessage,
   pinCountLabel,
@@ -306,6 +343,8 @@ export function PortfolioMap({
   statusLabels: Record<CompanyStatus, string>;
   viewProfileLabel: string;
   selectedId: string | null;
+  /** Desktop list hover. Lifts that pin without moving the map. */
+  hoveredId?: string | null;
   onSelect: (id: string | null) => void;
   emptyMessage: string;
   pinCountLabel: (count: number) => string;
@@ -516,10 +555,35 @@ export function PortfolioMap({
         },
       });
       map.addLayer({
+        id: HOVER_HALO_LAYER_ID,
+        type: "circle",
+        source: SOURCE_ID,
+        filter: NO_PIN_FILTER,
+        paint: {
+          "circle-color": PIN_COLOR,
+          "circle-opacity": 0.28,
+          "circle-radius": HOVER_HALO_RADIUS,
+        },
+      });
+      map.addLayer({
+        id: HOVER_LAYER_ID,
+        type: "circle",
+        source: SOURCE_ID,
+        filter: NO_PIN_FILTER,
+        paint: {
+          "circle-color": PIN_COLOR,
+          "circle-radius": HOVER_PIN_RADIUS,
+          "circle-stroke-width": 2.5,
+          "circle-stroke-color": "#ffffff",
+          "circle-translate": [0, -5],
+          "circle-translate-anchor": "viewport",
+        },
+      });
+      map.addLayer({
         id: SELECTED_LAYER_ID,
         type: "circle",
         source: SOURCE_ID,
-        filter: ["==", ["to-string", ["get", "id"]], ""],
+        filter: NO_PIN_FILTER,
         paint: {
           "circle-color": SELECTED_PIN_COLOR,
           "circle-radius": SELECTED_PIN_RADIUS,
@@ -527,7 +591,7 @@ export function PortfolioMap({
           "circle-stroke-color": "#ffffff",
         },
       });
-      for (const layerId of [LAYER_ID, SELECTED_LAYER_ID]) {
+      for (const layerId of [LAYER_ID, HOVER_LAYER_ID, SELECTED_LAYER_ID]) {
         map.on("mouseenter", layerId, () => {
           map.getCanvas().style.cursor = "pointer";
         });
@@ -622,6 +686,23 @@ export function PortfolioMap({
       map.off("click", handleMapBackgroundClick);
     };
   }, [mapReady]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || !layersReadyRef.current) return;
+    if (!map.getLayer(HOVER_LAYER_ID) || !map.getLayer(HOVER_HALO_LAYER_ID)) return;
+    const hoverStackId = hoveredId ? stackByMemberId.get(hoveredId)?.id ?? "" : "";
+    const selectedStackId = pickerStackId
+      ? pickerStackId
+      : selectedId
+        ? stackByMemberId.get(selectedId)?.id ?? ""
+        : "";
+    const liftId = hoverStackId && hoverStackId !== selectedStackId ? hoverStackId : "";
+    const filter: ExpressionSpecification = ["==", ["to-string", ["get", "id"]], liftId];
+    map.setFilter(HOVER_LAYER_ID, filter);
+    map.setFilter(HOVER_HALO_LAYER_ID, filter);
+    map.setFilter(LAYER_ID, liftId ? ["!=", ["to-string", ["get", "id"]], liftId] : null);
+  }, [hoveredId, mapReady, pickerStackId, selectedId, stackByMemberId]);
 
   useEffect(() => {
     const map = mapRef.current;
