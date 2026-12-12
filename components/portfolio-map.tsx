@@ -21,6 +21,7 @@ import {
   STATUS_COLORS,
   type CompanyStatus,
   type MapCompany,
+  type MapRegion,
 } from "@/lib/portfolio";
 import "maplibre-gl/dist/maplibre-gl.css";
 
@@ -40,24 +41,62 @@ const US_BOUNDS: [[number, number], [number, number]] = [
   [-66.5, 49.5],
 ];
 
-type MapView = "germany" | "europe" | "us";
+function boundsKind(views: MapRegion[]): "germany" | "europe" | "us" {
+  if (views.includes("us")) return "us";
+  if (views.includes("europe")) return "europe";
+  return "germany";
+}
 
-function viewCenter(view: MapView): [number, number] {
-  if (view === "europe") return EUROPE_CENTER;
-  if (view === "us") return US_CENTER;
+function viewCenter(views: MapRegion[]): [number, number] {
+  const kind = boundsKind(views);
+  if (kind === "europe") return EUROPE_CENTER;
+  if (kind === "us") return US_CENTER;
   return GERMANY_CENTER;
 }
 
-function viewZoom(view: MapView) {
-  if (view === "europe") return 3.3;
-  if (view === "us") return 3.4;
+function viewZoom(views: MapRegion[]) {
+  const kind = boundsKind(views);
+  if (kind === "europe") return 3.3;
+  if (kind === "us") return 3.4;
   return 5;
 }
 
-function viewBounds(view: MapView): [[number, number], [number, number]] {
-  if (view === "europe") return EUROPE_BOUNDS;
-  if (view === "us") return US_BOUNDS;
+function viewBounds(views: MapRegion[]): [[number, number], [number, number]] {
+  const kind = boundsKind(views);
+  if (kind === "europe") return EUROPE_BOUNDS;
+  if (kind === "us") return US_BOUNDS;
   return GERMANY_BOUNDS;
+}
+
+function isCompactMap() {
+  return window.matchMedia("(max-width: 1023px)").matches;
+}
+
+function overviewMaxZoom(views: MapRegion[]) {
+  const kind = boundsKind(views);
+  if (isCompactMap()) return kind === "germany" ? 5.2 : 3.4;
+  return kind === "germany" ? 6 : 4.2;
+}
+
+function overviewFit(views: MapRegion[]) {
+  return {
+    padding: isCompactMap() ? { top: 64, right: 16, bottom: 120, left: 16 } : 24,
+    maxZoom: overviewMaxZoom(views),
+    duration: 0,
+  };
+}
+
+function isOverviewQuery(geoQuery: string) {
+  if (!geoQuery) return true;
+  const params = new URLSearchParams(geoQuery.replace(/^\?/, ""));
+  for (const key of params.keys()) {
+    if (key !== "area" && key !== "region") return false;
+  }
+  return true;
+}
+
+function restoredZoomIsTooClose(zoom: number, views: MapRegion[]) {
+  return isCompactMap() && zoom > overviewMaxZoom(views) + 0.4;
 }
 const SOURCE_ID = "companies";
 const LAYER_ID = "companies-circles";
@@ -245,7 +284,7 @@ export function PortfolioMap({
   chooseLabel,
   loadingLabel,
   fitOverviewToken = 0,
-  view,
+  views,
 }: {
   geoQuery: string;
   companies: MapCompany[];
@@ -259,7 +298,7 @@ export function PortfolioMap({
   chooseLabel: string;
   loadingLabel: string;
   fitOverviewToken?: number;
-  view: MapView;
+  views: MapRegion[];
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MaplibreMap | null>(null);
@@ -267,8 +306,8 @@ export function PortfolioMap({
   const layersReadyRef = useRef(false);
   const selectedIdRef = useRef(selectedId);
   const geoQueryRef = useRef(geoQuery);
-  const viewRef = useRef(view);
-  viewRef.current = view;
+  const viewsRef = useRef(views);
+  viewsRef.current = views;
   const initialRestoredView = readMapViewForQuery(geoQuery);
   const restoredViewRef = useRef(initialRestoredView);
   const skipNextFlyToRef = useRef(
@@ -336,12 +375,26 @@ export function PortfolioMap({
   useEffect(() => {
     const element = containerRef.current;
     if (!element) return;
+    let lastWidth = 0;
+    let lastHeight = 0;
     const updateReadyState = () => {
       const { width, height } = element.getBoundingClientRect();
-      if (width > 0 && height > 0) {
-        setContainerReady(true);
-        mapRef.current?.resize();
+      if (width > 0 && height > 0) setContainerReady(true);
+      const map = mapRef.current;
+      map?.resize();
+      const grew = lastHeight > 0 && height > lastHeight + 120;
+      const crossed = lastWidth > 0 && (lastWidth < 1024) !== (width < 1024);
+      if (
+        map &&
+        (grew || crossed) &&
+        !selectedIdRef.current &&
+        !pickerStackIdRef.current &&
+        isOverviewQuery(geoQueryRef.current)
+      ) {
+        map.fitBounds(viewBounds(viewsRef.current), overviewFit(viewsRef.current));
       }
+      lastWidth = width;
+      lastHeight = height;
     };
     updateReadyState();
     const observer = new ResizeObserver(updateReadyState);
@@ -362,11 +415,16 @@ export function PortfolioMap({
       .then(([maplibre, style]) => {
         if (cancelled || !containerRef.current) return;
         const restored = restoredViewRef.current;
+        const keepRestoredCamera = Boolean(
+          restored &&
+            (restored.selectedId || restored.pickerStackId) &&
+            !restoredZoomIsTooClose(restored.zoom, viewsRef.current),
+        );
         map = new maplibre.Map({
           container: containerRef.current,
           style,
-          center: restored?.center ?? viewCenter(viewRef.current),
-          zoom: restored?.zoom ?? viewZoom(viewRef.current),
+          center: keepRestoredCamera && restored ? restored.center : viewCenter(viewsRef.current),
+          zoom: keepRestoredCamera && restored ? restored.zoom : viewZoom(viewsRef.current),
           maxPitch: 0,
           pitchWithRotate: false,
           dragRotate: false,
@@ -389,12 +447,17 @@ export function PortfolioMap({
         map.on("load", () => {
           if (cancelled || !map) return;
           const liveMap = map;
-          if (!restoredViewRef.current) {
-            liveMap.fitBounds(viewBounds(viewRef.current), { padding: 24, duration: 0 });
-          }
-          setMapReady(true);
-          setMapLoading(false);
-          requestAnimationFrame(() => liveMap.resize());
+          requestAnimationFrame(() => {
+            if (cancelled) return;
+            liveMap.resize();
+            const saved = restoredViewRef.current;
+            const skipFit = Boolean(saved && (saved.selectedId || saved.pickerStackId));
+            if (!skipFit && isOverviewQuery(geoQueryRef.current)) {
+              liveMap.fitBounds(viewBounds(viewsRef.current), overviewFit(viewsRef.current));
+            }
+            setMapReady(true);
+            setMapLoading(false);
+          });
         });
         map.on("moveend", persistView);
         mapRef.current = map;
@@ -477,20 +540,30 @@ export function PortfolioMap({
     }
 
     const restored = restoredViewRef.current;
-    const shouldRestoreCamera = Boolean(restored && restored.geoQuery === geoQuery);
+    const shouldRestoreCamera = Boolean(
+      restored &&
+        restored.geoQuery === geoQuery &&
+        (restored.selectedId || restored.pickerStackId) &&
+        !restoredZoomIsTooClose(restored.zoom, viewsRef.current),
+    );
     const alreadyFittedForQuery = fittedGeoQueryRef.current === geoQuery;
     if (shouldRestoreCamera && restored) {
       map.jumpTo({ center: restored.center, zoom: restored.zoom });
       restoredViewRef.current = null;
       fittedGeoQueryRef.current = geoQuery;
     } else if (!alreadyFittedForQuery) {
-      if (!geoQuery || geoQuery === "?region=europe" || geoQuery === "?region=us") {
-        map.fitBounds(viewBounds(viewRef.current), { padding: 24, duration: 0 });
+      if (isOverviewQuery(geoQuery)) {
+        map.fitBounds(viewBounds(viewsRef.current), overviewFit(viewsRef.current));
       } else {
         void loadMaplibre().then((maplibre) => {
           const bounds = new maplibre.LngLatBounds();
           for (const pin of stackedPins) bounds.extend(pin.coordinates);
-          map.fitBounds(bounds, { padding: 48, maxZoom: 14, duration: 0 });
+          const compact = isCompactMap();
+          map.fitBounds(bounds, {
+            padding: compact ? { top: 64, right: 16, bottom: 120, left: 16 } : 48,
+            maxZoom: compact ? 11 : 14,
+            duration: 0,
+          });
         });
       }
       restoredViewRef.current = null;
@@ -506,12 +579,12 @@ export function PortfolioMap({
     void loadMaplibre().then((maplibre) => {
       const bounds = new maplibre.LngLatBounds();
       for (const pin of stackedPins) bounds.extend(pin.coordinates);
-      const compact = window.matchMedia("(max-width: 1023px)").matches;
+      const compact = isCompactMap();
       map.fitBounds(bounds, {
         padding: compact
-          ? { top: 72, right: 48, bottom: 140, left: 48 }
+          ? { top: 72, right: 24, bottom: 140, left: 24 }
           : { top: 48, right: 48, bottom: 48, left: 48 },
-        maxZoom: 14,
+        maxZoom: compact ? 11 : 14,
         duration: 700,
       });
     });
@@ -614,7 +687,7 @@ export function PortfolioMap({
   const showPopup = (popupCompany || pickerMembers.length > 1) && popupPosition;
 
   return (
-    <div className="relative h-full min-h-[320px] w-full bg-[#f4f1ea]">
+    <div className="relative h-full min-h-0 w-full max-w-full bg-[#f4f1ea]">
       <div ref={containerRef} className="htgf-map-basemap absolute inset-0" />
       {showPopup ? (
         <div

@@ -33,7 +33,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-pressed={isLight}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-brand-200 bg-white text-ink shadow-sm transition hover:border-ink dark:border-brand-200 dark:bg-ink dark:text-fond"
+      className="inline-flex h-[2.3rem] w-[2.3rem] items-center justify-center rounded-full text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)] transition hover:bg-[url('/brand/htgf-gradient.webp')] hover:bg-cover hover:shadow-none dark:text-fond dark:shadow-[inset_0_0_0_1.5px_var(--color-fond)]"
       aria-label={isLight ? t("themeDark") : t("themeLight")}
       title={isLight ? t("themeDark") : t("themeLight")}
     >

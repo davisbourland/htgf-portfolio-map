@@ -6,15 +6,20 @@ import { useEffect, useId, useRef, useState, useTransition, type FormEvent } fro
 import { isBrowseMapQuery, readMapViewState, writeMapViewState } from "@/lib/map-view-state";
 import {
   COMPANY_STATUSES,
+  selectedRegions,
   type CompanyStatus,
+  type MapRegion,
   type PortfolioQuery,
-  type YearBasis,
 } from "@/lib/portfolio";
 
 const fieldClassName =
-  "h-9 w-full rounded-full border border-brand-200 bg-white px-3 text-sm text-ink outline-none focus:ring-2 focus:ring-berry dark:border-white/20 dark:bg-ink dark:text-fond";
+  "h-9 w-full rounded-full border border-brand-200 bg-white px-3 text-sm text-ink outline-none focus:border-berry focus:ring-2 focus:ring-berry/40 dark:border-white/20 dark:bg-ink dark:text-fond";
+
+const searchClassName =
+  "h-9 w-full rounded-full border border-berry bg-white px-3 text-sm text-ink outline-none placeholder:text-ink/45 focus:ring-2 focus:ring-berry/45 dark:bg-ink dark:text-fond dark:placeholder:text-fond/45";
 
 const SECTOR_KEEP_OPEN_KEY = "htgf-portfolio.keep-sector-filter-open";
+const YEAR_KEEP_OPEN_KEY = "htgf-portfolio.keep-year-filter-open";
 
 export type FilterLabels = {
   searchPlaceholder: string;
@@ -32,10 +37,9 @@ export type FilterLabels = {
   allStages: string;
   bundesland: string;
   allStates: string;
-  yearFrom: string;
-  yearTo: string;
   yearBasisFounded: string;
   yearBasisInvested: string;
+  yearsSelected: string;
   anyYear: string;
   statusLabels: Record<CompanyStatus, string>;
   stageLabels: Record<string, string>;
@@ -58,10 +62,14 @@ function buildMapHref(locale: string, state: PortfolioQuery) {
   }
   if (state.stage) params.set("stage", state.stage);
   if (state.bundesland) params.set("bundesland", state.bundesland);
-  if (state.yearBasis === "invested") params.set("yearBasis", "invested");
-  if (state.yearFrom) params.set("yearFrom", String(state.yearFrom));
-  if (state.yearTo) params.set("yearTo", String(state.yearTo));
-  if (state.region === "europe" || state.region === "us") params.set("region", state.region);
+  for (const year of state.foundedYears ?? []) params.append("founded", String(year));
+  for (const year of state.investedYears ?? []) params.append("invested", String(year));
+  const regions = state.regions;
+  if (regions?.includes("us")) params.append("area", "us");
+  else if (regions && !(regions.length === 1 && regions[0] === "germany")) {
+    if (regions.includes("germany")) params.append("area", "de");
+    if (regions.includes("europe")) params.append("area", "eu");
+  }
   const query = params.toString();
   return `/${locale}/map${query ? `?${query}` : ""}`;
 }
@@ -99,15 +107,35 @@ export function PortfolioFilters({
   }
 
   function toggleStatus(status: CompanyStatus) {
-    const allOn = selectedStatuses.length === COMPANY_STATUSES.length;
-    let next: CompanyStatus[];
-    if (allOn) next = [status];
-    else if (selectedStatuses.includes(status)) {
-      next = selectedStatuses.filter((item) => item !== status);
-    } else next = [...selectedStatuses, status];
+    const on = selectedStatuses.includes(status);
+    const next = on
+      ? selectedStatuses.filter((item) => item !== status)
+      : [...selectedStatuses, status];
+    if (next.length === 0) return;
     applyFilters({
       ...current,
-      status: next.length === 0 || next.length === COMPANY_STATUSES.length ? undefined : next,
+      status: next.length === COMPANY_STATUSES.length ? undefined : next,
+    });
+  }
+
+  function toggleRegion(mode: MapRegion) {
+    const active = selectedRegions(current);
+    if (mode === "us") {
+      if (active.length === 1 && active[0] === "us") return;
+      applyFilters({ ...current, regions: ["us"], bundesland: undefined });
+      return;
+    }
+    let next: MapRegion[];
+    if (active.includes("us")) next = [mode];
+    else if (active.includes(mode)) {
+      next = active.filter((region) => region !== mode);
+      if (next.length === 0) return;
+    } else next = [...active, mode];
+    const germanyOnly = next.length === 1 && next[0] === "germany";
+    applyFilters({
+      ...current,
+      regions: germanyOnly ? undefined : next,
+      bundesland: germanyOnly ? current.bundesland : undefined,
     });
   }
 
@@ -117,20 +145,18 @@ export function PortfolioFilters({
     applyFilters({ ...current, q: String(formData.get("q") ?? "") });
   }
 
-  const region = current.region === "europe" || current.region === "us" ? current.region : "germany";
-  const yearBasis: YearBasis = current.yearBasis === "invested" ? "invested" : "founded";
-  const yearOptions = (yearBasis === "invested" ? investedYears : foundedYears).map((year) => ({
-    value: String(year),
-    label: String(year),
-  }));
-  const regionLabels: Record<(typeof REGIONS)[number], string> =
-    variant === "sheet"
-      ? { germany: "DE", europe: "EU", us: "US" }
-      : {
-          germany: labels.regionGermany,
-          europe: labels.regionEurope,
-          us: labels.regionUs,
-        };
+  const regions = selectedRegions(current);
+  const germanyOnly = regions.length === 1 && regions[0] === "germany";
+  const regionShort: Record<(typeof REGIONS)[number], string> = {
+    germany: "DE",
+    europe: "EU",
+    us: "US",
+  };
+  const regionTitle: Record<(typeof REGIONS)[number], string> = {
+    germany: labels.regionGermany,
+    europe: labels.regionEurope,
+    us: labels.regionUs,
+  };
   const row = variant === "bar";
 
   return (
@@ -138,37 +164,55 @@ export function PortfolioFilters({
       className={row ? "flex flex-nowrap items-center gap-1.5 overflow-x-auto" : "flex flex-col gap-3"}
       data-pending={isPending ? "true" : undefined}
     >
+      <form onSubmit={onSearchSubmit} className={row ? "flex w-72 shrink-0 gap-1.5" : "flex min-w-0 gap-2"}>
+        <label className="min-w-0 flex-1">
+          <span className="sr-only">{labels.searchPlaceholder}</span>
+          <input
+            type="search"
+            name="q"
+            defaultValue={current.q ?? ""}
+            placeholder={labels.searchPlaceholder}
+            className={searchClassName}
+          />
+        </label>
+        <button
+          type="submit"
+          className="h-9 shrink-0 rounded-full bg-berry px-3 text-sm font-medium text-white"
+        >
+          {labels.searchButton}
+        </button>
+      </form>
+
       <div
-        className="inline-flex shrink-0 items-center rounded-full border border-brand-200 bg-white p-0.5 dark:border-white/20 dark:bg-ink"
+        className="inline-flex shrink-0 items-center rounded-full border border-berry/60 bg-white p-0.5 dark:bg-ink"
         role="group"
         aria-label={labels.regionLabel}
       >
         {REGIONS.map((mode) => {
-          const active = region === mode;
+          const active = regions.includes(mode);
           return (
             <button
               key={mode}
               type="button"
               aria-pressed={active}
-              onClick={() =>
-                applyFilters({
-                  ...current,
-                  region: mode === "germany" ? undefined : mode,
-                  bundesland: mode === "germany" ? current.bundesland : undefined,
-                })
-              }
+              title={regionTitle[mode]}
+              onClick={() => toggleRegion(mode)}
               className={
                 active
-                  ? "rounded-full bg-ink px-3 py-1.5 text-sm font-medium text-white dark:bg-white dark:text-ink"
+                  ? "rounded-full bg-berry px-3 py-1.5 text-sm font-medium text-white"
                   : "rounded-full px-3 py-1.5 text-sm font-medium text-ink dark:text-fond"
               }
             >
-              {regionLabels[mode]}
+              {regionShort[mode]}
             </button>
           );
         })}
       </div>
-      <div className={row ? "flex shrink-0 items-center gap-1.5" : "flex flex-wrap items-center gap-2"} role="group" aria-label={labels.status}>
+      <div
+        className="inline-flex shrink-0 items-center rounded-full border border-ink/20 bg-white p-0.5 dark:border-white/25 dark:bg-ink"
+        role="group"
+        aria-label={labels.status}
+      >
         {COMPANY_STATUSES.map((status) => {
           const on = selectedStatuses.includes(status);
           return (
@@ -179,8 +223,8 @@ export function PortfolioFilters({
               onClick={() => toggleStatus(status)}
               className={
                 on
-                  ? "rounded-full bg-ink px-3 py-1.5 text-sm font-medium text-white dark:bg-white dark:text-ink"
-                  : "rounded-full border border-brand-200 bg-white px-3 py-1.5 text-sm font-medium text-ink dark:border-white/20 dark:bg-ink dark:text-fond"
+                  ? "rounded-full bg-ink px-3 py-1.5 text-sm font-medium text-white dark:bg-fond dark:text-ink"
+                  : "rounded-full px-3 py-1.5 text-sm font-medium text-ink dark:text-fond"
               }
             >
               {labels.statusLabels[status]}
@@ -188,25 +232,6 @@ export function PortfolioFilters({
           );
         })}
       </div>
-
-      <form onSubmit={onSearchSubmit} className={row ? "flex w-48 shrink-0 gap-1.5" : "flex min-w-0 gap-2"}>
-        <label className="min-w-0 flex-1">
-          <span className="sr-only">{labels.searchPlaceholder}</span>
-          <input
-            type="search"
-            name="q"
-            defaultValue={current.q ?? ""}
-            placeholder={labels.searchPlaceholder}
-            className={fieldClassName}
-          />
-        </label>
-        <button
-          type="submit"
-          className="h-9 shrink-0 rounded-full bg-ink px-3 text-sm font-medium text-white dark:bg-white dark:text-ink"
-        >
-          {labels.searchButton}
-        </button>
-      </form>
 
       <SectorMultiSelect
         sectors={sectors}
@@ -228,7 +253,7 @@ export function PortfolioFilters({
         }))}
         className={row ? "w-36 shrink-0" : undefined}
       />
-      {region === "germany" ? (
+      {germanyOnly ? (
         <SelectField
           label={labels.bundesland}
           value={current.bundesland ?? ""}
@@ -243,47 +268,32 @@ export function PortfolioFilters({
           className={row ? "w-44 shrink-0" : undefined}
         />
       ) : null}
-      <SelectField
-        label={yearBasis === "invested" ? labels.yearBasisInvested : labels.yearBasisFounded}
-        value={yearBasis}
-        placeholder={labels.yearBasisFounded}
-        allowEmpty={false}
-        onChange={(value) =>
-          applyFilters({
-            ...current,
-            yearBasis: value === "invested" ? "invested" : undefined,
-            yearFrom: undefined,
-            yearTo: undefined,
-          })
+      <YearMultiSelect
+        years={foundedYears}
+        selected={current.foundedYears ?? []}
+        label={labels.yearBasisFounded}
+        clearLabel={labels.anyYear}
+        manyLabel={labels.yearsSelected}
+        storageKey="founded"
+        onChange={(foundedYears) =>
+          applyFilters({ ...current, foundedYears: foundedYears.length ? foundedYears : undefined })
         }
-        options={[
-          { value: "founded", label: labels.yearBasisFounded },
-          { value: "invested", label: labels.yearBasisInvested },
-        ]}
         className={row ? "w-44 shrink-0" : undefined}
       />
-      <SelectField
-        label={labels.yearFrom}
-        value={current.yearFrom ? String(current.yearFrom) : ""}
-        placeholder={labels.yearFrom}
-        onChange={(value) =>
-          applyFilters({ ...current, yearFrom: value ? Number(value) : undefined })
+      <YearMultiSelect
+        years={investedYears}
+        selected={current.investedYears ?? []}
+        label={labels.yearBasisInvested}
+        clearLabel={labels.anyYear}
+        manyLabel={labels.yearsSelected}
+        storageKey="invested"
+        onChange={(investedYears) =>
+          applyFilters({ ...current, investedYears: investedYears.length ? investedYears : undefined })
         }
-        options={yearOptions}
-        className={row ? "w-32 shrink-0" : undefined}
-      />
-      <SelectField
-        label={labels.yearTo}
-        value={current.yearTo ? String(current.yearTo) : ""}
-        placeholder={labels.yearTo}
-        onChange={(value) =>
-          applyFilters({ ...current, yearTo: value ? Number(value) : undefined })
-        }
-        options={yearOptions}
-        className={row ? "w-32 shrink-0" : undefined}
+        className={row ? "w-52 shrink-0" : undefined}
       />
       <Link
-        href={buildMapHref(locale, { region: current.region })}
+        href={buildMapHref(locale, { regions: current.regions })}
         onClick={() => {
           const saved = readMapViewState();
           if (saved && isBrowseMapQuery(saved.geoQuery)) {
@@ -296,6 +306,41 @@ export function PortfolioFilters({
       </Link>
     </div>
   );
+}
+
+function useFixedMenu(
+  open: boolean,
+  anchorRef: React.RefObject<HTMLElement | null>,
+  minWidth: number,
+) {
+  const [style, setStyle] = useState<React.CSSProperties>({});
+  useEffect(() => {
+    if (!open) return;
+    function place() {
+      const node = anchorRef.current;
+      if (!node) return;
+      const rect = node.getBoundingClientRect();
+      const width = Math.max(rect.width, minWidth);
+      const menuHeight = 256;
+      const openUp = rect.bottom + menuHeight > window.innerHeight && rect.top > menuHeight;
+      setStyle({
+        position: "fixed",
+        left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)),
+        width,
+        top: openUp ? rect.top - 4 : rect.bottom + 4,
+        transform: openUp ? "translateY(-100%)" : undefined,
+        zIndex: 70,
+      });
+    }
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [open, anchorRef, minWidth]);
+  return style;
 }
 
 function SelectField({
@@ -385,6 +430,8 @@ function SectorMultiSelect({
     };
   }, [open]);
 
+  const menuStyle = useFixedMenu(open, rootRef, 240);
+
   const summary =
     selected.length === 0
       ? labels.allSectors
@@ -414,7 +461,8 @@ function SectorMultiSelect({
           role="listbox"
           aria-multiselectable="true"
           aria-label={labels.sector}
-          className="absolute z-40 mt-1 max-h-64 w-full overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
+          style={menuStyle}
+          className="max-h-64 overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
         >
           <div className="border-b border-brand-200 px-2 py-1.5 dark:border-white/10">
             <div className="mb-1 flex rounded-full bg-fond p-0.5 dark:bg-white/10" role="group" aria-label={labels.sectorMatchLabel}>
@@ -475,6 +523,135 @@ function SectorMultiSelect({
                   className="size-4 rounded border-brand-200 text-ink"
                 />
                 <span>{sector}</span>
+              </label>
+            );
+          })}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function YearMultiSelect({
+  years,
+  selected,
+  label,
+  clearLabel,
+  manyLabel,
+  storageKey,
+  onChange,
+  className,
+}: {
+  years: number[];
+  selected: number[];
+  label: string;
+  clearLabel: string;
+  manyLabel: string;
+  storageKey: string;
+  onChange: (next: number[]) => void;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(YEAR_KEEP_OPEN_KEY) === storageKey) {
+        sessionStorage.removeItem(YEAR_KEEP_OPEN_KEY);
+        queueMicrotask(() => setOpen(true));
+      }
+    } catch {
+      // Ignore storage failures.
+    }
+  }, [selected, storageKey]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onPointerDown(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  const menuStyle = useFixedMenu(open, rootRef, 160);
+
+  const summary =
+    selected.length === 0
+      ? label
+      : selected.length === 1
+        ? String(selected[0])
+        : manyLabel.replace("{count}", String(selected.length));
+
+  return (
+    <div ref={rootRef} className={`relative ${className ?? "w-full"}`}>
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listId}
+        aria-label={label}
+        onClick={() => setOpen((value) => !value)}
+        className={`${fieldClassName} flex items-center justify-between gap-2 text-left ${
+          selected.length ? "border-berry" : ""
+        }`}
+      >
+        <span className="truncate">{summary}</span>
+        <span aria-hidden className="text-berry">
+          ▾
+        </span>
+      </button>
+      {open ? (
+        <div
+          id={listId}
+          role="listbox"
+          aria-multiselectable="true"
+          aria-label={label}
+          style={menuStyle}
+          className="max-h-64 overflow-auto rounded-2xl border border-berry/40 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
+        >
+          {selected.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => onChange([])}
+              className="w-full border-b border-brand-200 px-3 py-1.5 text-left text-sm font-medium text-ink dark:border-white/10 dark:text-fond"
+            >
+              {clearLabel}
+            </button>
+          ) : null}
+          {years.map((year) => {
+            const checked = selected.includes(year);
+            return (
+              <label
+                key={year}
+                className="flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm text-ink hover:bg-fond dark:text-fond dark:hover:bg-white/5"
+              >
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() => {
+                    try {
+                      sessionStorage.setItem(YEAR_KEEP_OPEN_KEY, storageKey);
+                    } catch {
+                      // Ignore storage failures.
+                    }
+                    onChange(
+                      checked
+                        ? selected.filter((item) => item !== year)
+                        : [...selected, year].sort((a, b) => a - b),
+                    );
+                  }}
+                  className="size-4 accent-berry"
+                />
+                <span>{year}</span>
               </label>
             );
           })}

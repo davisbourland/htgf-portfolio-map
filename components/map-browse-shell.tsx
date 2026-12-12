@@ -6,7 +6,7 @@ import { PortfolioListItem } from "@/components/portfolio-list-item";
 import { prefetchMapAssets } from "@/lib/map-assets";
 import { readMapViewForQuery, readMapViewState, writeMapViewState } from "@/lib/map-view-state";
 import { useIsLgUp } from "@/lib/use-is-lg-up";
-import type { CompanyStatus, MapCompany } from "@/lib/portfolio";
+import type { CompanyStatus, MapCompany, MapRegion } from "@/lib/portfolio";
 
 const PortfolioMap = dynamic(
   () => import("@/components/portfolio-map").then((mod) => mod.PortfolioMap),
@@ -73,7 +73,7 @@ export function MapBrowseShell({
   mobileFilters,
   activeFilterCount = 0,
   loadingLabel,
-  view,
+  views,
 }: {
   locale: string;
   companies: MapCompany[];
@@ -93,7 +93,7 @@ export function MapBrowseShell({
   mobileFilters?: ReactNode;
   activeFilterCount?: number;
   loadingLabel: string;
-  view: "germany" | "europe" | "us";
+  views: MapRegion[];
 }) {
   const isLgUp = useIsLgUp();
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -254,7 +254,7 @@ export function MapBrowseShell({
           chooseLabel={labels.chooseCompany}
           loadingLabel={loadingLabel}
           fitOverviewToken={fitOverviewToken}
-          view={view}
+          views={views}
         />
         <div className="absolute left-3 top-3 z-20 flex items-center gap-2">
           {!isLgUp && mobileFilters ? (

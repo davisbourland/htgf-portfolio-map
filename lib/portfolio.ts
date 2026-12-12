@@ -128,7 +128,6 @@ export type MapCompany = {
 };
 
 export type MapRegion = "germany" | "europe" | "us";
-export type YearBasis = "founded" | "invested";
 
 export type PortfolioQuery = {
   q?: string;
@@ -137,11 +136,15 @@ export type PortfolioQuery = {
   sectorMatch?: "any" | "all";
   stage?: string;
   bundesland?: string;
-  yearBasis?: YearBasis;
-  yearFrom?: number;
-  yearTo?: number;
-  /** Default is Germany. Europe and the U.S. are the other two maps. */
-  region?: "europe" | "us";
+  /** Founded years to include. Empty means every year. */
+  foundedYears?: number[];
+  /** Years HTGF invested to include. Empty means every year. */
+  investedYears?: number[];
+  /**
+   * Regions on the map. Germany and Europe can be combined.
+   * The U.S. is exclusive. Missing means Germany only.
+   */
+  regions?: MapRegion[];
 };
 
 type PortfolioFile = {
@@ -230,6 +233,16 @@ export function companyMapRegion(company: Company): MapRegion | "unplaced" {
   return "europe";
 }
 
+/** Germany is the default. The U.S. replaces Germany and Europe. */
+export function selectedRegions(query: PortfolioQuery): MapRegion[] {
+  const regions = query.regions?.filter(
+    (region): region is MapRegion => region === "germany" || region === "europe" || region === "us",
+  );
+  if (!regions?.length) return ["germany"];
+  if (regions.includes("us")) return ["us"];
+  return regions;
+}
+
 function includesText(haystack: string, needle: string) {
   return haystack.toLowerCase().includes(needle.toLowerCase());
 }
@@ -251,20 +264,20 @@ export function filterCompanies(query: PortfolioQuery): Company[] {
       if (matchAll ? !sectors.every(has) : !sectors.some(has)) return false;
     }
     if (query.stage && company.stage !== query.stage) return false;
-    if (query.bundesland && company.bundesland !== query.bundesland) return false;
+    const regions = selectedRegions(query);
+    const germanyOnly = regions.length === 1 && regions[0] === "germany";
+    if (germanyOnly && query.bundesland && company.bundesland !== query.bundesland) return false;
     const placed = companyMapRegion(company);
-    const wanted: MapRegion =
-      query.region === "europe" || query.region === "us" ? query.region : "germany";
     if (placed === "unplaced") {
       if (!needle) return false;
-    } else if (placed !== wanted) {
+    } else if (!regions.includes(placed)) {
       return false;
     }
-    if (query.yearFrom || query.yearTo) {
-      const year = query.yearBasis === "invested" ? company.investedSince : company.foundedYear;
-      if (!year) return false;
-      if (query.yearFrom && year < query.yearFrom) return false;
-      if (query.yearTo && year > query.yearTo) return false;
+    if (query.foundedYears?.length) {
+      if (!company.foundedYear || !query.foundedYears.includes(company.foundedYear)) return false;
+    }
+    if (query.investedYears?.length) {
+      if (!company.investedSince || !query.investedYears.includes(company.investedSince)) return false;
     }
     if (needle) {
       const blob = [

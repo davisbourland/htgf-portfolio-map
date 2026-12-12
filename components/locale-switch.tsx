@@ -4,6 +4,9 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+const circle =
+  "flex h-[2.3rem] w-[2.3rem] items-center justify-center rounded-full font-nav text-[0.7rem] uppercase leading-none tracking-normal text-ink dark:text-fond";
+
 export function LocaleSwitch({ locale }: { locale: string }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
@@ -16,25 +19,26 @@ export function LocaleSwitch({ locale }: { locale: string }) {
   }
 
   return (
-    <div
-      className="inline-flex items-center rounded-full border border-brand-200 bg-white p-0.5 text-sm dark:border-brand-200 dark:bg-ink"
-      aria-label={t("language")}
-    >
+    <div className="flex items-center gap-[0.1rem]" aria-label={t("language")}>
       {(["de", "en"] as const).map((code) => {
         const active = locale === code;
+        const label = code === "de" ? "Deutsch" : "English";
         return (
           <Link
             key={code}
             href={href(code)}
             hrefLang={code}
-            aria-current={active ? "page" : undefined}
+            lang={code}
+            aria-current={active ? "true" : undefined}
+            aria-label={label}
+            title={label}
             className={
               active
-                ? "rounded-full bg-ink px-3 py-1 font-heading text-sm text-white dark:bg-fond dark:text-ink"
-                : "rounded-full px-3 py-1 font-heading text-sm text-ink hover:bg-brand-100 dark:text-fond dark:hover:bg-white/10"
+                ? `${circle} pointer-events-none`
+                : `${circle} shadow-[inset_0_0_0_1.5px_var(--color-ink)] hover:bg-[url('/brand/htgf-gradient.webp')] hover:bg-cover hover:shadow-none dark:shadow-[inset_0_0_0_1.5px_var(--color-fond)]`
             }
           >
-            {code.toUpperCase()}
+            <span className="translate-y-px">{code}</span>
           </Link>
         );
       })}

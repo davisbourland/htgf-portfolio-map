@@ -8,9 +8,11 @@ import {
   foundedYears,
   investedYears,
   sectorOptions,
+  selectedRegions,
   stageOptions,
   toMapCompany,
   type CompanyStatus,
+  type MapRegion,
   type PortfolioQuery,
 } from "@/lib/portfolio";
 
@@ -37,13 +39,29 @@ function readList(
   return cleaned.length ? cleaned : undefined;
 }
 
-function readYear(
+function readYears(
   raw: Record<string, string | string[] | undefined>,
   key: string,
-): number | undefined {
-  const value = readString(raw, key);
-  if (!value || !/^\d{4}$/.test(value)) return undefined;
-  return Number(value);
+): number[] | undefined {
+  const years = (readList(raw, key) ?? [])
+    .filter((value) => /^\d{4}$/.test(value))
+    .map((value) => Number(value));
+  const unique = [...new Set(years)].sort((a, b) => a - b);
+  return unique.length ? unique : undefined;
+}
+
+function readRegions(raw: Record<string, string | string[] | undefined>): MapRegion[] | undefined {
+  const tokens = new Set(readList(raw, "area") ?? []);
+  const legacy = readString(raw, "region");
+  if (legacy === "europe") tokens.add("eu");
+  if (legacy === "us") tokens.add("us");
+  const regions: MapRegion[] = [];
+  if (tokens.has("us")) return ["us"];
+  if (tokens.has("de") || tokens.has("germany")) regions.push("germany");
+  if (tokens.has("eu") || tokens.has("europe")) regions.push("europe");
+  if (!regions.length) return undefined;
+  if (regions.length === 1 && regions[0] === "germany") return undefined;
+  return regions;
 }
 
 function buildGeoQuery(raw: Record<string, string | string[] | undefined>) {
@@ -72,8 +90,6 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
   const statuses = readList(raw, "status")?.filter((status): status is CompanyStatus =>
     COMPANY_STATUSES.includes(status as CompanyStatus),
   );
-  const regionParam = readString(raw, "region");
-  const yearBasis = readString(raw, "yearBasis") === "invested" ? "invested" : undefined;
   const query: PortfolioQuery = {
     q: readString(raw, "q"),
     status: statuses,
@@ -81,10 +97,9 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     sectorMatch: readString(raw, "sectorMatch") === "all" ? "all" : "any",
     stage: readString(raw, "stage"),
     bundesland: readString(raw, "bundesland"),
-    yearBasis,
-    yearFrom: readYear(raw, "yearFrom") ?? (yearBasis ? undefined : readYear(raw, "foundedFrom")),
-    yearTo: readYear(raw, "yearTo") ?? (yearBasis ? undefined : readYear(raw, "foundedTo")),
-    region: regionParam === "europe" || regionParam === "us" ? regionParam : undefined,
+    foundedYears: readYears(raw, "founded"),
+    investedYears: readYears(raw, "invested"),
+    regions: readRegions(raw),
   };
 
   const companies = filterCompanies(query);
@@ -118,10 +133,9 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     allStages: t("allStages"),
     bundesland: t("bundesland"),
     allStates: t("allStates"),
-    yearFrom: t("yearFrom"),
-    yearTo: t("yearTo"),
     yearBasisFounded: t("yearBasisFounded"),
     yearBasisInvested: t("yearBasisInvested"),
+    yearsSelected: t("yearsSelected", { count: "{count}" }),
     anyYear: t("anyYear"),
     statusLabels,
     stageLabels,
@@ -149,8 +163,8 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     query.sectors?.length ? "sector" : undefined,
     query.stage,
     query.bundesland,
-    query.yearFrom ? "from" : undefined,
-    query.yearTo ? "to" : undefined,
+    query.foundedYears?.length ? "founded" : undefined,
+    query.investedYears?.length ? "invested" : undefined,
   ].filter(Boolean).length;
 
   const mapCompanies = companies.map((company) =>
@@ -158,7 +172,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
   );
 
   return (
-    <div className="flex h-[calc(100dvh-4rem)] flex-col overflow-hidden lg:h-[calc(100dvh-7.25rem)]">
+    <div className="flex min-h-0 w-full max-w-full flex-1 flex-col overflow-hidden">
       <div className="hidden shrink-0 border-b border-brand-200 bg-white px-4 py-2 lg:block lg:px-6 dark:border-white/10 dark:bg-ink">
         <PortfolioFilters {...filterProps} variant="bar" />
       </div>
@@ -168,7 +182,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
         geoQuery={buildGeoQuery(raw)}
         statusLabels={statusLabels}
         loadingLabel={t("loadingMap")}
-        view={query.region ?? "germany"}
+        views={selectedRegions(query)}
         labels={{
           results: t("results", { count: companies.length }),
           noResults: t("noResults"),

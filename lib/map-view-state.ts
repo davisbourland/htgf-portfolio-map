@@ -66,6 +66,15 @@ export function writeBrowseMapViewState(state: MapViewState) {
   writeMapViewState(state);
 }
 
+export function clearMapViewState() {
+  if (!canUseSessionStorage()) return;
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore private-mode failures.
+  }
+}
+
 export function readMapViewForQuery(geoQuery: string): MapViewState | null {
   const saved = readMapViewState();
   if (!saved || saved.geoQuery !== geoQuery) return null;

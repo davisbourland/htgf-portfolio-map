@@ -1,9 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import { LocaleSwitch } from "@/components/locale-switch";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { clearMapViewState } from "@/lib/map-view-state";
+
+const GITHUB_REPO = "https://github.com/davisbourland/htgf-portfolio-map";
 
 export function MapChrome({
   locale,
@@ -19,33 +23,66 @@ export function MapChrome({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const mapHref = `/${locale}/map`;
   const isMap = /\/map\/?$/.test(pathname);
+
+  function onLogoClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    clearMapViewState();
+    if (pathname === mapHref || pathname === `${mapHref}/`) {
+      event.preventDefault();
+      window.location.assign(mapHref);
+    }
+  }
+
+  const navLinks = (
+    <>
+      <Link
+        href={mapHref}
+        aria-current={isMap ? "page" : undefined}
+        className={
+          isMap
+            ? "font-nav rounded-full bg-ink px-[1.1rem] py-[0.4rem] text-base text-white dark:bg-fond dark:text-ink"
+            : "font-nav pt-[0.4rem] text-base text-ink hover:opacity-70 dark:text-fond"
+        }
+      >
+        {title}
+      </Link>
+      <a
+        href={GITHUB_REPO}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-nav pt-[0.4rem] text-base text-ink hover:opacity-70 dark:text-fond"
+      >
+        Github Repo
+      </a>
+    </>
+  );
 
   return (
     <>
-      <header className="relative flex h-16 shrink-0 items-center justify-between gap-4 overflow-hidden border-b border-brand-200 bg-white px-4 lg:px-6 dark:border-white/10 dark:bg-ink">
-        <div className="htgf-wash pointer-events-none absolute inset-y-0 right-0 w-[22rem] opacity-70" aria-hidden />
-        <div className="relative flex min-w-0 items-center gap-4">
-          <a href="https://www.htgf.de/" className="shrink-0">
-            <img src="/brand/htgf-logo.svg" alt="HTGF" className="h-8 w-auto dark:invert" />
-          </a>
-          <h1 className="truncate font-display text-[1.65rem] leading-none text-ink dark:text-fond">
-            {title}
-          </h1>
-          <p className="sr-only">{description}</p>
+      <header className="relative shrink-0 border-b border-ink/20 bg-fond/60 px-4 backdrop-blur-[60px] sm:px-10 dark:border-white/15 dark:bg-ink/75">
+        <div className="flex h-14 items-center justify-between gap-3 sm:h-[3.75rem]">
+          <div className="flex min-w-0 items-center gap-4 sm:gap-10">
+            <Link href={mapHref} onClick={onLogoClick} className="shrink-0" aria-label="HTGF">
+              <img src="/brand/htgf-logo.svg" alt="HTGF" className="h-5 w-auto dark:invert" />
+            </Link>
+            <nav aria-label={title} className="hidden items-center gap-6 min-[540px]:flex sm:gap-10">
+              {navLinks}
+            </nav>
+          </div>
+          <div className="flex shrink-0 items-center gap-4">
+            <Suspense fallback={<div className="h-[2.3rem] w-[4.7rem]" />}>
+              <LocaleSwitch locale={locale} />
+            </Suspense>
+            <ThemeToggle />
+          </div>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <Suspense
-            fallback={
-              <div className="h-9 w-[5.5rem] rounded-full border border-brand-200 bg-white dark:bg-ink" />
-            }
-          >
-            <LocaleSwitch locale={locale} />
-          </Suspense>
-          <ThemeToggle />
-        </div>
+        <nav aria-label={title} className="flex items-center gap-6 pb-3 min-[540px]:hidden">
+          {navLinks}
+        </nav>
+        <p className="sr-only">{description}</p>
       </header>
-      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+      <div className="flex min-h-0 w-full min-w-0 max-w-full flex-1 flex-col">{children}</div>
       <footer
         className={
           isMap

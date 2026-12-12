@@ -39,6 +39,7 @@
     "yearTo": "To",
     "yearBasisFounded": "Year founded",
     "yearBasisInvested": "Year HTGF invested",
+    "yearsSelected": "{count} years",
     "anyYear": "Any year",
     "loadingMap": "Loading map…"
   },

@@ -38,7 +38,8 @@
     "yearFrom": "Von",
     "yearTo": "Bis",
     "yearBasisFounded": "Gründungsjahr",
-    "yearBasisInvested": "HTGF-Investment",
+    "yearBasisInvested": "Jahr HTGF investiert",
+    "yearsSelected": "{count} Jahre",
     "anyYear": "Jedes Jahr",
     "loadingMap": "Karte wird geladen…"
   },

@@ -58,15 +58,18 @@ button,
   letter-spacing: 0;
 }
 
+.font-nav {
+  font-family: var(--font-nav), "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
 .htgf-wash {
   background-image: url("/brand/htgf-gradient.webp");
   background-size: cover;
   background-position: left center;
   mask-image: linear-gradient(90deg, transparent, #000 55%);
-}
-
-a {
-  color: inherit;
 }
 
 .maplibregl-map,

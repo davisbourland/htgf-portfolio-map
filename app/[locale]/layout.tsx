@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Lora } from "next/font/google";
+import { Geist, League_Spartan, Lora } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -13,6 +13,12 @@ import "../globals.css";
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist-sans",
+});
+
+const nav = League_Spartan({
+  subsets: ["latin"],
+  weight: "500",
+  variable: "--font-nav",
 });
 
 const lora = Lora({
@@ -54,11 +60,11 @@ export default async function LocaleLayout({
   const footer = await getTranslations("Footer");
 
   return (
-    <html lang={locale} className={`${geist.variable} ${lora.variable} h-full`} suppressHydrationWarning>
+    <html lang={locale} className={`${geist.variable} ${lora.variable} ${nav.variable} h-full`} suppressHydrationWarning>
       <head>
         <InlineScript html={themeInitScript} />
       </head>
-      <body className="flex h-full min-h-dvh flex-col bg-fond text-ink antialiased dark:bg-ink dark:text-fond">
+      <body className="flex h-full min-h-dvh max-w-[100vw] flex-col overflow-x-hidden bg-fond text-ink antialiased dark:bg-ink dark:text-fond">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <MapChrome
