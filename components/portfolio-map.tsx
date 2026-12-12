@@ -144,26 +144,21 @@ const PIN_STROKE_WIDTH: ExpressionSpecification = [
   2,
 ];
 
-const GOOGLE_LIKE = {
-  background: "#f4f1ea",
-  park: "#b6e3a1",
-  parkOutline: "#8dce78",
-  grass: "#c5e6b0",
-  wood: "#9ed184",
-  pitch: "#bfe8a4",
-  cemetery: "#d5e8c8",
-  residential: "hsla(40, 30%, 96%, 0.55)",
-  water: "#7ec8f8",
-  waterway: "#5eb0ea",
-  building: "#f7f4ef",
-  buildingOutline: "#e0d9cc",
-  roadFill: "#ffffff",
-  roadMinorCasing: "#e4ddd2",
-  roadMajorFill: "#ffe082",
-  roadMajorCasing: "#f5c16c",
-  motorwayFill: "#ffb300",
-  motorwayCasing: "#ef6c00",
-  path: "#ffffff",
+/** Quiet paper basemap. Status pins stay easier to see than the ground. */
+const QUIET_MAP = {
+  background: "#f4f2ef",
+  land: "#e7ece6",
+  landOutline: "#d8dfd6",
+  residential: "hsla(40, 8%, 94%, 0.7)",
+  water: "#d5e1e8",
+  waterway: "#c3d3dc",
+  building: "#f7f5f2",
+  buildingOutline: "#e4e0da",
+  road: "#ffffff",
+  roadCasing: "#ddd8d1",
+  highway: "#ebe6df",
+  highwayCasing: "#d4cec6",
+  path: "#f7f5f2",
 } as const;
 
 type MapStyleJson = {
@@ -190,50 +185,45 @@ let transformedStylePromise: Promise<StyleSpecification> | null = null;
 async function buildFlatMapStyle(): Promise<StyleSpecification> {
   const style = structuredClone(await loadOpenFreeMapStyleJson()) as MapStyleJson;
   style.layers = (style.layers ?? [])
-    .filter((layer) => layer.type !== "fill-extrusion" && layer.id !== "building-3d")
+    .filter(
+      (layer) =>
+        layer.type !== "fill-extrusion" &&
+        layer.id !== "building-3d" &&
+        layer.id !== "natural_earth",
+    )
     .map((layer) => {
       const id = layer.id;
       if (id === "building") {
         const { maxzoom: _maxzoom, ...rest } = layer;
         void _maxzoom;
         paintLayer(rest, {
-          "fill-color": GOOGLE_LIKE.building,
-          "fill-outline-color": GOOGLE_LIKE.buildingOutline,
+          "fill-color": QUIET_MAP.building,
+          "fill-outline-color": QUIET_MAP.buildingOutline,
         });
         return { ...rest, minzoom: layer.minzoom ?? 13 };
       }
-      if (id === "background") paintLayer(layer, { "background-color": GOOGLE_LIKE.background });
-      else if (id === "park") {
-        paintLayer(layer, {
-          "fill-color": GOOGLE_LIKE.park,
-          "fill-opacity": 0.85,
-          "fill-outline-color": GOOGLE_LIKE.parkOutline,
-        });
-      } else if (id === "park_outline") paintLayer(layer, { "line-color": GOOGLE_LIKE.parkOutline });
-      else if (id === "landcover_grass") {
-        paintLayer(layer, { "fill-color": GOOGLE_LIKE.grass, "fill-opacity": 0.6 });
-      } else if (id === "landcover_wood") {
-        paintLayer(layer, { "fill-color": GOOGLE_LIKE.wood, "fill-opacity": 0.55 });
-      } else if (id === "landuse_pitch") paintLayer(layer, { "fill-color": GOOGLE_LIKE.pitch });
-      else if (id === "landuse_cemetery") paintLayer(layer, { "fill-color": GOOGLE_LIKE.cemetery });
-      else if (id === "landuse_residential") paintLayer(layer, { "fill-color": GOOGLE_LIKE.residential });
-      else if (id === "water") paintLayer(layer, { "fill-color": GOOGLE_LIKE.water });
+      if (id === "background") paintLayer(layer, { "background-color": QUIET_MAP.background });
+      else if (id === "park_outline") paintLayer(layer, { "line-color": QUIET_MAP.landOutline });
+      else if (id === "water") paintLayer(layer, { "fill-color": QUIET_MAP.water });
       else if (layer.type === "line" && id.startsWith("waterway")) {
-        paintLayer(layer, { "line-color": GOOGLE_LIKE.waterway });
-      } else if (layer.type === "line" && (/^(road|tunnel|bridge)_(minor|service_track|street)$/.test(id) || id === "bridge_street" || id === "tunnel_minor")) {
-        paintLayer(layer, { "line-color": GOOGLE_LIKE.roadFill });
-      } else if (layer.type === "line" && (/^(road|tunnel|bridge)_(minor|service_track|street)_casing$/.test(id) || id === "bridge_path_pedestrian_casing")) {
-        paintLayer(layer, { "line-color": GOOGLE_LIKE.roadMinorCasing });
-      } else if (layer.type === "line" && /^(road|tunnel|bridge)_(secondary_tertiary|trunk_primary|link)$/.test(id)) {
-        paintLayer(layer, { "line-color": GOOGLE_LIKE.roadMajorFill });
-      } else if (layer.type === "line" && /^(road|tunnel|bridge)_(secondary_tertiary|trunk_primary|link)_casing$/.test(id)) {
-        paintLayer(layer, { "line-color": GOOGLE_LIKE.roadMajorCasing });
-      } else if (layer.type === "line" && /^(road|tunnel|bridge)_motorway(_link)?$/.test(id)) {
-        paintLayer(layer, { "line-color": GOOGLE_LIKE.motorwayFill });
-      } else if (layer.type === "line" && /^(road|tunnel|bridge)_motorway(_link)?_casing$/.test(id)) {
-        paintLayer(layer, { "line-color": GOOGLE_LIKE.motorwayCasing });
-      } else if (layer.type === "line" && (id === "road_path_pedestrian" || id === "bridge_path_pedestrian" || id === "tunnel_path_pedestrian")) {
-        paintLayer(layer, { "line-color": GOOGLE_LIKE.path });
+        paintLayer(layer, { "line-color": QUIET_MAP.waterway });
+      } else if (id === "landcover_wetland") {
+        const paint = { ...(layer.paint ?? {}) };
+        delete paint["fill-pattern"];
+        layer.paint = { ...paint, "fill-color": QUIET_MAP.land, "fill-opacity": 0.35 };
+      } else if (layer.type === "fill" && (id === "park" || id.startsWith("landcover_") || id.startsWith("landuse_"))) {
+        paintLayer(layer, {
+          "fill-color": id === "landuse_residential" ? QUIET_MAP.residential : QUIET_MAP.land,
+          "fill-opacity": id === "landuse_residential" ? 0.7 : 0.45,
+        });
+      } else if (layer.type === "line" && /^(road|tunnel|bridge)_motorway/.test(id)) {
+        paintLayer(layer, {
+          "line-color": id.endsWith("_casing") ? QUIET_MAP.highwayCasing : QUIET_MAP.highway,
+        });
+      } else if (layer.type === "line" && /^(road|tunnel|bridge)_/.test(id)) {
+        paintLayer(layer, {
+          "line-color": id.includes("casing") ? QUIET_MAP.roadCasing : id.includes("path") ? QUIET_MAP.path : QUIET_MAP.road,
+        });
       }
       return layer;
     });
