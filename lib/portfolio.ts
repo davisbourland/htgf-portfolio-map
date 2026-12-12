@@ -126,6 +126,7 @@ export type MapCompany = {
   shortDescription: string;
   logoUrl: string | null;
   logoMissing: boolean;
+  website: string | null;
   latitude: number | null;
   longitude: number | null;
   htgfUrl: string;
@@ -328,6 +329,17 @@ export function filterCompanies(query: PortfolioQuery): Company[] {
   return rows.sort((a, b) => a.name.localeCompare(b.name, "de"));
 }
 
+/** Hostname for a company site, without the scheme or a leading www. */
+export function websiteHost(website: string): string {
+  const trimmed = website.trim();
+  try {
+    const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    return new URL(withProtocol).hostname.replace(/^www\./i, "");
+  } catch {
+    return trimmed.replace(/^https?:\/\//i, "").replace(/^www\./i, "").split("/")[0] || trimmed;
+  }
+}
+
 export function toMapCompany(
   company: Company,
   locale: string,
@@ -352,6 +364,7 @@ export function toMapCompany(
       textFor(locale, company.longDescription) || textFor(locale, company.shortDescription),
     logoUrl: company.logoUrl,
     logoMissing: company.logoMissing || !company.logoUrl,
+    website: company.website,
     latitude: latitude != null && longitude != null ? latitude : null,
     longitude: latitude != null && longitude != null ? longitude : null,
     htgfUrl: company.htgfUrl ?? "",

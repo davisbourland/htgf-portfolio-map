@@ -1,6 +1,7 @@
 "use client";
 
-import type { KeyboardEvent, MouseEvent } from "react";
+import type { KeyboardEvent } from "react";
+import { CompanyLinks } from "@/components/company-links";
 import { CompanyLogo } from "@/components/company-logo";
 import { TileMeta } from "@/components/portfolio-tile";
 import { STATUS_COLORS, type MapCompany } from "@/lib/portfolio";
@@ -50,17 +51,7 @@ export function PortfolioListItem({
             {company.name}
           </h3>
           <TileMeta company={company} />
-          {company.htgfUrl ? (
-            <a
-              href={company.htgfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(event: MouseEvent<HTMLAnchorElement>) => event.stopPropagation()}
-              className="mt-2 inline-flex font-heading text-sm text-berry hover:text-ink dark:hover:text-fond"
-            >
-              {viewProfileLabel} →
-            </a>
-          ) : null}
+          <CompanyLinks htgfUrl={company.htgfUrl} website={company.website} htgfLabel={viewProfileLabel} />
         </div>
       </div>
     </div>

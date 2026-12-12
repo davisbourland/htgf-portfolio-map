@@ -1,5 +1,6 @@
 "use client";
 
+import { CompanyLinks } from "@/components/company-links";
 import { CompanyLogo } from "@/components/company-logo";
 import { TileMeta } from "@/components/portfolio-tile";
 import { useIsLgUp } from "@/lib/use-is-lg-up";
@@ -31,16 +32,7 @@ export function PortfolioMapPopup({
         )}
         <TileMeta company={company} />
       </div>
-      {company.htgfUrl ? (
-        <a
-          href={company.htgfUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-2 inline-flex text-sm font-medium text-berry"
-        >
-          {viewProfileLabel} →
-        </a>
-      ) : null}
+      <CompanyLinks htgfUrl={company.htgfUrl} website={company.website} htgfLabel={viewProfileLabel} />
     </article>
   );
 }
