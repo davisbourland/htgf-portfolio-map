@@ -246,24 +246,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Kopenhagen",
-          "country": null,
+          "street": "Diplomvej 377",
+          "postalCode": "2800",
+          "city": "Kongens Lyngby",
+          "country": "Denmark",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 55.782637,
+          "longitude": 12.512322
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 55.782637,
+        "longitude": 12.512322,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/abh-optics/",
       "hqCity": "Kopenhagen",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "actitrexx",
@@ -605,24 +610,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Arundel St",
+          "postalCode": "S1 2NS",
           "city": "Sheffield",
-          "country": null,
+          "country": "United Kingdom",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 53.377312,
+          "longitude": -1.467828
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.377312,
+        "longitude": -1.467828,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/aegiq/",
       "hqCity": "Sheffield",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "aerleum",
@@ -655,18 +665,23 @@
           "street": null,
           "postalCode": null,
           "city": "Straßburg",
-          "country": null,
+          "country": "France",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 48.584614,
+          "longitude": 7.750713
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 48.584614,
+        "longitude": 7.750713,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/aerleum/",
       "hqCity": "Straßburg",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -866,18 +881,23 @@
           "street": null,
           "postalCode": null,
           "city": "Prilly",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 46.534566,
+          "longitude": 6.605583
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 46.534566,
+        "longitude": 6.605583,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/aica/",
       "hqCity": "Prilly",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -965,24 +985,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Brüssel",
-          "country": null,
+          "street": "Z.I. Research Park Zellik, Building 310",
+          "postalCode": "1731",
+          "city": "Asse",
+          "country": "Belgium",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 50.881342,
+          "longitude": 4.292865
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 50.881342,
+        "longitude": 4.292865,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ailos-robotics/",
       "hqCity": "Brüssel",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "airgateway-gmbh-2",
@@ -1188,24 +1213,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Basel",
-          "country": null,
+          "street": "Hegenheimermattweg 167A",
+          "postalCode": "4123",
+          "city": "Allschwil",
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.560545,
+          "longitude": 7.551484
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.560545,
+        "longitude": 7.551484,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/alentis/",
       "hqCity": "Basel",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "algiax-pharmaceuticals",
@@ -1676,17 +1706,22 @@
           "street": null,
           "postalCode": null,
           "city": "Genf",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 46.201756,
+          "longitude": 6.146601
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 46.201756,
+        "longitude": 6.146601,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/amal-therapeutics/",
       "hqCity": "Genf",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": true,
       "streetMissing": true
@@ -2079,8 +2114,8 @@
           "city": "San Diego",
           "country": "United States",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 32.986449,
+          "longitude": -117.074667
         },
         {
           "role": "office",
@@ -2093,7 +2128,11 @@
           "longitude": null
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 32.986449,
+        "longitude": -117.074667,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/arga-medtech/",
       "hqCity": "San Diego",
       "sources": [
@@ -3230,24 +3269,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Roskilde, Denmark",
-          "country": null,
+          "street": "Langebjerg 1",
+          "postalCode": "4000",
+          "city": "Roskilde",
+          "country": "Denmark",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 55.646568,
+          "longitude": 12.145912
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 55.646568,
+        "longitude": 12.145912,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/biograil/",
       "hqCity": "Roskilde, Denmark",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "biovox",
@@ -3497,24 +3541,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Ueberlandstrasse 129",
+          "postalCode": "8600",
           "city": "Dübendorf",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.402375,
+          "longitude": 8.611485
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.402375,
+        "longitude": 8.611485,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/btry/",
       "hqCity": "Dübendorf",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "c-lecta",
@@ -3597,24 +3646,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Rua dos Inventores, Madan Parque",
+          "postalCode": "2825-182",
           "city": "Caparica",
-          "country": null,
+          "country": "Portugal",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 38.662081,
+          "longitude": -9.201602
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 38.662081,
+        "longitude": -9.201602,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/c-mo/",
       "hqCity": "Caparica",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "c2s2",
@@ -4280,24 +4334,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Yliopistokatu 7",
+          "postalCode": "80130",
           "city": "Joensuu",
-          "country": null,
+          "country": "Finland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 62.604719,
+          "longitude": 29.740729
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 62.604719,
+        "longitude": 29.740729,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/chipmetrics/",
       "hqCity": "Joensuu",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "chromotek",
@@ -4436,24 +4495,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "International",
-          "country": null,
+          "street": "Chemin des Mines 9",
+          "postalCode": "1202",
+          "city": "Genf",
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 46.222388,
+          "longitude": 6.147821
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 46.222388,
+        "longitude": 6.147821,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/clee-medical/",
-      "hqCity": "International",
+      "hqCity": "Genf",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "clickworker-2",
@@ -4796,24 +4860,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Schönbrunner Str. 131",
+          "postalCode": "1050",
           "city": "Wien",
-          "country": null,
+          "country": "Austria",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 48.188146,
+          "longitude": 16.346305
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 48.188146,
+        "longitude": 16.346305,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/coinpanion/",
       "hqCity": "Wien",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "colipi",
@@ -5455,18 +5524,23 @@
           "street": null,
           "postalCode": null,
           "city": "Eindhoven",
-          "country": null,
+          "country": "Netherlands",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.448557,
+          "longitude": 5.450122
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.448557,
+        "longitude": 5.450122,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/coolsem-technologies/",
       "hqCity": "Eindhoven",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -5713,11 +5787,15 @@
           "city": "Zürich",
           "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.35846,
+          "longitude": 8.556447
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.35846,
+        "longitude": 8.556447,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/covalo/",
       "hqCity": "Zürich",
       "sources": [
@@ -6252,24 +6330,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Bubenberg-Strasse 1",
+          "postalCode": "8045",
           "city": "Zürich",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.359369,
+          "longitude": 8.519966
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.359369,
+        "longitude": 8.519966,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/customsurg/",
       "hqCity": "Zürich",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "cutanos",
@@ -6302,18 +6385,23 @@
           "street": null,
           "postalCode": null,
           "city": "Wien",
-          "country": null,
+          "country": "Austria",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 48.208354,
+          "longitude": 16.372504
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 48.208354,
+        "longitude": 16.372504,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/cutanos/",
       "hqCity": "Wien",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -6851,24 +6939,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Schieweg 15A",
+          "postalCode": "2627 AN",
           "city": "Delft",
-          "country": null,
+          "country": "Netherlands",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.995099,
+          "longitude": 4.367216
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.995099,
+        "longitude": 4.367216,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/delft-circuits/",
       "hqCity": "Delft",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "demosquare",
@@ -6902,18 +6995,23 @@
           "street": null,
           "postalCode": null,
           "city": "Lausanne",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 46.521827,
+          "longitude": 6.632702
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 46.521827,
+        "longitude": 6.632702,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/demosquare/",
       "hqCity": "Lausanne",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -7225,18 +7323,23 @@
           "street": null,
           "postalCode": null,
           "city": "Horgen",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.260692,
+          "longitude": 8.597683
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.260692,
+        "longitude": 8.597683,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/dimericon/",
       "hqCity": "Horgen",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -7272,23 +7375,28 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Eggbühlstrasse 28",
+          "postalCode": "8050",
           "city": "Zürich",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.416402,
+          "longitude": 8.542312
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.416402,
+        "longitude": 8.542312,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/dimpora/",
       "hqCity": "Zürich",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "dntox",
@@ -7586,24 +7694,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Risskov",
-          "country": null,
+          "street": "Nordre Fasanvej 215",
+          "postalCode": "2000",
+          "city": "Frederiksberg",
+          "country": "Denmark",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 55.695982,
+          "longitude": 12.534924
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 55.695982,
+        "longitude": 12.534924,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/draupnir-bio-2/",
       "hqCity": "Risskov",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "dresden-silicon",
@@ -8279,23 +8392,28 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Eindhoven",
-          "country": null,
+          "street": "Hattinger Strasse 44",
+          "postalCode": "44789",
+          "city": "Bochum",
+          "country": "Germany",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.471944,
+          "longitude": 7.21351
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.471944,
+        "longitude": 7.21351,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/emproof/",
       "hqCity": "Eindhoven",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "emteria",
@@ -9403,23 +9521,28 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "High Tech Campus 41",
+          "postalCode": "5656 AE",
           "city": "Eindhoven",
-          "country": null,
+          "country": "Netherlands",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.414008,
+          "longitude": 5.458241
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.414008,
+        "longitude": 5.458241,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/eyeo-imaging/",
       "hqCity": "Eindhoven",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "facellitate",
@@ -10845,24 +10968,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Limmatstrasse 65",
+          "postalCode": "8005",
           "city": "Zürich",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.382202,
+          "longitude": 8.534541
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.382202,
+        "longitude": 8.534541,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/gilytics/",
       "hqCity": "Zürich",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "bonayou",
@@ -11368,24 +11496,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "1301 Fannin St Ste 2000",
+          "postalCode": "77002",
           "city": "Houston",
-          "country": null,
+          "country": "United States",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 29.753433,
+          "longitude": -95.365798
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 29.753433,
+        "longitude": -95.365798,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/graylog/",
       "hqCity": "Houston",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "gridscale-2",
@@ -12202,23 +12335,28 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "4 Rue Irène Joliot Curie",
+          "postalCode": "38320",
           "city": "Eybens",
-          "country": null,
+          "country": "France",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 45.15017,
+          "longitude": 5.740885
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 45.15017,
+        "longitude": 5.740885,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/hprobe-2/",
       "hqCity": "Eybens",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "hq-plus",
@@ -12937,24 +13075,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Allschwill",
-          "country": null,
+          "street": "Gewerbestrasse 24",
+          "postalCode": "4123",
+          "city": "Allschwil",
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.558839,
+          "longitude": 7.546728
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.558839,
+        "longitude": 7.546728,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/incephalo/",
-      "hqCity": "Allschwill",
+      "hqCity": "Allschwil",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "incirt",
@@ -13294,24 +13437,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Wattens",
-          "country": null,
+          "street": "Helga-Krismer-Platz 1",
+          "postalCode": "6020",
+          "city": "Innsbruck",
+          "country": "Austria",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.266267,
+          "longitude": 11.434108
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.266267,
+        "longitude": 11.434108,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/innerspace-2/",
       "hqCity": "Wattens",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "inovedis",
@@ -13876,23 +14024,28 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Lausanne",
-          "country": null,
+          "street": "Via Cantonale 18",
+          "postalCode": "6928",
+          "city": "Manno",
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 46.030079,
+          "longitude": 8.922976
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 46.030079,
+        "longitude": 8.922976,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/jaipur-robotics/",
       "hqCity": "Lausanne",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "jenacell",
@@ -14790,24 +14943,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "24 Rue Jean Baldassini",
+          "postalCode": "69007",
           "city": "Lyon",
-          "country": null,
+          "country": "France",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 45.727684,
+          "longitude": 4.836114
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 45.727684,
+        "longitude": 4.836114,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/laclaree-vision-2/",
       "hqCity": "Lyon",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "ledexchange-3",
@@ -15045,23 +15203,28 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Zürich",
-          "country": null,
+          "street": "Soodstrasse 52",
+          "postalCode": "8134",
+          "city": "Adliswil",
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.320472,
+          "longitude": 8.522186
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.320472,
+        "longitude": 8.522186,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/lino-biotech/",
       "hqCity": "Zürich",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "lipocalyx-3",
@@ -15338,24 +15501,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Lausanne",
-          "country": null,
+          "street": "Rte de la Maladière 58",
+          "postalCode": "1022",
+          "city": "Chavannes-près-Renens",
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 46.526891,
+          "longitude": 6.582646
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 46.526891,
+        "longitude": 6.582646,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/lymphatica/",
       "hqCity": "Lausanne",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "lytra",
@@ -15539,23 +15707,28 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "500 Yale Ave N",
+          "postalCode": "98125",
           "city": "Seattle",
-          "country": null,
+          "country": "United States",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.623301,
+          "longitude": -122.330184
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.623301,
+        "longitude": -122.330184,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/make-tv/",
       "hqCity": "Seattle",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "marble-imaging",
@@ -15651,24 +15824,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "70 Wilson St",
+          "postalCode": "EC2A 2DB",
           "city": "London",
-          "country": null,
+          "country": "United Kingdom",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.521808,
+          "longitude": -0.084466
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.521808,
+        "longitude": -0.084466,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/materials-nexus/",
       "hqCity": "London",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "mbiomics",
@@ -16339,24 +16517,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Urmonderbaan 22",
+          "postalCode": "6167 RD",
           "city": "Geleen",
-          "country": null,
+          "country": "Netherlands",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 50.985454,
+          "longitude": 5.788481
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 50.985454,
+        "longitude": 5.788481,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/mevaldi/",
       "hqCity": "Geleen",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "middle-peak",
@@ -16388,17 +16571,22 @@
           "street": null,
           "postalCode": null,
           "city": "Palo Alto",
-          "country": null,
+          "country": "United States",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 37.444329,
+          "longitude": -122.159847
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 37.444329,
+        "longitude": -122.159847,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/middle-peak/",
       "hqCity": "Palo Alto",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": true,
       "streetMissing": true
@@ -17030,24 +17218,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Aeschenvorstadt 48",
+          "postalCode": "4051",
           "city": "Basel",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.552115,
+          "longitude": 7.593626
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.552115,
+        "longitude": 7.593626,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/mosanna/",
       "hqCity": "Basel",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "multibind",
@@ -17474,18 +17667,23 @@
           "street": null,
           "postalCode": null,
           "city": "San Francisco",
-          "country": null,
+          "country": "United States",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 37.787936,
+          "longitude": -122.40752
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 37.787936,
+        "longitude": -122.40752,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/navan-2/",
       "hqCity": "San Francisco",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -17636,24 +17834,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "EPFL Innovation Park, Building A",
+          "postalCode": "1015",
           "city": "Lausanne",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 46.517787,
+          "longitude": 6.562826
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 46.517787,
+        "longitude": 6.562826,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/neural-concept-2/",
       "hqCity": "Lausanne",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "next-kraftwerke",
@@ -19205,18 +19408,23 @@
           "street": null,
           "postalCode": null,
           "city": "Allschwil",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.55108,
+          "longitude": 7.536561
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.55108,
+        "longitude": 7.536561,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/phialogics/",
       "hqCity": "Allschwil",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -19248,23 +19456,28 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Burgemeester Verderlaan 17",
+          "postalCode": "3544 AD",
           "city": "Utrecht",
-          "country": null,
+          "country": "Netherlands",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 52.08564,
+          "longitude": 5.069976
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.08564,
+        "longitude": 5.069976,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/photonics-healthcare/",
       "hqCity": "Utrecht",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "phytonics",
@@ -19485,18 +19698,23 @@
           "street": null,
           "postalCode": null,
           "city": "Sheffield",
-          "country": null,
+          "country": "United Kingdom",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 53.380663,
+          "longitude": -1.470228
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 53.380663,
+        "longitude": -1.470228,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/pixel-flo/",
       "hqCity": "Sheffield",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -19914,24 +20132,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Garstligweg 8",
+          "postalCode": "8634",
           "city": "Hombrechtikon",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.246615,
+          "longitude": 8.780105
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.246615,
+        "longitude": 8.780105,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/precomb/",
       "hqCity": "Hombrechtikon",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "preomics-2",
@@ -20593,8 +20816,8 @@
           "city": "Zürich",
           "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.38085,
+          "longitude": 8.491806
         },
         {
           "role": "office",
@@ -20607,7 +20830,11 @@
           "longitude": null
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.38085,
+        "longitude": 8.491806,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/pxl-vision/",
       "hqCity": "Zürich",
       "sources": [
@@ -20655,11 +20882,15 @@
           "city": "Muttenz",
           "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.535421,
+          "longitude": 7.639937
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.535421,
+        "longitude": 7.639937,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/qnami-2/",
       "hqCity": "Muttenz",
       "sources": [
@@ -20698,24 +20929,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Elektronicaweg 10",
+          "postalCode": "2628 XG",
           "city": "Delft",
-          "country": null,
+          "country": "Netherlands",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.995852,
+          "longitude": 4.382461
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.995852,
+        "longitude": 4.382461,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/qphox/",
       "hqCity": "Delft",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "ecointense",
@@ -21300,24 +21536,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Hajdrihova ulica 19",
+          "postalCode": "1000",
           "city": "Ljubljana",
-          "country": null,
+          "country": "Slovenia",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 46.044032,
+          "longitude": 14.49148
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 46.044032,
+        "longitude": 14.49148,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/recatalyst/",
       "hqCity": "Ljubljana",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "redmimicry",
@@ -21670,18 +21911,23 @@
           "street": null,
           "postalCode": null,
           "city": "Zürich",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.374449,
+          "longitude": 8.541042
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.374449,
+        "longitude": 8.541042,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/relio/",
       "hqCity": "Zürich",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -22255,24 +22501,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Paris, France",
-          "country": null,
+          "street": "61 Rue de Douai",
+          "postalCode": "75009",
+          "city": "Paris",
+          "country": "France",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 48.883609,
+          "longitude": 2.329207
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 48.883609,
+        "longitude": 2.329207,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/samp/",
       "hqCity": "Paris, France",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "scavenger-ai",
@@ -23486,24 +23737,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "7 Bell Yard",
+          "postalCode": "WC2A 2JR",
           "city": "London",
-          "country": null,
+          "country": "United Kingdom",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.51426,
+          "longitude": -0.111764
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.51426,
+        "longitude": -0.111764,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/sky-engine-ai/",
       "hqCity": "London",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "smartbax",
@@ -24534,24 +24790,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "65 London Wall",
+          "postalCode": "EC2M 5TU",
           "city": "London",
-          "country": null,
+          "country": "United Kingdom",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.516844,
+          "longitude": -0.086398
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.516844,
+        "longitude": -0.086398,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/supportwave/",
       "hqCity": "London",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "symphera",
@@ -24739,24 +25000,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Allschwil",
-          "country": null,
+          "street": "Barfüsserpl. 3",
+          "postalCode": "4051",
+          "city": "Basel",
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.555138,
+          "longitude": 7.589645
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.555138,
+        "longitude": 7.589645,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/synendos-therapeutics/",
       "hqCity": "Allschwil",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "synoste",
@@ -24835,24 +25101,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Zug",
-          "country": null,
+          "street": "Josefstrasse 219",
+          "postalCode": "8005",
+          "city": "Zürich",
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.387489,
+          "longitude": 8.520762
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.387489,
+        "longitude": 8.520762,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/synthara/",
       "hqCity": "Zug",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "syte",
@@ -25215,18 +25486,23 @@
           "street": null,
           "postalCode": null,
           "city": "Basel",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.558108,
+          "longitude": 7.587826
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.558108,
+        "longitude": 7.587826,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/tecregen/",
       "hqCity": "Basel",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -25362,24 +25638,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "18 Finsbury Square",
+          "postalCode": "EC2A 1AH",
           "city": "London",
-          "country": null,
+          "country": "United Kingdom",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.521518,
+          "longitude": -0.086326
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.521518,
+        "longitude": -0.086326,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/threedium-2/",
       "hqCity": "London",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "threedy",
@@ -26453,18 +26734,23 @@
           "role": "hq",
           "street": null,
           "postalCode": null,
-          "city": "International",
-          "country": null,
+          "city": "Amsterdam",
+          "country": "Netherlands",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 52.37308,
+          "longitude": 4.892453
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 52.37308,
+        "longitude": 4.892453,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/tweezr/",
-      "hqCity": "International",
+      "hqCity": "Amsterdam",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -26999,24 +27285,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Urmonderbaan 20",
+          "postalCode": "6167 RD",
           "city": "Geleen",
-          "country": null,
+          "country": "Netherlands",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 50.985738,
+          "longitude": 5.78619
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 50.985738,
+        "longitude": 5.78619,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/vacis-2/",
       "hqCity": "Geleen",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "valispace-gmbh-2",
@@ -27197,24 +27488,29 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Antwerpsesteenweg 45",
+          "postalCode": "2830",
           "city": "Willebroek",
-          "country": null,
+          "country": "Belgium",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.080849,
+          "longitude": 4.360326
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.080849,
+        "longitude": 4.360326,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/venly/",
       "hqCity": "Willebroek",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "veodin",
@@ -27299,23 +27595,28 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "186 Shoreditch High St",
+          "postalCode": "E1 6HU",
           "city": "London",
-          "country": null,
+          "country": "United Kingdom",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 51.524321,
+          "longitude": -0.078364
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 51.524321,
+        "longitude": -0.078364,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/veridue/",
       "hqCity": "London",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "verovaccines",
@@ -27507,23 +27808,28 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Ueberlandstrasse 129",
+          "postalCode": "8600",
           "city": "Dübendorf",
-          "country": null,
+          "country": "Switzerland",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 47.402375,
+          "longitude": 8.611485
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 47.402375,
+        "longitude": 8.611485,
+        "source": "street"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/viboo/",
       "hqCity": "Dübendorf",
       "sources": [
-        "htgf"
+        "htgf",
+        "maps"
       ],
       "sectorGuessed": false,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "vioso",
@@ -28492,7 +28798,7 @@
         "Energy Generation"
       ],
       "stage": null,
-      "bundesland": null,
+      "bundesland": "INT",
       "foundedYear": null,
       "investedSince": 2020,
       "shortDescription": {
@@ -28513,18 +28819,23 @@
           "street": null,
           "postalCode": null,
           "city": "Paris",
-          "country": null,
+          "country": "France",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 48.853495,
+          "longitude": 2.348391
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 48.853495,
+        "longitude": 2.348391,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ze-energy/",
       "hqCity": "Paris",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true
@@ -28778,18 +29089,23 @@
           "street": null,
           "postalCode": null,
           "city": "Deinze",
-          "country": null,
+          "country": "Belgium",
           "bundesland": null,
-          "latitude": null,
-          "longitude": null
+          "latitude": 50.984186,
+          "longitude": 3.527039
         }
       ],
-      "pin": null,
+      "pin": {
+        "latitude": 50.984186,
+        "longitude": 3.527039,
+        "source": "hq"
+      },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/zymofix/",
       "hqCity": "Deinze",
       "sources": [
         "htgf",
-        "pdf"
+        "pdf",
+        "maps"
       ],
       "sectorGuessed": false,
       "streetMissing": true

@@ -33,6 +33,9 @@ export type FilterLabels = {
   statusLabels: Record<CompanyStatus, string>;
   stageLabels: Record<string, string>;
   stateLabels: Record<string, string>;
+  regionLabel: string;
+  regionGermany: string;
+  regionWorld: string;
 };
 
 function buildMapHref(locale: string, state: PortfolioQuery) {
@@ -47,6 +50,7 @@ function buildMapHref(locale: string, state: PortfolioQuery) {
   if (state.bundesland) params.set("bundesland", state.bundesland);
   if (state.foundedFrom) params.set("foundedFrom", String(state.foundedFrom));
   if (state.foundedTo) params.set("foundedTo", String(state.foundedTo));
+  if (state.region === "world") params.set("region", "world");
   const query = params.toString();
   return `/${locale}/map${query ? `?${query}` : ""}`;
 }
@@ -98,8 +102,41 @@ export function PortfolioFilters({
     applyFilters({ ...current, q: String(formData.get("q") ?? "") });
   }
 
+  const world = current.region === "world";
+
   return (
     <div className="flex flex-col gap-3" data-pending={isPending ? "true" : undefined}>
+      <div
+        className="hidden w-fit items-center rounded-full border border-brand-200 bg-white p-0.5 lg:inline-flex dark:border-white/20 dark:bg-ink"
+        role="group"
+        aria-label={labels.regionLabel}
+      >
+        {(
+          [
+            ["germany", labels.regionGermany],
+            ["world", labels.regionWorld],
+          ] as const
+        ).map(([mode, label]) => {
+          const active = world ? mode === "world" : mode === "germany";
+          return (
+            <button
+              key={mode}
+              type="button"
+              aria-pressed={active}
+              onClick={() =>
+                applyFilters({ ...current, region: mode === "world" ? "world" : undefined })
+              }
+              className={
+                active
+                  ? "rounded-full bg-ink px-4 py-2 font-heading text-sm text-white"
+                  : "rounded-full px-4 py-2 font-heading text-sm text-ink dark:text-fond"
+              }
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label={labels.status}>
         {COMPANY_STATUSES.map((status) => {
           const on = selectedStatuses.includes(status);

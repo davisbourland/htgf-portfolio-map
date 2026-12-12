@@ -25,6 +25,7 @@ import {
 import "maplibre-gl/dist/maplibre-gl.css";
 
 const GERMANY_CENTER: [number, number] = [10.4515, 51.1657];
+const WORLD_CENTER: [number, number] = [10, 25];
 const GERMANY_BOUNDS: [[number, number], [number, number]] = [
   [5.8663, 47.2701],
   [15.0419, 55.0583],
@@ -37,6 +38,8 @@ const PIN_RADIUS: ExpressionSpecification = [
   "interpolate",
   ["linear"],
   ["zoom"],
+  1,
+  5,
   5,
   3,
   8,
@@ -51,6 +54,8 @@ const SELECTED_PIN_RADIUS: ExpressionSpecification = [
   "interpolate",
   ["linear"],
   ["zoom"],
+  1,
+  8,
   5,
   5,
   8,
@@ -211,6 +216,7 @@ export function PortfolioMap({
   chooseLabel,
   loadingLabel,
   fitOverviewToken = 0,
+  view,
 }: {
   geoQuery: string;
   companies: MapCompany[];
@@ -224,6 +230,7 @@ export function PortfolioMap({
   chooseLabel: string;
   loadingLabel: string;
   fitOverviewToken?: number;
+  view: "germany" | "world";
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MaplibreMap | null>(null);
@@ -231,6 +238,8 @@ export function PortfolioMap({
   const layersReadyRef = useRef(false);
   const selectedIdRef = useRef(selectedId);
   const geoQueryRef = useRef(geoQuery);
+  const viewRef = useRef(view);
+  viewRef.current = view;
   const initialRestoredView = readMapViewForQuery(geoQuery);
   const restoredViewRef = useRef(initialRestoredView);
   const skipNextFlyToRef = useRef(
@@ -327,8 +336,8 @@ export function PortfolioMap({
         map = new maplibre.Map({
           container: containerRef.current,
           style,
-          center: restored?.center ?? GERMANY_CENTER,
-          zoom: restored?.zoom ?? 5,
+          center: restored?.center ?? (viewRef.current === "world" ? WORLD_CENTER : GERMANY_CENTER),
+          zoom: restored?.zoom ?? (viewRef.current === "world" ? 1.6 : 5),
           maxPitch: 0,
           pitchWithRotate: false,
           dragRotate: false,
@@ -351,7 +360,7 @@ export function PortfolioMap({
         map.on("load", () => {
           if (cancelled || !map) return;
           const liveMap = map;
-          if (!restoredViewRef.current) {
+          if (!restoredViewRef.current && viewRef.current !== "world") {
             liveMap.fitBounds(GERMANY_BOUNDS, { padding: 24, duration: 0 });
           }
           setMapReady(true);

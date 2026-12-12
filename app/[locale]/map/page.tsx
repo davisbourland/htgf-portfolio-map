@@ -80,6 +80,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     bundesland: readString(raw, "bundesland"),
     foundedFrom: readYear(raw, "foundedFrom"),
     foundedTo: readYear(raw, "foundedTo"),
+    region: readString(raw, "region") === "world" ? "world" : undefined,
   };
 
   const companies = filterCompanies(query);
@@ -87,7 +88,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
   const stageLabels = Object.fromEntries(
     stages.map((stage) => [stage, tStage.has(stage) ? tStage(stage) : stage]),
   );
-  const stateCodes = bundeslandOptions();
+  const stateCodes = bundeslandOptions().filter((code) => code !== "INT");
   const stateLabels = Object.fromEntries(
     stateCodes.map((code) => [code, tStates(code)]),
   );
@@ -119,6 +120,9 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     statusLabels,
     stageLabels,
     stateLabels,
+    regionLabel: t("regionLabel"),
+    regionGermany: t("regionGermany"),
+    regionWorld: t("regionWorld"),
   };
 
   const filters = (
@@ -158,6 +162,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
         geoQuery={buildGeoQuery(raw)}
         statusLabels={statusLabels}
         loadingLabel={t("loadingMap")}
+        view={query.region === "world" ? "world" : "germany"}
         labels={{
           results: t("results", { count: companies.length }),
           noResults: t("noResults"),
@@ -168,6 +173,9 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
           filters: t("filters"),
           closeFilters: t("closeFilters"),
           showAllPins: t("showAllPins"),
+          regionLabel: t("regionLabel"),
+          regionGermany: t("regionGermany"),
+          regionWorld: t("regionWorld"),
         }}
         mobileFilters={filters}
         activeFilterCount={activeFilterCount}

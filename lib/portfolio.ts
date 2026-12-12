@@ -136,6 +136,8 @@ export type PortfolioQuery = {
   bundesland?: string;
   foundedFrom?: number;
   foundedTo?: number;
+  /** Default is the Germany map. "world" is the outside-Germany set. */
+  region?: "world";
 };
 
 type PortfolioFile = {
@@ -225,6 +227,8 @@ export function filterCompanies(query: PortfolioQuery): Company[] {
     }
     if (query.stage && company.stage !== query.stage) return false;
     if (query.bundesland && company.bundesland !== query.bundesland) return false;
+    const outsideGermany = company.bundesland === "INT";
+    if (query.region === "world" ? !outsideGermany : outsideGermany) return false;
     if (query.foundedFrom || query.foundedTo) {
       if (!company.foundedYear) return false;
       if (query.foundedFrom && company.foundedYear < query.foundedFrom) return false;
