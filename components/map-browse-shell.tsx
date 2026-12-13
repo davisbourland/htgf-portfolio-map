@@ -12,7 +12,9 @@ type PortfolioMapComponent = typeof import("@/components/portfolio-map").Portfol
 let cachedMap: PortfolioMapComponent | null = null;
 
 function StablePortfolioMap(props: ComponentProps<PortfolioMapComponent>) {
-  const [MapView, setMapView] = useState<PortfolioMapComponent | null>(cachedMap);
+  // A function is a lazy initialiser. The cached component is itself a function,
+  // so it has to be returned from an arrow function or React will call it.
+  const [MapView, setMapView] = useState<PortfolioMapComponent | null>(() => cachedMap);
 
   useEffect(() => {
     if (cachedMap) {

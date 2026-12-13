@@ -95,8 +95,7 @@ export function PortfolioFilters({
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const selectedStatuses =
-    current.status && current.status.length > 0 ? current.status : [...COMPANY_STATUSES];
+  const selectedStatuses = current.status ?? [];
 
   function applyFilters(next: PortfolioQuery) {
     startTransition(() => {
@@ -176,7 +175,7 @@ export function PortfolioFilters({
         onChange={(next) =>
           applyFilters({
             ...current,
-            status: next.length === 0 || next.length === COMPANY_STATUSES.length ? undefined : next,
+            status: next.length === 0 ? undefined : next,
           })
         }
         className={row ? "w-32 shrink-0" : undefined}
@@ -198,7 +197,7 @@ export function PortfolioFilters({
         onChange={(next) =>
           applyFilters({
             ...current,
-            lastRounds: next.length === 0 || next.length === rounds.length ? undefined : next,
+            lastRounds: next.length === 0 ? undefined : next,
           })
         }
         className={row ? "w-40 shrink-0" : undefined}
@@ -497,8 +496,6 @@ function RoundMultiSelect({
   const menuRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const menuStyle = useFixedMenu(open, rootRef, 280);
-  const chosen = selected.length > 0 ? selected : rounds;
-  const allOn = chosen.length === rounds.length;
 
   useEffect(() => {
     try {
@@ -528,11 +525,12 @@ function RoundMultiSelect({
     };
   }, [open]);
 
-  const summary = allOn
-    ? labels.allStages
-    : chosen.length === 1
-      ? chosen[0]
-      : labels.roundsSelected.replace("{count}", String(chosen.length));
+  const summary =
+    selected.length === 0
+      ? labels.allStages
+      : selected.length === 1
+        ? selected[0]
+        : labels.roundsSelected.replace("{count}", String(selected.length));
 
   return (
     <div ref={rootRef} className={`relative ${className ?? "w-full"}`}>
@@ -544,7 +542,7 @@ function RoundMultiSelect({
         aria-label={labels.stage}
         onClick={() => setOpen((value) => !value)}
         className={`${fieldClassName} flex items-center justify-between gap-2 text-left ${
-          allOn ? "" : "border-ink"
+          selected.length ? "border-ink" : ""
         }`}
       >
         <span className="truncate">{summary}</span>
@@ -564,7 +562,7 @@ function RoundMultiSelect({
               className="max-h-64 overflow-auto rounded-2xl border border-brand-200 bg-white py-1 shadow-lg dark:border-white/15 dark:bg-ink"
             >
               {rounds.map((round) => {
-                const checked = chosen.includes(round);
+                const checked = selected.includes(round);
                 return (
                   <label
                     key={round}
@@ -575,9 +573,8 @@ function RoundMultiSelect({
                       checked={checked}
                       onChange={() => {
                         const next = checked
-                          ? chosen.filter((item) => item !== round)
-                          : [...chosen, round];
-                        if (next.length === 0) return;
+                          ? selected.filter((item) => item !== round)
+                          : [...selected, round];
                         try {
                           sessionStorage.setItem(ROUND_KEEP_OPEN_KEY, "1");
                         } catch {
@@ -644,12 +641,12 @@ function StatusMultiSelect({
     };
   }, [open]);
 
-  const allOn = selected.length === COMPANY_STATUSES.length;
-  const summary = allOn
-    ? labels.statusAll
-    : selected.length === 1
-      ? labels.statusLabels[selected[0]]
-      : selected.map((status) => labels.statusLabels[status]).join(", ");
+  const summary =
+    selected.length === 0
+      ? labels.status
+      : selected.length === 1
+        ? labels.statusLabels[selected[0]]
+        : selected.map((status) => labels.statusLabels[status]).join(", ");
 
   return (
     <div ref={rootRef} className={`relative ${className ?? "w-full"}`}>
@@ -661,7 +658,7 @@ function StatusMultiSelect({
         aria-label={labels.status}
         onClick={() => setOpen((value) => !value)}
         className={`${fieldClassName} flex items-center justify-between gap-2 text-left ${
-          allOn ? "" : "border-ink"
+          selected.length ? "border-ink" : ""
         }`}
       >
         <span className="truncate">{summary}</span>
@@ -694,7 +691,6 @@ function StatusMultiSelect({
                     const next = checked
                       ? selected.filter((item) => item !== status)
                       : [...selected, status];
-                    if (next.length === 0) return;
                     try {
                       sessionStorage.setItem(STATUS_KEEP_OPEN_KEY, "1");
                     } catch {

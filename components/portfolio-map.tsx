@@ -369,6 +369,7 @@ export function PortfolioMap({
     Boolean(initialRestoredView?.selectedId || initialRestoredView?.pickerStackId),
   );
   const fittedGeoQueryRef = useRef<string | null>(null);
+  const fittedViewsRef = useRef<string | null>(null);
   const didHydratePopupRef = useRef(false);
   const pinClickRef = useRef(false);
 
@@ -536,7 +537,12 @@ export function PortfolioMap({
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !mapReady || !hasPins) return;
+    if (!map || !mapReady) return;
+    if (!hasPins) {
+      const source = map.getSource(SOURCE_ID) as GeoJSONSource | undefined;
+      source?.setData(toFeatureCollection([]));
+      return;
+    }
 
     if (!map.getSource(SOURCE_ID)) {
       map.addSource(SOURCE_ID, {
@@ -626,28 +632,19 @@ export function PortfolioMap({
         (restored.selectedId || restored.pickerStackId) &&
         !restoredZoomIsTooClose(restored.zoom, viewsRef.current),
     );
-    const alreadyFittedForQuery = fittedGeoQueryRef.current === geoQuery;
+    const viewsKey = viewsRef.current.join(",");
     if (shouldRestoreCamera && restored) {
       map.jumpTo({ center: restored.center, zoom: restored.zoom });
       restoredViewRef.current = null;
       fittedGeoQueryRef.current = geoQuery;
-    } else if (!alreadyFittedForQuery) {
-      if (isOverviewQuery(geoQuery)) {
-        map.fitBounds(viewBounds(viewsRef.current), overviewFit(viewsRef.current));
-      } else {
-        void loadMaplibre().then((maplibre) => {
-          const bounds = new maplibre.LngLatBounds();
-          for (const pin of stackedPins) bounds.extend(pin.coordinates);
-          const compact = isCompactMap();
-          map.fitBounds(bounds, {
-            padding: compact ? { top: 64, right: 16, bottom: 120, left: 16 } : 48,
-            maxZoom: compact ? 11 : 14,
-            duration: 0,
-          });
-        });
-      }
+      fittedViewsRef.current = viewsKey;
+    } else if (fittedViewsRef.current !== viewsKey) {
+      // Attribute filters only swap the pins. Refitting here reloads every tile
+      // and flashes the whole map.
+      map.fitBounds(viewBounds(viewsRef.current), overviewFit(viewsRef.current));
       restoredViewRef.current = null;
       fittedGeoQueryRef.current = geoQuery;
+      fittedViewsRef.current = viewsKey;
     }
   }, [stackedPins, geoQuery, hasPins, mapReady]);
 
