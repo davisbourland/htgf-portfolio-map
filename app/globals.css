@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-fond: #f0eeeb;
+  --color-ink: #221f19;
+  --color-berry: #fa6446;
+  --color-mint: #64c2c8;
+  --color-lime: #d9d464;
+  --color-brand-50: #f0eeeb;
+  --color-brand-100: #f7f6f5;
+  --color-brand-200: #d9d4cc;
+  --color-brand-300: #d9d4cc;
+  --color-brand-400: #fa6446;
+  --color-brand-500: #fa6446;
+  --color-brand-600: #f5653f;
+  --color-brand-700: #221f19;
+  --color-brand-800: #221f19;
+  --color-brand-900: #221f19;
+  --color-brand-950: #221f19;
+  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), "Avenir Next", "Segoe UI", sans-serif;
+}
+
+html {
+  background: var(--color-fond);
+  color: var(--color-ink);
+}
+
+html.dark {
+  background: var(--color-ink);
+  color: var(--color-fond);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  background: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+button,
+.font-heading {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.font-nav {
+  font-family: var(--font-nav), "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.htgf-wash {
+  background-image: url("/brand/htgf-gradient.webp");
+  background-size: cover;
+  background-position: left center;
+  mask-image: linear-gradient(90deg, transparent, #000 55%);
+}
+
+.maplibregl-map,
+.maplibregl-canvas {
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.htgf-map-basemap .maplibregl-ctrl-group {
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid #d9d4cc;
+  box-shadow: none;
+}
+
+.dark .htgf-map-basemap .maplibregl-ctrl-group {
+  border-color: #221f19;
+  background: #f0eeeb;
+}

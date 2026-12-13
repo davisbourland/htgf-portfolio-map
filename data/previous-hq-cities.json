@@ -1,0 +1,1188 @@
+{
+  "note": "City values stored before headquarters were set back to the HTGF Hauptsitz. These 55 came from the company website or a spelling the site used. Copy hqCity, pin, and hqOffice back onto the company to revert one.",
+  "count": 55,
+  "companies": [
+    {
+      "slug": "abh-optics",
+      "name": "ABH Optics",
+      "hqCity": "Kongens Lyngby",
+      "hauptsitz": "Kopenhagen",
+      "bundesland": "INT",
+      "pin": null,
+      "hqOffice": {
+        "role": "hq",
+        "street": "Diplomvej 377",
+        "postalCode": "2800",
+        "city": "Kongens Lyngby",
+        "country": null,
+        "bundesland": null,
+        "latitude": 55.771937,
+        "longitude": 12.558666
+      }
+    },
+    {
+      "slug": "adivo-gmbh",
+      "name": "adivo",
+      "hqCity": "Parsippany, NJ",
+      "hauptsitz": "Martinsried/ Planegg",
+      "bundesland": "BY",
+      "pin": null,
+      "hqOffice": {
+        "role": "hq",
+        "street": "10 Sylvan Way",
+        "postalCode": "07054",
+        "city": "Parsippany, NJ",
+        "country": null,
+        "bundesland": null,
+        "latitude": null,
+        "longitude": null
+      }
+    },
+    {
+      "slug": "amedrix-exit",
+      "name": "Amedrix",
+      "hqCity": "Winterbach",
+      "hauptsitz": "Esslingen",
+      "bundesland": "BW",
+      "pin": {
+        "latitude": 48.794051,
+        "longitude": 9.46828,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Brunnengasse 3\n",
+        "postalCode": "73650",
+        "city": "Winterbach",
+        "country": "Germany",
+        "bundesland": "BW",
+        "latitude": 48.794051,
+        "longitude": 9.46828
+      }
+    },
+    {
+      "slug": "anybill",
+      "name": "anybill",
+      "hqCity": "München",
+      "hauptsitz": "Regensburg",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Türkenstraße 95",
+        "postalCode": "80799",
+        "city": "München",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "avelios-medical",
+      "name": "Avelios Medical",
+      "hqCity": "Munich",
+      "hauptsitz": "München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Ridlerstraße 39",
+        "postalCode": "80339",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "belyntic",
+      "name": "Belyntic",
+      "hqCity": "Berlin",
+      "hauptsitz": "Berlin, Germany",
+      "bundesland": "BE",
+      "pin": {
+        "latitude": 52.53412,
+        "longitude": 13.370419,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Scharnhorststr. 24",
+        "postalCode": "10115",
+        "city": "Berlin",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 52.53412,
+        "longitude": 13.370419
+      }
+    },
+    {
+      "slug": "colipi",
+      "name": "COLIPI",
+      "hqCity": "Hamburg",
+      "hauptsitz": "Hamburg, Harburg, Deutschland",
+      "bundesland": "HH",
+      "pin": {
+        "latitude": 53.472797,
+        "longitude": 9.93176,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Tempowerkring 1 \n\n",
+        "postalCode": "21079",
+        "city": "Hamburg",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 53.472797,
+        "longitude": 9.93176
+      }
+    },
+    {
+      "slug": "commercetools-3",
+      "name": "commercetools",
+      "hqCity": "Munich",
+      "hauptsitz": "München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Adams-Lehmann-Str. 44",
+        "postalCode": "80797",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "cucinicale",
+      "name": "Cuciniale",
+      "hqCity": "Weißensberg",
+      "hauptsitz": "Lindau/Bodensee",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 47.580632,
+        "longitude": 9.724133,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "13 Oberhof",
+        "postalCode": "88138",
+        "city": "Weißensberg",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 47.580632,
+        "longitude": 9.724133
+      }
+    },
+    {
+      "slug": "dearemployee-2",
+      "name": "DearEmployee",
+      "hqCity": "Konstanz",
+      "hauptsitz": "Berlin",
+      "bundesland": "BE",
+      "pin": {
+        "latitude": 47.669892,
+        "longitude": 9.157021,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Bleicherstraße 14",
+        "postalCode": "78467",
+        "city": "Konstanz",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 47.669892,
+        "longitude": 9.157021
+      }
+    },
+    {
+      "slug": "deepskill",
+      "name": "DeepSkill",
+      "hqCity": "Berlin",
+      "hauptsitz": "Köln",
+      "bundesland": "NW",
+      "pin": {
+        "latitude": 51.275481,
+        "longitude": 7.220884,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Schützenstraße 5",
+        "postalCode": "10117",
+        "city": "Berlin",
+        "country": "Germany",
+        "bundesland": "NW",
+        "latitude": 51.275481,
+        "longitude": 7.220884
+      }
+    },
+    {
+      "slug": "dntox",
+      "name": "DNTOX",
+      "hqCity": "Düsseldorf",
+      "hauptsitz": "Düsseldorf, Germany",
+      "bundesland": "NW",
+      "pin": {
+        "latitude": 51.225402,
+        "longitude": 6.776314,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Gurlittstraße 53",
+        "postalCode": "40223",
+        "city": "Düsseldorf",
+        "country": "Germany",
+        "bundesland": "NW",
+        "latitude": 51.225402,
+        "longitude": 6.776314
+      }
+    },
+    {
+      "slug": "doinstruct",
+      "name": "doinstruct",
+      "hqCity": "Berlin",
+      "hauptsitz": "Osnabrück",
+      "bundesland": null,
+      "pin": {
+        "latitude": 52.517389,
+        "longitude": 13.395131,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Prenzlauer Allee 242, Gebäude 6",
+        "postalCode": "10405",
+        "city": "Berlin",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 52.517389,
+        "longitude": 13.395131
+      }
+    },
+    {
+      "slug": "dxi",
+      "name": "DXI",
+      "hqCity": "Taufkirchen",
+      "hauptsitz": "Bayern",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.045996,
+        "longitude": 11.61519,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Ahornring 93",
+        "postalCode": "82024",
+        "city": "Taufkirchen",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.045996,
+        "longitude": 11.61519
+      }
+    },
+    {
+      "slug": "ebenbuild",
+      "name": "Ebenbuild",
+      "hqCity": "Munich",
+      "hauptsitz": "München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Holzstr. 28 \n\n",
+        "postalCode": "80469",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "emproof",
+      "name": "emproof",
+      "hqCity": "Bochum",
+      "hauptsitz": "Eindhoven",
+      "bundesland": "INT",
+      "pin": {
+        "latitude": 51.481814,
+        "longitude": 7.219663,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Hattinger Strasse 44",
+        "postalCode": "44789",
+        "city": "Bochum",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 51.481814,
+        "longitude": 7.219663
+      }
+    },
+    {
+      "slug": "erium",
+      "name": "Erium",
+      "hqCity": "Ismaning",
+      "hauptsitz": "Garching bei München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.224243,
+        "longitude": 11.671526,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Carl-Zeiss-Ring 14",
+        "postalCode": "85737",
+        "city": "Ismaning",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.224243,
+        "longitude": 11.671526
+      }
+    },
+    {
+      "slug": "flowtify",
+      "name": "Flowtify",
+      "hqCity": "Cologne",
+      "hauptsitz": "Köln",
+      "bundesland": "NW",
+      "pin": {
+        "latitude": 50.938361,
+        "longitude": 6.959974,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": null,
+        "postalCode": null,
+        "city": "Cologne",
+        "country": "Germany",
+        "bundesland": "NW",
+        "latitude": 50.938361,
+        "longitude": 6.959974
+      }
+    },
+    {
+      "slug": "gme",
+      "name": "GME",
+      "hqCity": "Nürnberg",
+      "hauptsitz": "Erlangen",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 49.453872,
+        "longitude": 11.077298,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Grimmstrasse 23",
+        "postalCode": "90491",
+        "city": "Nürnberg",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 49.453872,
+        "longitude": 11.077298
+      }
+    },
+    {
+      "slug": "grandperspective",
+      "name": "Grandperspective",
+      "hqCity": "Teltow",
+      "hauptsitz": "Berlin",
+      "bundesland": "BE",
+      "pin": {
+        "latitude": 52.401606,
+        "longitude": 13.251141,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Rheinstraße 15A",
+        "postalCode": "14513",
+        "city": "Teltow",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 52.401606,
+        "longitude": 13.251141
+      }
+    },
+    {
+      "slug": "i3-membrane",
+      "name": "i3 Membrane",
+      "hqCity": "Hamburg",
+      "hauptsitz": "Dresden",
+      "bundesland": "SN",
+      "pin": {
+        "latitude": 51.008023,
+        "longitude": 13.807169,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Theodorstraße 41P",
+        "postalCode": "22761",
+        "city": "Hamburg",
+        "country": "Germany",
+        "bundesland": "SN",
+        "latitude": 51.008023,
+        "longitude": 13.807169
+      }
+    },
+    {
+      "slug": "incontalert",
+      "name": "inContAlert",
+      "hqCity": "Bayreuth",
+      "hauptsitz": "Trautskirchen",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 49.944634,
+        "longitude": 11.574354,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Maximilianstraße 30",
+        "postalCode": "95444",
+        "city": "Bayreuth",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 49.944634,
+        "longitude": 11.574354
+      }
+    },
+    {
+      "slug": "irubis",
+      "name": "IRUBIS",
+      "hqCity": "Munich",
+      "hauptsitz": "München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Bayerstraße 85a",
+        "postalCode": "80335",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "isptech",
+      "name": "ISPTech",
+      "hqCity": "Ludwigsburg",
+      "hauptsitz": "Hardthausen",
+      "bundesland": "BW",
+      "pin": {
+        "latitude": 48.895394,
+        "longitude": 9.189515,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Schlieffenstraße 45",
+        "postalCode": "71636",
+        "city": "Ludwigsburg",
+        "country": "Germany",
+        "bundesland": "BW",
+        "latitude": 48.895394,
+        "longitude": 9.189515
+      }
+    },
+    {
+      "slug": "kiutra",
+      "name": "kiutra",
+      "hqCity": "Munich",
+      "hauptsitz": "München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Flößergasse 2\n",
+        "postalCode": "81369",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "lino-biotech",
+      "name": "Lino Biotech",
+      "hqCity": "Adliswil",
+      "hauptsitz": "Zürich",
+      "bundesland": "INT",
+      "pin": null,
+      "hqOffice": {
+        "role": "hq",
+        "street": "Soodstrasse 52",
+        "postalCode": "8134",
+        "city": "Adliswil",
+        "country": null,
+        "bundesland": null,
+        "latitude": 47.311762,
+        "longitude": 8.52491
+      }
+    },
+    {
+      "slug": "make-tv",
+      "name": "make.​tv",
+      "hqCity": "Savage",
+      "hauptsitz": "Seattle",
+      "bundesland": "INT",
+      "pin": null,
+      "hqOffice": {
+        "role": "hq",
+        "street": "Box 2020, 8600 Foundry Street",
+        "postalCode": "20763",
+        "city": "Savage",
+        "country": null,
+        "bundesland": null,
+        "latitude": 39.149739,
+        "longitude": -76.823208
+      }
+    },
+    {
+      "slug": "metoda-2",
+      "name": "metoda",
+      "hqCity": "Munich",
+      "hauptsitz": "München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Bayerstraße 69",
+        "postalCode": "80335",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "mycoverse",
+      "name": "Mycoverse",
+      "hqCity": "Lundtofte",
+      "hauptsitz": "International",
+      "bundesland": "INT",
+      "pin": null,
+      "hqOffice": {
+        "role": "hq",
+        "street": "Søltofts Plads Building 223",
+        "postalCode": "2800",
+        "city": "Lundtofte",
+        "country": null,
+        "bundesland": null,
+        "latitude": 55.79465,
+        "longitude": 12.530458
+      }
+    },
+    {
+      "slug": "node-energy",
+      "name": "node.​energy",
+      "hqCity": "Frankfurt",
+      "hauptsitz": "Frankfurt am Main",
+      "bundesland": "HE",
+      "pin": {
+        "latitude": 50.110644,
+        "longitude": 8.682092,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Carl-von-Noorden-Platz 5",
+        "postalCode": "60596",
+        "city": "Frankfurt",
+        "country": "Germany",
+        "bundesland": "HE",
+        "latitude": 50.110644,
+        "longitude": 8.682092
+      }
+    },
+    {
+      "slug": "phytonics",
+      "name": "Phytonics",
+      "hqCity": "Karlsruhe",
+      "hauptsitz": "Eggenstein-Leopoldshafen",
+      "bundesland": "BW",
+      "pin": {
+        "latitude": 49.00687,
+        "longitude": 8.40342,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Albert-Nestler-Str. 8",
+        "postalCode": "76131",
+        "city": "Karlsruhe",
+        "country": "Germany",
+        "bundesland": "BW",
+        "latitude": 49.00687,
+        "longitude": 8.40342
+      }
+    },
+    {
+      "slug": "picolas",
+      "name": "PicoLAS",
+      "hqCity": "Würselen",
+      "hauptsitz": "Herzogenrath-Kohlscheid",
+      "bundesland": "NW",
+      "pin": {
+        "latitude": 50.817868,
+        "longitude": 6.134111,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Burgstr. 2 \n\n",
+        "postalCode": "52146",
+        "city": "Würselen",
+        "country": "Germany",
+        "bundesland": "NW",
+        "latitude": 50.817868,
+        "longitude": 6.134111
+      }
+    },
+    {
+      "slug": "pixel-photonics",
+      "name": "Pixel Photonics",
+      "hqCity": "Münster",
+      "hauptsitz": "Münster, Germany",
+      "bundesland": "NW",
+      "pin": {
+        "latitude": 51.96251,
+        "longitude": 7.625188,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Heisenbergstr. 11\n",
+        "postalCode": "48149",
+        "city": "Münster",
+        "country": "Germany",
+        "bundesland": "NW",
+        "latitude": 51.96251,
+        "longitude": 7.625188
+      }
+    },
+    {
+      "slug": "praxiseins",
+      "name": "PraxisEins",
+      "hqCity": "Königstein im Taunus",
+      "hauptsitz": "Frankfurt am Main",
+      "bundesland": "HE",
+      "pin": {
+        "latitude": 50.195133,
+        "longitude": 8.462817,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Ölmühlweg 31",
+        "postalCode": "61462",
+        "city": "Königstein im Taunus",
+        "country": "Germany",
+        "bundesland": "HE",
+        "latitude": 50.195133,
+        "longitude": 8.462817
+      }
+    },
+    {
+      "slug": "preomics-2",
+      "name": "PreOmics",
+      "hqCity": "Planegg/Steinkirchen",
+      "hauptsitz": "Planegg/Martinsried",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.109071,
+        "longitude": 11.433294,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Semmelweisstraße 3",
+        "postalCode": "82152",
+        "city": "Planegg/Steinkirchen",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.109071,
+        "longitude": 11.433294
+      }
+    },
+    {
+      "slug": "pxl-vision",
+      "name": "PXL Vision",
+      "hqCity": "Zürich",
+      "hauptsitz": null,
+      "bundesland": null,
+      "pin": {
+        "latitude": 52.631,
+        "longitude": 13.501132,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Rautistrasse 33",
+        "postalCode": "8047",
+        "city": "Zürich",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 52.631,
+        "longitude": 13.501132
+      }
+    },
+    {
+      "slug": "raydiax",
+      "name": "RAYDIAX",
+      "hqCity": "München",
+      "hauptsitz": "Magdeburg, Germany",
+      "bundesland": "ST",
+      "pin": {
+        "latitude": 52.082984,
+        "longitude": 12.08967,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Königinstraße 28\n",
+        "postalCode": "80802",
+        "city": "München",
+        "country": "Germany",
+        "bundesland": "ST",
+        "latitude": 52.082984,
+        "longitude": 12.08967
+      }
+    },
+    {
+      "slug": "rimasys-2",
+      "name": "RIMASYS",
+      "hqCity": "Cologne",
+      "hauptsitz": "Köln",
+      "bundesland": "NW",
+      "pin": {
+        "latitude": 50.938361,
+        "longitude": 6.959974,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Nattermannallee 1\n\n\n",
+        "postalCode": "50829",
+        "city": "Cologne",
+        "country": "Germany",
+        "bundesland": "NW",
+        "latitude": 50.938361,
+        "longitude": 6.959974
+      }
+    },
+    {
+      "slug": "sedivention",
+      "name": "Sedivention",
+      "hqCity": "Munich",
+      "hauptsitz": "Strasslach",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Leopoldstrasse 23",
+        "postalCode": "80802",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "seqana",
+      "name": "Seqana",
+      "hqCity": "Berlin",
+      "hauptsitz": "Berlin, Germany",
+      "bundesland": "BE",
+      "pin": {
+        "latitude": 52.500698,
+        "longitude": 13.420664,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Oranienstraße 183",
+        "postalCode": "10999",
+        "city": "Berlin",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 52.500698,
+        "longitude": 13.420664
+      }
+    },
+    {
+      "slug": "simreka",
+      "name": "Simreka",
+      "hqCity": "Düsseldorf",
+      "hauptsitz": "Düsseldorf, Germany",
+      "bundesland": "NW",
+      "pin": {
+        "latitude": 51.225402,
+        "longitude": 6.776314,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Speditionstr. 15 A",
+        "postalCode": "40221",
+        "city": "Düsseldorf",
+        "country": "Germany",
+        "bundesland": "NW",
+        "latitude": 51.225402,
+        "longitude": 6.776314
+      }
+    },
+    {
+      "slug": "simscale",
+      "name": "SimScale",
+      "hqCity": "Munich",
+      "hauptsitz": "Garching bei München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Ridlerstraße 31B",
+        "postalCode": "80339",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "smartbax",
+      "name": "smartbax",
+      "hqCity": "Oberschleißheim",
+      "hauptsitz": "Munich",
+      "bundesland": null,
+      "pin": {
+        "latitude": 48.254938,
+        "longitude": 11.554606,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Landstraße 1",
+        "postalCode": "85764",
+        "city": "Oberschleißheim",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 48.254938,
+        "longitude": 11.554606
+      }
+    },
+    {
+      "slug": "soley-2",
+      "name": "Soley",
+      "hqCity": "Munich",
+      "hauptsitz": "München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Luisenstr. 14",
+        "postalCode": "80333",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "spacegoats-2",
+      "name": "SPACEGOATS",
+      "hqCity": "Filderstadt",
+      "hauptsitz": "Stuttgart",
+      "bundesland": "BW",
+      "pin": {
+        "latitude": 48.6664,
+        "longitude": 9.219965,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Ginsterweg 7\n",
+        "postalCode": "70794",
+        "city": "Filderstadt",
+        "country": "Germany",
+        "bundesland": "BW",
+        "latitude": 48.6664,
+        "longitude": 9.219965
+      }
+    },
+    {
+      "slug": "spoks",
+      "name": "spoks",
+      "hqCity": "München",
+      "hauptsitz": "Berlin",
+      "bundesland": "BE",
+      "pin": {
+        "latitude": 48.148745,
+        "longitude": 11.564527,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Gabelsbergerstraße 28",
+        "postalCode": "80333",
+        "city": "München",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 48.148745,
+        "longitude": 11.564527
+      }
+    },
+    {
+      "slug": "tweezr",
+      "name": "Tweezr",
+      "hqCity": "Amsterdam",
+      "hauptsitz": "International",
+      "bundesland": "INT",
+      "pin": null,
+      "hqOffice": {
+        "role": "hq",
+        "street": null,
+        "postalCode": null,
+        "city": "Amsterdam",
+        "country": null,
+        "bundesland": null,
+        "latitude": 52.37308,
+        "longitude": 4.892453
+      }
+    },
+    {
+      "slug": "twenty-one-semiconductors",
+      "name": "Twenty-One Semiconductors",
+      "hqCity": "Stuttgart",
+      "hauptsitz": "Neckartenzlingen",
+      "bundesland": "BW",
+      "pin": {
+        "latitude": 48.778449,
+        "longitude": 9.180013,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Allmandring 3",
+        "postalCode": "70569",
+        "city": "Stuttgart",
+        "country": "Germany",
+        "bundesland": "BW",
+        "latitude": 48.778449,
+        "longitude": 9.180013
+      }
+    },
+    {
+      "slug": "uniki",
+      "name": "Uniki",
+      "hqCity": "Unterföhring",
+      "hauptsitz": "München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.192063,
+        "longitude": 11.640188,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Feringastr. 4\n        \n",
+        "postalCode": "85744",
+        "city": "Unterföhring",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.192063,
+        "longitude": 11.640188
+      }
+    },
+    {
+      "slug": "userlane",
+      "name": "userlane",
+      "hqCity": "Munich",
+      "hauptsitz": "München",
+      "bundesland": "BY",
+      "pin": {
+        "latitude": 48.137108,
+        "longitude": 11.575382,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "St.-Martin-Straße 102",
+        "postalCode": "81669",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": "BY",
+        "latitude": 48.137108,
+        "longitude": 11.575382
+      }
+    },
+    {
+      "slug": "vanatec",
+      "name": "Vanatec",
+      "hqCity": "Burlington",
+      "hauptsitz": "München",
+      "bundesland": "BY",
+      "pin": null,
+      "hqOffice": {
+        "role": "hq",
+        "street": "15 Wayside Rd, Suite 400",
+        "postalCode": "01803",
+        "city": "Burlington",
+        "country": null,
+        "bundesland": null,
+        "latitude": null,
+        "longitude": null
+      }
+    },
+    {
+      "slug": "virtualq",
+      "name": "virtualQ",
+      "hqCity": "Stuttgart",
+      "hauptsitz": "Berlin",
+      "bundesland": "BW",
+      "pin": {
+        "latitude": 48.778449,
+        "longitude": 9.180013,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Spittastraße 2\n",
+        "postalCode": "70193",
+        "city": "Stuttgart",
+        "country": "Germany",
+        "bundesland": "BW",
+        "latitude": 48.778449,
+        "longitude": 9.180013
+      }
+    },
+    {
+      "slug": "visiolab",
+      "name": "VisioLab",
+      "hqCity": "Munich",
+      "hauptsitz": "Osnabrück",
+      "bundesland": "NI",
+      "pin": {
+        "latitude": 48.157581,
+        "longitude": 11.584198,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Leopoldstr. 21",
+        "postalCode": "80802",
+        "city": "Munich",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 48.157581,
+        "longitude": 11.584198
+      }
+    },
+    {
+      "slug": "wiferion",
+      "name": "Wiferion",
+      "hqCity": "München",
+      "hauptsitz": "Freiburg",
+      "bundesland": "BW",
+      "pin": {
+        "latitude": 48.152583,
+        "longitude": 11.620732,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Elektrastraße 6\n",
+        "postalCode": "81925",
+        "city": "München",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 48.152583,
+        "longitude": 11.620732
+      }
+    },
+    {
+      "slug": "zeeg",
+      "name": "Zeeg",
+      "hqCity": "Berlin",
+      "hauptsitz": "Berlin, Germany",
+      "bundesland": "BE",
+      "pin": {
+        "latitude": 52.517401,
+        "longitude": 13.388589,
+        "source": "hq"
+      },
+      "hqOffice": {
+        "role": "hq",
+        "street": "Friedrichstr. 155",
+        "postalCode": "10117",
+        "city": "Berlin",
+        "country": "Germany",
+        "bundesland": null,
+        "latitude": 52.517401,
+        "longitude": 13.388589
+      }
+    }
+  ]
+}

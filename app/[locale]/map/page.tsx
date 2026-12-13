@@ -1,0 +1,163 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { MapPageClient } from "@/components/map-page-client";
+import { type FilterLabels } from "@/components/portfolio-filters";
+import {
+  COMPANY_STATUSES,
+  allCompanies,
+  bundeslandOptions,
+  investedYears,
+  lastRoundOptions,
+  sectorOptions,
+  stageOptions,
+  toMapCompany,
+  type CompanyStatus,
+  type MapRegion,
+  type PortfolioQuery,
+} from "@/lib/portfolio";
+
+type MapPageProps = {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+function readString(
+  raw: Record<string, string | string[] | undefined>,
+  key: string,
+): string | undefined {
+  const value = raw[key];
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+function readList(
+  raw: Record<string, string | string[] | undefined>,
+  key: string,
+): string[] | undefined {
+  const value = raw[key];
+  const items = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
+  const cleaned = items.map((item) => item.trim()).filter(Boolean);
+  return cleaned.length ? cleaned : undefined;
+}
+
+function readYears(
+  raw: Record<string, string | string[] | undefined>,
+  key: string,
+): number[] | undefined {
+  const years = (readList(raw, key) ?? [])
+    .filter((value) => /^\d{4}$/.test(value))
+    .map((value) => Number(value));
+  const unique = [...new Set(years)].sort((a, b) => a - b);
+  return unique.length ? unique : undefined;
+}
+
+function readRegions(raw: Record<string, string | string[] | undefined>): MapRegion[] | undefined {
+  const tokens = new Set(readList(raw, "area") ?? []);
+  const legacy = readString(raw, "region");
+  if (legacy === "europe") tokens.add("eu");
+  if (legacy === "us") tokens.add("us");
+  const regions: MapRegion[] = [];
+  if (tokens.has("us")) return ["us"];
+  if (tokens.has("de") || tokens.has("germany")) regions.push("germany");
+  if (tokens.has("eu") || tokens.has("europe")) regions.push("europe");
+  if (!regions.length) return undefined;
+  if (regions.length === 1 && regions[0] === "germany") return undefined;
+  return regions;
+}
+
+export default async function MapPage({ params, searchParams }: MapPageProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("MapPage");
+  const tStatus = await getTranslations("Status");
+  const tStage = await getTranslations("Stage");
+  const tStates = await getTranslations("States");
+  const raw = await searchParams;
+
+  const statuses = readList(raw, "status")?.filter((status): status is CompanyStatus =>
+    COMPANY_STATUSES.includes(status as CompanyStatus),
+  );
+  const query: PortfolioQuery = {
+    status: statuses,
+    sectors: readList(raw, "sector"),
+    sectorMatch: readString(raw, "sectorMatch") === "all" ? "all" : "any",
+    stage: readString(raw, "stage"),
+    lastRounds: readList(raw, "round"),
+    bundesland: readString(raw, "bundesland"),
+    investedYears: readYears(raw, "invested"),
+    regions: readRegions(raw),
+  };
+
+  const rounds = lastRoundOptions();
+  const stages = stageOptions();
+  const stageLabels = Object.fromEntries(
+    stages.map((stage) => [stage, tStage.has(stage) ? tStage(stage) : stage]),
+  );
+  const stateCodes = bundeslandOptions().filter((code) => code !== "INT");
+  const stateLabels = Object.fromEntries(stateCodes.map((code) => [code, tStates(code)]));
+  const statusLabels = {
+    active: tStatus("active"),
+    exited: tStatus("exited"),
+    ipo: tStatus("ipo"),
+  } satisfies Record<CompanyStatus, string>;
+
+  const labels: FilterLabels = {
+    searchPlaceholder: t("searchPlaceholder"),
+    searchButton: t("searchButton"),
+    resetButton: t("resetButton"),
+    status: t("status"),
+    statusAll: t("statusAll"),
+    sector: t("sector"),
+    allSectors: t("allSectors"),
+    sectorsSelected: t("sectorsSelected", { count: "{count}" }),
+    clearSectors: t("clearSectors"),
+    sectorMatchAny: t("sectorMatchAny"),
+    sectorMatchAll: t("sectorMatchAll"),
+    sectorMatchLabel: t("sectorMatchLabel"),
+    stage: t("stage"),
+    allStages: t("allStages"),
+    roundsSelected: t("roundsSelected", { count: "{count}" }),
+    bundesland: t("bundesland"),
+    allStates: t("allStates"),
+    yearBasisInvested: t("yearBasisInvested"),
+    yearsSelected: t("yearsSelected", { count: "{count}" }),
+    anyYear: t("anyYear"),
+    statusLabels,
+    stateLabels,
+    regionLabel: t("regionLabel"),
+    regionGermany: t("regionGermany"),
+    regionEurope: t("regionEurope"),
+    regionUs: t("regionUs"),
+  };
+
+  // Always ship the full portfolio to the client. Attribute filters update locally
+  // so the map never remounts on a soft navigation after refresh.
+  const mapCompanies = allCompanies().map((company) =>
+    toMapCompany(company, locale, company.stage ? stageLabels[company.stage] ?? company.stage : null),
+  );
+
+  return (
+    <MapPageClient
+      locale={locale}
+      companies={mapCompanies}
+      initialQuery={query}
+      sectors={sectorOptions()}
+      rounds={rounds}
+      states={stateCodes}
+      investedYears={investedYears()}
+      labels={labels}
+      statusLabels={statusLabels}
+      loadingLabel={t("loadingMap")}
+      shellLabels={{
+        results: t("results", { count: "{count}" }),
+        searchPlaceholder: t("searchPlaceholder"),
+        noResults: t("noResults"),
+        noMapPoints: t("noMapPoints"),
+        viewProfile: t("viewProfile"),
+        pinCount: t("pinCount", { count: "{count}" }),
+        chooseCompany: t("chooseCompany"),
+        filters: t("filters"),
+        closeFilters: t("closeFilters"),
+        showAllPins: t("showAllPins"),
+      }}
+    />
+  );
+}
