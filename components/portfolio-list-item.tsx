@@ -11,7 +11,7 @@ export function PortfolioListItem({
   selected = false,
   onSelect,
   onHover,
-  viewProfileLabel = "View company",
+  viewProfileLabel = "HTGF Profile",
 }: {
   company: MapCompany;
   selected?: boolean;
