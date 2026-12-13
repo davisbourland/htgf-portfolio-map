@@ -2,7 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { MapBrowseShell } from "@/components/map-browse-shell";
-import { PortfolioFilters, type FilterLabels } from "@/components/portfolio-filters";
+import {
+  PortfolioFilters,
+  RegionPill,
+  type FilterLabels,
+} from "@/components/portfolio-filters";
 import {
   buildMapHref,
   filterMapCompanies,
@@ -109,6 +113,9 @@ export function MapPageClient({
         companyCount={companyCount}
         views={views}
         labels={shellLabels}
+        regionControl={
+          <RegionPill current={query} labels={labels} onQueryChange={applyQuery} />
+        }
         mobileFilters={<PortfolioFilters {...filterProps} variant="sheet" />}
         activeFilterCount={activeFilterCount}
       />

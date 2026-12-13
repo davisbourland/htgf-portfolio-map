@@ -50,6 +50,87 @@ export type FilterLabels = {
 
 const REGIONS = ["germany", "europe", "us"] as const;
 
+const REGION_SHORT: Record<(typeof REGIONS)[number], string> = {
+  germany: "DE",
+  europe: "EU",
+  us: "US",
+};
+
+/** DE / EU / US toggle. Lives on the map chrome, not in the filter bar. */
+export function RegionPill({
+  current,
+  labels,
+  onQueryChange,
+  className,
+}: {
+  current: PortfolioQuery;
+  labels: Pick<FilterLabels, "regionLabel" | "regionGermany" | "regionEurope" | "regionUs">;
+  onQueryChange: (next: PortfolioQuery) => void;
+  className?: string;
+}) {
+  const regions = selectedRegions(current);
+  const regionTitle: Record<(typeof REGIONS)[number], string> = {
+    germany: labels.regionGermany,
+    europe: labels.regionEurope,
+    us: labels.regionUs,
+  };
+
+  function toggleRegion(mode: MapRegion) {
+    const active = selectedRegions(current);
+    if (mode === "us") {
+      if (active.length === 1 && active[0] === "us") return;
+      onQueryChange({ ...current, regions: ["us"], bundesland: undefined });
+      return;
+    }
+    let next: MapRegion[];
+    if (active.includes("us")) next = [mode];
+    else if (active.includes(mode)) {
+      next = active.filter((region) => region !== mode);
+      if (next.length === 0) return;
+    } else next = [...active, mode];
+    const germanyOnly = next.length === 1 && next[0] === "germany";
+    onQueryChange({
+      ...current,
+      regions: germanyOnly ? undefined : next,
+      bundesland: germanyOnly ? current.bundesland : undefined,
+    });
+  }
+
+  return (
+    <div
+      role="group"
+      aria-label={labels.regionLabel}
+      className={
+        className ??
+        "inline-flex h-10 shrink-0 items-center gap-2.5 rounded-full border border-brand-200 bg-white/95 px-3 shadow-md dark:border-white/15 dark:bg-ink/95"
+      }
+    >
+      <span className="shrink-0 text-[13px] text-ink/55 dark:text-fond/55">
+        {labels.regionLabel}
+      </span>
+      {REGIONS.map((mode) => {
+        const active = regions.includes(mode);
+        return (
+          <button
+            key={mode}
+            type="button"
+            aria-pressed={active}
+            title={regionTitle[mode]}
+            onClick={() => toggleRegion(mode)}
+            className={
+              active
+                ? "border-b-2 border-berry pb-0.5 text-[13px] font-medium text-ink dark:text-fond"
+                : "border-b-2 border-transparent pb-0.5 text-[13px] text-ink/40 hover:text-ink/70 dark:text-fond/40 dark:hover:text-fond/70"
+            }
+          >
+            {REGION_SHORT[mode]}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function PortfolioFilters({
   sectors,
   rounds,
@@ -76,79 +157,14 @@ export function PortfolioFilters({
     onQueryChange(next);
   }
 
-  function toggleRegion(mode: MapRegion) {
-    const active = selectedRegions(current);
-    if (mode === "us") {
-      if (active.length === 1 && active[0] === "us") return;
-      applyFilters({ ...current, regions: ["us"], bundesland: undefined });
-      return;
-    }
-    let next: MapRegion[];
-    if (active.includes("us")) next = [mode];
-    else if (active.includes(mode)) {
-      next = active.filter((region) => region !== mode);
-      if (next.length === 0) return;
-    } else next = [...active, mode];
-    const germanyOnly = next.length === 1 && next[0] === "germany";
-    applyFilters({
-      ...current,
-      regions: germanyOnly ? undefined : next,
-      bundesland: germanyOnly ? current.bundesland : undefined,
-    });
-  }
-
   const regions = selectedRegions(current);
   const germanyOnly = regions.length === 1 && regions[0] === "germany";
-  const regionShort: Record<(typeof REGIONS)[number], string> = {
-    germany: "DE",
-    europe: "EU",
-    us: "US",
-  };
-  const regionTitle: Record<(typeof REGIONS)[number], string> = {
-    germany: labels.regionGermany,
-    europe: labels.regionEurope,
-    us: labels.regionUs,
-  };
   const row = variant === "bar";
 
   return (
     <div
       className={row ? "flex flex-nowrap items-center gap-1.5 overflow-x-auto" : "flex flex-col gap-3"}
     >
-      <div
-        className={
-          row
-            ? "mr-3 inline-flex shrink-0 items-center gap-2"
-            : "mb-2 flex items-center gap-2"
-        }
-      >
-        <span className="shrink-0 text-[13px] text-ink dark:text-fond">{labels.regionLabel}</span>
-        <div
-          role="group"
-          aria-label={labels.regionLabel}
-          className="inline-flex h-8 shrink-0 items-center gap-2.5 rounded-full border border-ink/10 bg-white px-2.5 shadow-sm dark:border-white/15 dark:bg-ink dark:shadow-none"
-        >
-          {REGIONS.map((mode) => {
-            const active = regions.includes(mode);
-            return (
-              <button
-                key={mode}
-                type="button"
-                aria-pressed={active}
-                title={regionTitle[mode]}
-                onClick={() => toggleRegion(mode)}
-                className={
-                  active
-                    ? "border-b-2 border-berry pb-0.5 text-[13px] font-medium text-ink dark:text-fond"
-                    : "border-b-2 border-transparent pb-0.5 text-[13px] text-ink/40 hover:text-ink/70 dark:text-fond/40 dark:hover:text-fond/70"
-                }
-              >
-                {regionShort[mode]}
-              </button>
-            );
-          })}
-        </div>
-      </div>
       <StatusMultiSelect
         selected={selectedStatuses}
         labels={labels}

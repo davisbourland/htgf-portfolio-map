@@ -110,6 +110,7 @@ export function MapBrowseShell({
   statusLabels,
   labels,
   mobileFilters,
+  regionControl,
   activeFilterCount = 0,
   loadingLabel,
   companyCount,
@@ -131,6 +132,7 @@ export function MapBrowseShell({
     searchPlaceholder: string;
   };
   mobileFilters?: ReactNode;
+  regionControl?: ReactNode;
   activeFilterCount?: number;
   loadingLabel: string;
   companyCount: number;
@@ -334,15 +336,29 @@ export function MapBrowseShell({
               ) : null}
             </button>
           ) : null}
-          <button
-            type="button"
-            onClick={showWholeMap}
-            aria-label={labels.showAllPins}
-            title={labels.showAllPins}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-brand-200 bg-white/95 text-ink shadow-md"
-          >
-            <WholeMapIcon className="size-4" />
-          </button>
+          {isLgUp ? (
+            <button
+              type="button"
+              onClick={showWholeMap}
+              aria-label={labels.showAllPins}
+              title={labels.showAllPins}
+              className="inline-flex size-10 items-center justify-center rounded-full border border-brand-200 bg-white/95 text-ink shadow-md"
+            >
+              <WholeMapIcon className="size-4" />
+            </button>
+          ) : null}
+          {regionControl}
+          {!isLgUp ? (
+            <button
+              type="button"
+              onClick={showWholeMap}
+              aria-label={labels.showAllPins}
+              title={labels.showAllPins}
+              className="inline-flex size-10 items-center justify-center rounded-full border border-brand-200 bg-white/95 text-ink shadow-md"
+            >
+              <WholeMapIcon className="size-4" />
+            </button>
+          ) : null}
         </div>
       </section>
 
