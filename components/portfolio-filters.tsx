@@ -180,7 +180,7 @@ export function PortfolioFilters({
             lastRounds: next.length === 0 ? undefined : next,
           })
         }
-        className={row ? "w-40 shrink-0" : undefined}
+        className={row ? "w-48 shrink-0" : undefined}
       />
       {germanyOnly ? (
         <SelectField

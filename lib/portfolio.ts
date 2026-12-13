@@ -194,7 +194,7 @@ export const ROUND_TYPES = [
   "Seed",
   "Series A",
   "Series B",
-  "Series C+",
+  "Series C & beyond",
   "Growth",
   "Financing round",
 ] as const;
@@ -209,7 +209,13 @@ export function canonicalRound(raw: string): string {
     return "Series A";
   }
   if (/series\s*b(?:\d|\+)?\b/.test(text)) return "Series B";
-  if (/series\s*[cdef](?:\d|\+)?\b/.test(text)) return "Series C+";
+  if (
+    /series\s*[cdef](?:\d|\+)?\b/.test(text) ||
+    text.includes("series c+") ||
+    text.includes("series c & beyond")
+  ) {
+    return "Series C & beyond";
+  }
   if (text.includes("wachstum") || /\bgrowth\b/.test(text) || text.includes("strategic")) return "Growth";
   return "Financing round";
 }
