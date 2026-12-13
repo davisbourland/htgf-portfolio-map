@@ -1,15 +1,13 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { MapBrowseShell } from "@/components/map-browse-shell";
-import { PortfolioFilters, type FilterLabels } from "@/components/portfolio-filters";
+import { MapPageClient } from "@/components/map-page-client";
+import { type FilterLabels } from "@/components/portfolio-filters";
 import {
   COMPANY_STATUSES,
+  allCompanies,
   bundeslandOptions,
-  filterCompanies,
   investedYears,
   lastRoundOptions,
-  portfolioCompanyCount,
   sectorOptions,
-  selectedRegions,
   stageOptions,
   toMapCompany,
   type CompanyStatus,
@@ -65,20 +63,6 @@ function readRegions(raw: Record<string, string | string[] | undefined>): MapReg
   return regions;
 }
 
-function buildGeoQuery(raw: Record<string, string | string[] | undefined>) {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(raw)) {
-    if (typeof value === "string" && value.trim()) params.set(key, value);
-    else if (Array.isArray(value)) {
-      for (const item of value) {
-        if (item.trim()) params.append(key, item);
-      }
-    }
-  }
-  const query = params.toString();
-  return query ? `?${query}` : "";
-}
-
 export default async function MapPage({ params, searchParams }: MapPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -102,16 +86,13 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     regions: readRegions(raw),
   };
 
-  const companies = filterCompanies(query);
   const rounds = lastRoundOptions();
   const stages = stageOptions();
   const stageLabels = Object.fromEntries(
     stages.map((stage) => [stage, tStage.has(stage) ? tStage(stage) : stage]),
   );
   const stateCodes = bundeslandOptions().filter((code) => code !== "INT");
-  const stateLabels = Object.fromEntries(
-    stateCodes.map((code) => [code, tStates(code)]),
-  );
+  const stateLabels = Object.fromEntries(stateCodes.map((code) => [code, tStates(code)]));
   const statusLabels = {
     active: tStatus("active"),
     exited: tStatus("exited"),
@@ -147,56 +128,36 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     regionUs: t("regionUs"),
   };
 
-  const filterProps = {
-    locale,
-    sectors: sectorOptions(),
-    rounds,
-    states: stateCodes,
-    investedYears: investedYears(),
-    current: query,
-    labels,
-  };
-
-  const activeFilterCount = [
-    query.status?.length ? "status" : undefined,
-    query.sectors?.length ? "sector" : undefined,
-    query.stage,
-    query.lastRounds?.length ? "round" : undefined,
-    query.bundesland,
-    query.investedYears?.length ? "invested" : undefined,
-  ].filter(Boolean).length;
-
-  const mapCompanies = companies.map((company) =>
+  // Always ship the full portfolio to the client. Attribute filters update locally
+  // so the map never remounts on a soft navigation after refresh.
+  const mapCompanies = allCompanies().map((company) =>
     toMapCompany(company, locale, company.stage ? stageLabels[company.stage] ?? company.stage : null),
   );
 
   return (
-    <div className="flex min-h-0 w-full max-w-full flex-1 flex-col overflow-hidden">
-      <div className="hidden shrink-0 border-b border-brand-200 bg-white px-4 py-2 lg:block lg:px-6 dark:border-white/10 dark:bg-ink">
-        <PortfolioFilters {...filterProps} variant="bar" />
-      </div>
-      <MapBrowseShell
-        companies={mapCompanies}
-        geoQuery={buildGeoQuery(raw)}
-        statusLabels={statusLabels}
-        loadingLabel={t("loadingMap")}
-        companyCount={portfolioCompanyCount(query)}
-        views={selectedRegions(query)}
-        labels={{
-          results: t("results", { count: "{count}" }),
-          searchPlaceholder: t("searchPlaceholder"),
-          noResults: t("noResults"),
-          noMapPoints: t("noMapPoints"),
-          viewProfile: t("viewProfile"),
-          pinCount: t("pinCount", { count: "{count}" }),
-          chooseCompany: t("chooseCompany"),
-          filters: t("filters"),
-          closeFilters: t("closeFilters"),
-          showAllPins: t("showAllPins"),
-        }}
-        mobileFilters={<PortfolioFilters {...filterProps} variant="sheet" />}
-        activeFilterCount={activeFilterCount}
-      />
-    </div>
+    <MapPageClient
+      locale={locale}
+      companies={mapCompanies}
+      initialQuery={query}
+      sectors={sectorOptions()}
+      rounds={rounds}
+      states={stateCodes}
+      investedYears={investedYears()}
+      labels={labels}
+      statusLabels={statusLabels}
+      loadingLabel={t("loadingMap")}
+      shellLabels={{
+        results: t("results", { count: "{count}" }),
+        searchPlaceholder: t("searchPlaceholder"),
+        noResults: t("noResults"),
+        noMapPoints: t("noMapPoints"),
+        viewProfile: t("viewProfile"),
+        pinCount: t("pinCount", { count: "{count}" }),
+        chooseCompany: t("chooseCompany"),
+        filters: t("filters"),
+        closeFilters: t("closeFilters"),
+        showAllPins: t("showAllPins"),
+      }}
+    />
   );
 }

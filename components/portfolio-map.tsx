@@ -440,11 +440,13 @@ export function PortfolioMap({
       if (width > 0 && height > 0) setContainerReady(true);
       const map = mapRef.current;
       map?.resize();
-      const grew = lastHeight > 0 && height > lastHeight + 120;
+      // Only re-frame when the layout crosses the desktop breakpoint. A short
+      // height dip (filter UI, footer, etc.) that then recovers used to look
+      // like a map flicker after refresh.
       const crossed = lastWidth > 0 && (lastWidth < 1024) !== (width < 1024);
       if (
         map &&
-        (grew || crossed) &&
+        crossed &&
         !selectedIdRef.current &&
         !pickerStackIdRef.current &&
         isOverviewQuery(geoQueryRef.current)

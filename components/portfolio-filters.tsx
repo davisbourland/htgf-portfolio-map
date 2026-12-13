@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState, useTransition } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { isBrowseMapQuery, readMapViewState, writeMapViewState } from "@/lib/map-view-state";
 import {
@@ -52,36 +50,14 @@ export type FilterLabels = {
 
 const REGIONS = ["germany", "europe", "us"] as const;
 
-function buildMapHref(locale: string, state: PortfolioQuery) {
-  const params = new URLSearchParams();
-  if (state.q?.trim()) params.set("q", state.q.trim());
-  for (const status of state.status ?? []) params.append("status", status);
-  for (const sector of state.sectors ?? []) params.append("sector", sector);
-  if ((state.sectors?.length ?? 0) > 1 && state.sectorMatch === "all") {
-    params.set("sectorMatch", "all");
-  }
-  if (state.stage) params.set("stage", state.stage);
-  for (const round of state.lastRounds ?? []) params.append("round", round);
-  if (state.bundesland) params.set("bundesland", state.bundesland);
-  for (const year of state.investedYears ?? []) params.append("invested", String(year));
-  const regions = state.regions;
-  if (regions?.includes("us")) params.append("area", "us");
-  else if (regions && !(regions.length === 1 && regions[0] === "germany")) {
-    if (regions.includes("germany")) params.append("area", "de");
-    if (regions.includes("europe")) params.append("area", "eu");
-  }
-  const query = params.toString();
-  return `/${locale}/map${query ? `?${query}` : ""}`;
-}
-
 export function PortfolioFilters({
-  locale,
   sectors,
   rounds,
   states,
   investedYears,
   current,
   labels,
+  onQueryChange,
   variant = "bar",
 }: {
   locale: string;
@@ -91,16 +67,13 @@ export function PortfolioFilters({
   investedYears: number[];
   current: PortfolioQuery;
   labels: FilterLabels;
+  onQueryChange: (next: PortfolioQuery) => void;
   variant?: "bar" | "sheet";
 }) {
-  const router = useRouter();
-  const [isPending, startTransition] = useTransition();
   const selectedStatuses = current.status ?? [];
 
   function applyFilters(next: PortfolioQuery) {
-    startTransition(() => {
-      router.push(buildMapHref(locale, next), { scroll: false });
-    });
+    onQueryChange(next);
   }
 
   function toggleRegion(mode: MapRegion) {
@@ -141,7 +114,6 @@ export function PortfolioFilters({
   return (
     <div
       className={row ? "flex flex-nowrap items-center gap-1.5 overflow-x-auto" : "flex flex-col gap-3"}
-      data-pending={isPending ? "true" : undefined}
     >
       <div
         className="inline-flex shrink-0 items-baseline gap-2.5"
@@ -229,18 +201,19 @@ export function PortfolioFilters({
         }
         className={row ? "w-48 shrink-0" : undefined}
       />
-      <Link
-        href={buildMapHref(locale, { regions: current.regions })}
+      <button
+        type="button"
         onClick={() => {
           const saved = readMapViewState();
           if (saved && isBrowseMapQuery(saved.geoQuery)) {
             writeMapViewState({ ...saved, geoQuery: "" });
           }
+          applyFilters({ regions: current.regions });
         }}
         className="inline-flex h-8 shrink-0 items-center rounded-full border border-ink/10 bg-white px-2.5 text-[13px] text-ink shadow-sm hover:border-ink/25 dark:border-white/15 dark:bg-ink dark:text-fond dark:shadow-none"
       >
         {labels.resetButton}
-      </Link>
+      </button>
     </div>
   );
 }
@@ -250,7 +223,15 @@ function useFixedMenu(
   anchorRef: React.RefObject<HTMLElement | null>,
   minWidth: number,
 ) {
-  const [style, setStyle] = useState<React.CSSProperties>({});
+  // Always fixed from the first paint. An unpositioned portal was ending up in
+  // normal document flow for one frame, shrinking the map and flashing tiles.
+  const [style, setStyle] = useState<React.CSSProperties>({
+    position: "fixed",
+    left: 0,
+    top: 0,
+    visibility: "hidden",
+    zIndex: 70,
+  });
   useEffect(() => {
     if (!open) return;
     function place() {
@@ -266,6 +247,7 @@ function useFixedMenu(
         width,
         top: openUp ? rect.top - 4 : rect.bottom + 4,
         transform: openUp ? "translateY(-100%)" : undefined,
+        visibility: "visible",
         zIndex: 70,
       });
     }

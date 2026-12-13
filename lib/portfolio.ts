@@ -126,6 +126,9 @@ export type MapCompany = {
   lastRound: string | null;
   lastRoundUrl: string | null;
   foundedYear: number | null;
+  investedSince: number | null;
+  bundesland: string | null;
+  mapRegion: MapRegion | "unplaced";
   shortDescription: string;
   logoUrl: string | null;
   logoMissing: boolean;
@@ -358,6 +361,86 @@ export function portfolioCompanyCount(query: PortfolioQuery): number {
   return filterCompanies(query, { ignoreRegion: true }).length;
 }
 
+/** Client-side filter over map rows. Keeps the WebGL map mounted across attribute changes. */
+export function filterMapCompanies(
+  companies: MapCompany[],
+  query: PortfolioQuery,
+  options?: { ignoreRegion?: boolean },
+): MapCompany[] {
+  const statuses = query.status?.filter((status) => COMPANY_STATUSES.includes(status));
+  const sectors = query.sectors?.filter(Boolean) ?? [];
+  const matchAll = query.sectorMatch === "all";
+  const ignoreRegion = options?.ignoreRegion === true;
+  const regions = selectedRegions(query);
+  const germanyOnly = regions.length === 1 && regions[0] === "germany";
+
+  return companies.filter((company) => {
+    if (statuses && statuses.length > 0 && !statuses.includes(company.status)) return false;
+    if (sectors.length > 0) {
+      const has = (sector: string) => company.sectors.includes(sector);
+      if (matchAll ? !sectors.every(has) : !sectors.some(has)) return false;
+    }
+    if (query.stage && company.stage !== query.stage) return false;
+    if (query.lastRounds?.length) {
+      const wanted = new Set(query.lastRounds.map((round) => canonicalRound(round)));
+      if (!wanted.has(canonicalRound(company.lastRound ?? ""))) return false;
+    }
+    if (query.bundesland && (ignoreRegion || germanyOnly) && company.bundesland !== query.bundesland) {
+      return false;
+    }
+    if (!ignoreRegion) {
+      if (company.mapRegion !== "unplaced" && !regions.includes(company.mapRegion)) return false;
+    }
+    if (query.foundedYears?.length) {
+      if (!company.foundedYear || !query.foundedYears.includes(company.foundedYear)) return false;
+    }
+    if (query.investedYears?.length) {
+      if (!company.investedSince || !query.investedYears.includes(company.investedSince)) return false;
+    }
+    return true;
+  });
+}
+
+export function mapPortfolioCompanyCount(companies: MapCompany[], query: PortfolioQuery): number {
+  return filterMapCompanies(companies, query, { ignoreRegion: true }).length;
+}
+
+/** Search string for the map URL, including the leading `?` when non-empty. */
+export function portfolioQueryToSearch(state: PortfolioQuery): string {
+  const params = new URLSearchParams();
+  if (state.q?.trim()) params.set("q", state.q.trim());
+  for (const status of state.status ?? []) params.append("status", status);
+  for (const sector of state.sectors ?? []) params.append("sector", sector);
+  if ((state.sectors?.length ?? 0) > 1 && state.sectorMatch === "all") {
+    params.set("sectorMatch", "all");
+  }
+  if (state.stage) params.set("stage", state.stage);
+  for (const round of state.lastRounds ?? []) params.append("round", round);
+  if (state.bundesland) params.set("bundesland", state.bundesland);
+  for (const year of state.investedYears ?? []) params.append("invested", String(year));
+  const regions = state.regions;
+  if (regions?.includes("us")) params.append("area", "us");
+  else if (regions && !(regions.length === 1 && regions[0] === "germany")) {
+    if (regions.includes("germany")) params.append("area", "de");
+    if (regions.includes("europe")) params.append("area", "eu");
+  }
+  const query = params.toString();
+  return query ? `?${query}` : "";
+}
+
+export function buildMapHref(locale: string, state: PortfolioQuery) {
+  return `/${locale}/map${portfolioQueryToSearch(state)}`;
+}
+
+/**
+ * Update the address bar without asking the App Router to refetch the RSC tree.
+ * Next's history patch skips router sync when the entry already carries `__NA`.
+ */
+export function pushMapUrl(href: string) {
+  if (typeof window === "undefined") return;
+  window.history.pushState(window.history.state, "", href);
+}
+
 /** Hostname for a company site, without the scheme or a leading www. */
 export function websiteHost(website: string): string {
   const trimmed = website.trim();
@@ -379,6 +462,7 @@ export function toMapCompany(
     pin && Number.isFinite(pin.latitude) ? pin.latitude : null;
   const longitude =
     pin && Number.isFinite(pin.longitude) ? pin.longitude : null;
+  const mapRegion = companyMapRegion(company);
   return {
     id: company.id,
     slug: company.slug,
@@ -390,6 +474,9 @@ export function toMapCompany(
     lastRound: company.lastRound ? canonicalRound(company.lastRound) : null,
     lastRoundUrl: company.lastRound ? company.lastRoundUrl ?? company.htgfUrl : null,
     foundedYear: company.foundedYear,
+    investedSince: company.investedSince,
+    bundesland: company.bundesland,
+    mapRegion,
     shortDescription:
       textFor(locale, company.longDescription) || textFor(locale, company.shortDescription),
     logoUrl: company.logoUrl,
@@ -398,7 +485,7 @@ export function toMapCompany(
     latitude: latitude != null && longitude != null ? latitude : null,
     longitude: latitude != null && longitude != null ? longitude : null,
     htgfUrl: company.htgfUrl ?? "",
-    unplaced: companyMapRegion(company) === "unplaced",
+    unplaced: mapRegion === "unplaced",
   };
 }
 

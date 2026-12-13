@@ -15,7 +15,10 @@ export function LocaleSwitch({ locale }: { locale: string }) {
 
   function href(next: string) {
     const stripped = pathname.replace(/^\/(de|en)(?=\/|$)/, `/${next}`);
-    return query ? `${stripped}?${query}` : stripped;
+    // Prefer the live address bar so client-side map filters stay on language switch.
+    const live =
+      typeof window !== "undefined" ? window.location.search.replace(/^\?/, "") : query;
+    return live ? `${stripped}?${live}` : stripped;
   }
 
   return (
