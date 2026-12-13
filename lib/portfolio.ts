@@ -293,13 +293,17 @@ function includesText(haystack: string, needle: string) {
   return haystack.toLowerCase().includes(needle.toLowerCase());
 }
 
-export function filterCompanies(query: PortfolioQuery): Company[] {
+export function filterCompanies(
+  query: PortfolioQuery,
+  options?: { ignoreRegion?: boolean },
+): Company[] {
   const needle = query.q?.trim();
   const statuses = query.status?.filter((status) =>
     COMPANY_STATUSES.includes(status),
   );
   const sectors = query.sectors?.filter(Boolean) ?? [];
   const matchAll = query.sectorMatch === "all";
+  const ignoreRegion = options?.ignoreRegion === true;
 
   const rows = file.companies.filter((company) => {
     if (statuses && statuses.length > 0 && !statuses.includes(company.status)) {
@@ -316,9 +320,13 @@ export function filterCompanies(query: PortfolioQuery): Company[] {
     }
     const regions = selectedRegions(query);
     const germanyOnly = regions.length === 1 && regions[0] === "germany";
-    if (germanyOnly && query.bundesland && company.bundesland !== query.bundesland) return false;
-    const placed = companyMapRegion(company);
-    if (placed !== "unplaced" && !regions.includes(placed)) return false;
+    if (query.bundesland && (ignoreRegion || germanyOnly) && company.bundesland !== query.bundesland) {
+      return false;
+    }
+    if (!ignoreRegion) {
+      const placed = companyMapRegion(company);
+      if (placed !== "unplaced" && !regions.includes(placed)) return false;
+    }
     if (query.foundedYears?.length) {
       if (!company.foundedYear || !query.foundedYears.includes(company.foundedYear)) return false;
     }
@@ -343,6 +351,11 @@ export function filterCompanies(query: PortfolioQuery): Company[] {
   });
 
   return rows.sort((a, b) => a.name.localeCompare(b.name, "de"));
+}
+
+/** Companies matching the filters, including every region. The map frame does not change this. */
+export function portfolioCompanyCount(query: PortfolioQuery): number {
+  return filterCompanies(query, { ignoreRegion: true }).length;
 }
 
 /** Hostname for a company site, without the scheme or a leading www. */

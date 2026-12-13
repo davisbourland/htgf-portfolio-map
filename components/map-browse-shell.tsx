@@ -112,6 +112,7 @@ export function MapBrowseShell({
   mobileFilters,
   activeFilterCount = 0,
   loadingLabel,
+  companyCount,
   views,
 }: {
   companies: MapCompany[];
@@ -132,6 +133,7 @@ export function MapBrowseShell({
   mobileFilters?: ReactNode;
   activeFilterCount?: number;
   loadingLabel: string;
+  companyCount: number;
   views: MapRegion[];
 }) {
   const isLgUp = useIsLgUp();
@@ -309,6 +311,7 @@ export function MapBrowseShell({
           hoveredId={isLgUp ? hoveredId : null}
           onSelect={selectCompany}
           emptyMessage={labels.noMapPoints}
+          companyCount={companyCount}
           pinCountLabel={(count: number) => labels.pinCount.replace("{count}", String(count))}
           chooseLabel={labels.chooseCompany}
           loadingLabel={loadingLabel}

@@ -7,6 +7,7 @@ import {
   filterCompanies,
   investedYears,
   lastRoundOptions,
+  portfolioCompanyCount,
   sectorOptions,
   selectedRegions,
   stageOptions,
@@ -179,6 +180,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
         geoQuery={buildGeoQuery(raw)}
         statusLabels={statusLabels}
         loadingLabel={t("loadingMap")}
+        companyCount={portfolioCompanyCount(query)}
         views={selectedRegions(query)}
         labels={{
           results: t("results", { count: "{count}" }),

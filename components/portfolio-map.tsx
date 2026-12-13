@@ -334,6 +334,7 @@ export function PortfolioMap({
   hoveredId = null,
   onSelect,
   emptyMessage,
+  companyCount,
   pinCountLabel,
   chooseLabel,
   loadingLabel,
@@ -349,6 +350,7 @@ export function PortfolioMap({
   hoveredId?: string | null;
   onSelect: (id: string | null) => void;
   emptyMessage: string;
+  companyCount: number;
   pinCountLabel: (count: number) => string;
   chooseLabel: string;
   loadingLabel: string;
@@ -827,11 +829,13 @@ export function PortfolioMap({
           </p>
         </div>
       ) : null}
+      {mapReady ? (
+        <div className="pointer-events-none absolute right-14 top-3 z-10 hidden rounded-full bg-white/95 px-3 py-1.5 font-heading text-xs text-ink shadow-sm lg:block dark:bg-ink/95 dark:text-fond">
+          {pinCountLabel(companyCount)}
+        </div>
+      ) : null}
       {mapReady && hasPins ? (
         <>
-          <div className="pointer-events-none absolute right-14 top-3 z-10 hidden rounded-full bg-white/95 px-3 py-1.5 font-heading text-xs text-ink shadow-sm lg:block dark:bg-ink/95 dark:text-fond">
-            {pinCountLabel(pinCount)}
-          </div>
           <div className="pointer-events-none absolute bottom-4 right-4 z-10 hidden flex-col gap-1.5 rounded-2xl bg-white/95 px-3 py-2.5 text-xs text-ink shadow-sm lg:flex dark:bg-ink/95 dark:text-fond">
             {COMPANY_STATUSES.map((status) => (
               <span key={status} className="flex items-center gap-2">
