@@ -116,7 +116,11 @@ export function PortfolioFilters({
       className={row ? "flex flex-nowrap items-center gap-1.5 overflow-x-auto" : "flex flex-col gap-3"}
     >
       <div
-        className="inline-flex shrink-0 items-baseline gap-2.5"
+        className={
+          row
+            ? "mr-3 inline-flex shrink-0 items-baseline gap-2.5"
+            : "mb-2 inline-flex shrink-0 items-baseline gap-2.5"
+        }
         role="group"
         aria-label={labels.regionLabel}
       >
