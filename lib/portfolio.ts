@@ -146,7 +146,6 @@ export type PortfolioQuery = {
   q?: string;
   status?: CompanyStatus[];
   sectors?: string[];
-  sectorMatch?: "any" | "all";
   stage?: string;
   /** Last funding rounds to include. Empty or missing means every company. */
   lastRounds?: string[];
@@ -311,16 +310,14 @@ export function filterCompanies(
     COMPANY_STATUSES.includes(status),
   );
   const sectors = query.sectors?.filter(Boolean) ?? [];
-  const matchAll = query.sectorMatch === "all";
   const ignoreRegion = options?.ignoreRegion === true;
 
   const rows = file.companies.filter((company) => {
     if (statuses && statuses.length > 0 && !statuses.includes(company.status)) {
       return false;
     }
-    if (sectors.length > 0) {
-      const has = (sector: string) => company.sectors.includes(sector);
-      if (matchAll ? !sectors.every(has) : !sectors.some(has)) return false;
+    if (sectors.length > 0 && !sectors.some((sector) => company.sectors.includes(sector))) {
+      return false;
     }
     if (query.stage && company.stage !== query.stage) return false;
     if (query.lastRounds?.length) {
@@ -375,16 +372,14 @@ export function filterMapCompanies(
 ): MapCompany[] {
   const statuses = query.status?.filter((status) => COMPANY_STATUSES.includes(status));
   const sectors = query.sectors?.filter(Boolean) ?? [];
-  const matchAll = query.sectorMatch === "all";
   const ignoreRegion = options?.ignoreRegion === true;
   const regions = selectedRegions(query);
   const germanyOnly = regions.length === 1 && regions[0] === "germany";
 
   return companies.filter((company) => {
     if (statuses && statuses.length > 0 && !statuses.includes(company.status)) return false;
-    if (sectors.length > 0) {
-      const has = (sector: string) => company.sectors.includes(sector);
-      if (matchAll ? !sectors.every(has) : !sectors.some(has)) return false;
+    if (sectors.length > 0 && !sectors.some((sector) => company.sectors.includes(sector))) {
+      return false;
     }
     if (query.stage && company.stage !== query.stage) return false;
     if (query.lastRounds?.length) {
@@ -417,9 +412,6 @@ export function portfolioQueryToSearch(state: PortfolioQuery): string {
   if (state.q?.trim()) params.set("q", state.q.trim());
   for (const status of state.status ?? []) params.append("status", status);
   for (const sector of state.sectors ?? []) params.append("sector", sector);
-  if ((state.sectors?.length ?? 0) > 1 && state.sectorMatch === "all") {
-    params.set("sectorMatch", "all");
-  }
   if (state.stage) params.set("stage", state.stage);
   for (const round of state.lastRounds ?? []) params.append("round", round);
   if (state.bundesland) params.set("bundesland", state.bundesland);

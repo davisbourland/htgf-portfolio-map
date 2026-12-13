@@ -163,7 +163,6 @@ function parseQueryFromLocation(): PortfolioQuery {
         ) as NonNullable<PortfolioQuery["status"]>)
       : undefined,
     sectors: sectors.length ? sectors : undefined,
-    sectorMatch: params.get("sectorMatch") === "all" ? "all" : "any",
     stage: params.get("stage")?.trim() || undefined,
     lastRounds: rounds.length ? rounds : undefined,
     bundesland: params.get("bundesland")?.trim() || undefined,

@@ -78,7 +78,6 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
   const query: PortfolioQuery = {
     status: statuses,
     sectors: readList(raw, "sector"),
-    sectorMatch: readString(raw, "sectorMatch") === "all" ? "all" : "any",
     stage: readString(raw, "stage"),
     lastRounds: readList(raw, "round"),
     bundesland: readString(raw, "bundesland"),
@@ -108,10 +107,6 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
     sector: t("sector"),
     allSectors: t("allSectors"),
     sectorsSelected: t("sectorsSelected", { count: "{count}" }),
-    clearSectors: t("clearSectors"),
-    sectorMatchAny: t("sectorMatchAny"),
-    sectorMatchAll: t("sectorMatchAll"),
-    sectorMatchLabel: t("sectorMatchLabel"),
     stage: t("stage"),
     allStages: t("allStages"),
     roundsSelected: t("roundsSelected", { count: "{count}" }),
