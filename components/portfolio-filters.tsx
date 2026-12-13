@@ -118,32 +118,36 @@ export function PortfolioFilters({
       <div
         className={
           row
-            ? "mr-3 inline-flex shrink-0 items-baseline gap-2.5"
-            : "mb-2 inline-flex shrink-0 items-baseline gap-2.5"
+            ? "mr-3 inline-flex shrink-0 items-center gap-2"
+            : "mb-2 flex items-center gap-2"
         }
-        role="group"
-        aria-label={labels.regionLabel}
       >
-        <span className="text-[13px] text-ink dark:text-fond">{labels.regionLabel}</span>
-        {REGIONS.map((mode) => {
-          const active = regions.includes(mode);
-          return (
-            <button
-              key={mode}
-              type="button"
-              aria-pressed={active}
-              title={regionTitle[mode]}
-              onClick={() => toggleRegion(mode)}
-              className={
-                active
-                  ? "border-b-2 border-berry pb-0.5 text-[13px] font-medium text-ink dark:text-fond"
-                  : "border-b-2 border-transparent pb-0.5 text-[13px] text-ink/40 hover:text-ink/70 dark:text-fond/40 dark:hover:text-fond/70"
-              }
-            >
-              {regionShort[mode]}
-            </button>
-          );
-        })}
+        <span className="shrink-0 text-[13px] text-ink dark:text-fond">{labels.regionLabel}</span>
+        <div
+          role="group"
+          aria-label={labels.regionLabel}
+          className="inline-flex h-8 shrink-0 items-center gap-2.5 rounded-full border border-ink/10 bg-white px-2.5 shadow-sm dark:border-white/15 dark:bg-ink dark:shadow-none"
+        >
+          {REGIONS.map((mode) => {
+            const active = regions.includes(mode);
+            return (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={active}
+                title={regionTitle[mode]}
+                onClick={() => toggleRegion(mode)}
+                className={
+                  active
+                    ? "border-b-2 border-berry pb-0.5 text-[13px] font-medium text-ink dark:text-fond"
+                    : "border-b-2 border-transparent pb-0.5 text-[13px] text-ink/40 hover:text-ink/70 dark:text-fond/40 dark:hover:text-fond/70"
+                }
+              >
+                {regionShort[mode]}
+              </button>
+            );
+          })}
+        </div>
       </div>
       <StatusMultiSelect
         selected={selectedStatuses}
