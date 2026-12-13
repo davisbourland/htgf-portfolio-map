@@ -1,24 +1,39 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentProps, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PortfolioListItem } from "@/components/portfolio-list-item";
 import { prefetchMapAssets } from "@/lib/map-assets";
 import { readMapViewForQuery, readMapViewState, writeMapViewState } from "@/lib/map-view-state";
 import { useIsLgUp } from "@/lib/use-is-lg-up";
 import type { CompanyStatus, MapCompany, MapRegion } from "@/lib/portfolio";
 
-const PortfolioMap = dynamic(
-  () => import("@/components/portfolio-map").then((mod) => mod.PortfolioMap),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-full items-center justify-center bg-fond text-sm text-ink/60 dark:bg-ink dark:text-fond/70">
-        Loading map…
-      </div>
-    ),
-  },
-);
+type PortfolioMapComponent = typeof import("@/components/portfolio-map").PortfolioMap;
+
+let cachedMap: PortfolioMapComponent | null = null;
+
+function StablePortfolioMap(props: ComponentProps<PortfolioMapComponent>) {
+  const [MapView, setMapView] = useState<PortfolioMapComponent | null>(cachedMap);
+
+  useEffect(() => {
+    if (cachedMap) {
+      setMapView(() => cachedMap);
+      return;
+    }
+    let active = true;
+    void import("@/components/portfolio-map").then((mod) => {
+      cachedMap = mod.PortfolioMap;
+      if (active) setMapView(() => mod.PortfolioMap);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!MapView) {
+    return <div className="h-full w-full bg-[#f4f1ea]" />;
+  }
+  return <MapView {...props} />;
+}
 
 type SheetSnap = "peek" | "mid" | "full";
 
@@ -283,7 +298,7 @@ export function MapBrowseShell({
   return (
     <div className="relative flex h-full min-h-0 flex-1 flex-col lg:flex-row">
       <section className="relative min-h-0 w-full flex-1 basis-0 self-stretch" aria-label="Map">
-        <PortfolioMap
+        <StablePortfolioMap
           geoQuery={geoQuery}
           companies={companies}
           statusLabels={statusLabels}

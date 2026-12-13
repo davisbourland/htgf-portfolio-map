@@ -26,19 +26,21 @@ import {
 import "maplibre-gl/dist/maplibre-gl.css";
 
 const GERMANY_CENTER: [number, number] = [10.4515, 51.1657];
-const EUROPE_CENTER: [number, number] = [10, 51];
-const US_CENTER: [number, number] = [-98.5, 39.5];
+const EUROPE_CENTER: [number, number] = [4.5, 47];
+const US_CENTER: [number, number] = [-108.6, 38.7];
 const GERMANY_BOUNDS: [[number, number], [number, number]] = [
   [5.8663, 47.2701],
   [15.0419, 55.0583],
 ];
+// Northern edge is southern Sweden. Chipmetrics in Joensuu stays north of the frame.
 const EUROPE_BOUNDS: [[number, number], [number, number]] = [
-  [-11, 35],
-  [32, 71],
+  [-11.5, 36.5],
+  [20.5, 57.4],
 ];
+// Western half through Texas. Houston is the easternmost company.
 const US_BOUNDS: [[number, number], [number, number]] = [
-  [-125, 24.5],
-  [-66.5, 49.5],
+  [-125.2, 27.2],
+  [-92, 50.2],
 ];
 
 function boundsKind(views: MapRegion[]): "germany" | "europe" | "us" {
@@ -56,8 +58,8 @@ function viewCenter(views: MapRegion[]): [number, number] {
 
 function viewZoom(views: MapRegion[]) {
   const kind = boundsKind(views);
-  if (kind === "europe") return 3.3;
-  if (kind === "us") return 3.4;
+  if (kind === "europe") return 4.6;
+  if (kind === "us") return 4.4;
   return 5;
 }
 
@@ -74,8 +76,8 @@ function isCompactMap() {
 
 function overviewMaxZoom(views: MapRegion[]) {
   const kind = boundsKind(views);
-  if (isCompactMap()) return kind === "germany" ? 5.2 : 3.4;
-  return kind === "germany" ? 6 : 4.2;
+  if (isCompactMap()) return kind === "germany" ? 5.2 : 5.4;
+  return 6;
 }
 
 function overviewFit(views: MapRegion[]) {
@@ -647,7 +649,6 @@ export function PortfolioMap({
       restoredViewRef.current = null;
       fittedGeoQueryRef.current = geoQuery;
     }
-    requestAnimationFrame(() => map.resize());
   }, [stackedPins, geoQuery, hasPins, mapReady]);
 
   useEffect(() => {

@@ -51,7 +51,13 @@ export function PortfolioListItem({
             {company.name}
           </h3>
           <TileMeta company={company} />
-          <CompanyLinks htgfUrl={company.htgfUrl} website={company.website} htgfLabel={viewProfileLabel} />
+          <CompanyLinks
+            htgfUrl={company.htgfUrl}
+            website={company.website}
+            htgfLabel={viewProfileLabel}
+            roundLabel={company.lastRound}
+            roundUrl={company.lastRoundUrl}
+          />
         </div>
       </div>
     </div>

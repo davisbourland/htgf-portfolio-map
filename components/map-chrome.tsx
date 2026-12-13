@@ -41,13 +41,11 @@ export function MapChrome({
   locale,
   title,
   description,
-  footer,
   children,
 }: {
   locale: string;
   title: string;
   description: string;
-  footer: string;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -133,7 +131,10 @@ export function MapChrome({
             : "flex shrink-0 items-center border-t border-brand-200 bg-fond px-6 py-4 text-sm text-ink/70 dark:border-white/10 dark:bg-ink dark:text-fond/70"
         }
       >
-        {footer}
+        Fully AI-developed with Cursor, Venice.ai, Github, Vercel, Neon, Next.js. Check out the{" "}
+        <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink dark:hover:text-fond">
+          Github
+        </a>
       </footer>
     </>
   );

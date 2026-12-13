@@ -97,6 +97,8 @@ export type Company = {
   stage: string | null;
   /** Latest funding round for an active company. Absent for exited and IPO companies. */
   lastRound?: string | null;
+  /** Article for that round, or the HTGF company page when no announcement was found. */
+  lastRoundUrl?: string | null;
   bundesland: string | null;
   foundedYear: number | null;
   investedSince: number | null;
@@ -122,6 +124,7 @@ export type MapCompany = {
   stage: string | null;
   stageLabel: string | null;
   lastRound: string | null;
+  lastRoundUrl: string | null;
   foundedYear: number | null;
   shortDescription: string;
   logoUrl: string | null;
@@ -182,28 +185,38 @@ export function textFor(locale: string, value: LocalizedText | undefined): strin
   return value.de || value.en || "";
 }
 
-function roundSortKey(label: string): string {
-  const text = label.toLowerCase();
-  let family = "9";
-  if (text.includes("pre-seed") || text.includes("pre seed")) family = "0";
-  else if (/\bseed\b/.test(text)) family = "1";
-  else if (text.includes("pre-series") || text.includes("pre series")) family = "2";
-  else if (/series\s*a\b/.test(text)) family = "3";
-  else if (/series\s*b\b/.test(text)) family = "4";
-  else if (/series\s*c\b/.test(text)) family = "5";
-  else if (/series\s*d\b/.test(text)) family = "6";
-  else if (/series\s*[ef]\b/.test(text)) family = "7";
-  return `${family} ${text}`;
+/** English round names, in menu order. Both locales show these words. */
+export const ROUND_TYPES = [
+  "Pre-Seed",
+  "Seed",
+  "Series A",
+  "Series B",
+  "Series C+",
+  "Growth",
+  "Financing round",
+] as const;
+
+/** Fold a researched round label into one of the seven filter types. */
+export function canonicalRound(raw: string): string {
+  const text = raw.trim().toLowerCase().replace(/[_/]+/g, " ").replace(/\s+/g, " ");
+  if (!text) return "";
+  if (text.includes("pre-seed") || text.includes("pre seed")) return "Pre-Seed";
+  if (/\bseed\b/.test(text)) return "Seed";
+  if (/series\s*a(?:\d|\+)?\b/.test(text) || text.includes("pre-series") || text.includes("pre series")) {
+    return "Series A";
+  }
+  if (/series\s*b(?:\d|\+)?\b/.test(text)) return "Series B";
+  if (/series\s*[cdef](?:\d|\+)?\b/.test(text)) return "Series C+";
+  if (text.includes("wachstum") || /\bgrowth\b/.test(text) || text.includes("strategic")) return "Growth";
+  return "Financing round";
 }
 
 export function lastRoundOptions(): string[] {
   const present = new Set<string>();
   for (const company of file.companies) {
-    if (company.lastRound) present.add(company.lastRound);
+    if (company.lastRound) present.add(canonicalRound(company.lastRound));
   }
-  return [...present].sort(
-    (a, b) => roundSortKey(a).localeCompare(roundSortKey(b), "en") || a.localeCompare(b, "en"),
-  );
+  return ROUND_TYPES.filter((label) => present.has(label));
 }
 
 export function stageOptions(): string[] {
@@ -297,7 +310,10 @@ export function filterCompanies(query: PortfolioQuery): Company[] {
       if (matchAll ? !sectors.every(has) : !sectors.some(has)) return false;
     }
     if (query.stage && company.stage !== query.stage) return false;
-    if (query.lastRounds?.length && !query.lastRounds.includes(company.lastRound ?? "")) return false;
+    if (query.lastRounds?.length) {
+      const wanted = new Set(query.lastRounds.map((round) => canonicalRound(round)));
+      if (!wanted.has(canonicalRound(company.lastRound ?? ""))) return false;
+    }
     const regions = selectedRegions(query);
     const germanyOnly = regions.length === 1 && regions[0] === "germany";
     if (germanyOnly && query.bundesland && company.bundesland !== query.bundesland) return false;
@@ -358,7 +374,8 @@ export function toMapCompany(
     sectors: company.sectors,
     stage: company.stage,
     stageLabel,
-    lastRound: company.lastRound ?? null,
+    lastRound: company.lastRound ? canonicalRound(company.lastRound) : null,
+    lastRoundUrl: company.lastRound ? company.lastRoundUrl ?? company.htgfUrl : null,
     foundedYear: company.foundedYear,
     shortDescription:
       textFor(locale, company.longDescription) || textFor(locale, company.shortDescription),

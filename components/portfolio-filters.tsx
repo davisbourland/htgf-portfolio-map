@@ -100,7 +100,7 @@ export function PortfolioFilters({
 
   function applyFilters(next: PortfolioQuery) {
     startTransition(() => {
-      router.push(buildMapHref(locale, next));
+      router.push(buildMapHref(locale, next), { scroll: false });
     });
   }
 

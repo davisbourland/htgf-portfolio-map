@@ -19,6 +19,16 @@ export function PortfolioMapPopup({
 
   return (
     <article className={isLgUp ? "w-[min(100vw-2rem,20rem)] p-3 pr-7" : "w-[min(100vw-3rem,18rem)] p-3 pr-7"}>
+      {company.status === "exited" || company.status === "ipo" ? (
+        <div className="mb-2">
+          <span
+            className="inline-flex rounded-full px-2 py-0.5 font-heading text-[11px] uppercase tracking-wide text-white"
+            style={{ backgroundColor: STATUS_COLORS[company.status].map }}
+          >
+            {company.status === "ipo" ? "IPO" : "Exit"}
+          </span>
+        </div>
+      ) : null}
       <div className="min-w-0">
         {hasLogo ? (
           <CompanyLogo
@@ -33,7 +43,13 @@ export function PortfolioMapPopup({
         )}
         <TileMeta company={company} />
       </div>
-      <CompanyLinks htgfUrl={company.htgfUrl} website={company.website} htgfLabel={viewProfileLabel} />
+      <CompanyLinks
+        htgfUrl={company.htgfUrl}
+        website={company.website}
+        htgfLabel={viewProfileLabel}
+        roundLabel={company.lastRound}
+        roundUrl={company.lastRoundUrl}
+      />
     </article>
   );
 }

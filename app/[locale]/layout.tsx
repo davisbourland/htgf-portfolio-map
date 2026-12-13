@@ -57,7 +57,6 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   const t = await getTranslations("MapPage");
-  const footer = await getTranslations("Footer");
 
   return (
     <html lang={locale} className={`${geist.variable} ${lora.variable} ${nav.variable} h-full`} suppressHydrationWarning>
@@ -71,7 +70,6 @@ export default async function LocaleLayout({
               locale={locale}
               title={t("title")}
               description={t("description")}
-              footer={footer("note")}
             >
               {children}
             </MapChrome>

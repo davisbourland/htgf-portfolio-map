@@ -7,13 +7,19 @@ export function CompanyLinks({
   htgfUrl,
   website,
   htgfLabel,
+  roundLabel,
+  roundUrl,
 }: {
   htgfUrl?: string | null;
   website?: string | null;
   htgfLabel: string;
+  roundLabel?: string | null;
+  roundUrl?: string | null;
 }) {
   const site = website?.trim() ?? "";
-  if (!htgfUrl && !site) return null;
+  const round = roundLabel?.trim() ?? "";
+  const roundHref = roundUrl?.trim() || htgfUrl || "";
+  if (!htgfUrl && !site && !(round && roundHref)) return null;
 
   function keepRow(event: MouseEvent<HTMLAnchorElement>) {
     event.stopPropagation();
@@ -46,6 +52,22 @@ export function CompanyLinks({
           className="text-ink/70 underline decoration-ink/25 underline-offset-2 hover:text-ink dark:text-fond/70 dark:decoration-fond/25 dark:hover:text-fond"
         >
           {websiteHost(site)}
+        </a>
+      ) : null}
+      {(htgfUrl || site) && round && roundHref ? (
+        <span className="text-ink/35 dark:text-fond/40" aria-hidden>
+          {" | "}
+        </span>
+      ) : null}
+      {round && roundHref ? (
+        <a
+          href={roundHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={keepRow}
+          className="text-ink/70 underline decoration-ink/25 underline-offset-2 hover:text-ink dark:text-fond/70 dark:decoration-fond/25 dark:hover:text-fond"
+        >
+          {round}
         </a>
       ) : null}
     </p>
