@@ -30,17 +30,11 @@ function subscribeTheme(onStoreChange: () => void) {
     if (event.key === null || event.key === THEME_STORAGE_KEY) onStoreChange();
   };
   const onCustom = () => onStoreChange();
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const onSystemChange = () => {
-    if (readStoredTheme() == null) onStoreChange();
-  };
   window.addEventListener("storage", onStorage);
   window.addEventListener(THEME_CHANGE_EVENT, onCustom);
-  media.addEventListener("change", onSystemChange);
   return () => {
     window.removeEventListener("storage", onStorage);
     window.removeEventListener(THEME_CHANGE_EVENT, onCustom);
-    media.removeEventListener("change", onSystemChange);
   };
 }
 

@@ -2,13 +2,8 @@ export const THEME_STORAGE_KEY = "htgf-portfolio-theme";
 
 export type Theme = "light" | "dark";
 
-/** Applies the stored or system theme before paint. */
-export const themeInitScript = `(function(){try{var k=${JSON.stringify(THEME_STORAGE_KEY)};var t=localStorage.getItem(k);var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
-
-export function getSystemTheme(): Theme {
-  if (typeof window === "undefined") return "light";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
+/** Applies the stored theme before paint. Defaults to light when unset. */
+export const themeInitScript = `(function(){try{var k=${JSON.stringify(THEME_STORAGE_KEY)};var t=localStorage.getItem(k);var d=t==="dark";var r=document.documentElement;r.classList.toggle("dark",d);r.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
 
 export function readStoredTheme(): Theme | null {
   if (typeof window === "undefined") return null;
@@ -28,5 +23,5 @@ export function applyTheme(theme: Theme) {
 }
 
 export function resolveTheme(stored: Theme | null): Theme {
-  return stored ?? getSystemTheme();
+  return stored ?? "light";
 }
