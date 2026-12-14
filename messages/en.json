@@ -5,8 +5,8 @@
     "themeDark": "Dark theme"
   },
   "MapPage": {
-    "title": "Portfolio Map",
-    "description": "The High-Tech Gründerfonds portfolio on a map.",
+    "title": "HTGF Portfolio Map",
+    "description": "Fully-AI developed map of the firm's portcos.",
     "results": "{count} companies",
     "noResults": "No companies match these filters.",
     "noMapPoints": "None of the matching companies have coordinates on the map.",

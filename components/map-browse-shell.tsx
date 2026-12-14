@@ -203,8 +203,10 @@ export function MapBrowseShell({
   }
 
   useEffect(() => {
-    if (!selectedId) return;
-    if (!isLgUp && sheetSnap === "peek") return;
+    // Desktop: keep the selected row where it is in the list.
+    // Mobile: scroll the selected row to the top of the sheet viewport.
+    if (!selectedId || isLgUp) return;
+    if (sheetSnap === "peek") return;
     let cancelled = false;
     let frame = 0;
 

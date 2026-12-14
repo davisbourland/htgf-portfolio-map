@@ -5,8 +5,8 @@
     "themeDark": "Dunkles Design"
   },
   "MapPage": {
-    "title": "Portfolio Map",
-    "description": "Das Portfolio des High-Tech Gründerfonds auf einer Karte.",
+    "title": "HTGF Portfolio Map",
+    "description": "Vollständig KI-entwickelte Karte der Portcos des Fonds.",
     "results": "{count} Unternehmen",
     "noResults": "Keine Unternehmen für diese Filter.",
     "noMapPoints": "Für diese Auswahl gibt es keine Koordinaten auf der Karte.",
