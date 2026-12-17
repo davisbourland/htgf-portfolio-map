@@ -28,8 +28,8 @@ def main() -> None:
     path = ROOT / "data" / "portfolio.json"
     payload = json.loads(path.read_text())
     companies = payload["companies"]
-    if len(companies) != 542:
-        raise SystemExit(f"expected 542 companies, found {len(companies)}")
+    if len(companies) != 541:
+        raise SystemExit(f"expected 541 companies, found {len(companies)}")
     sites = {}
     for company in companies:
         cache = refresh.CACHE / "sites" / f"{company['slug']}.json"
