@@ -26,6 +26,7 @@ yarn-error.log*
 .vercel
 *.tsbuildinfo
 next-env.d.ts
+/data/.cache/
 
 /public/maplibre-gl.mjs
 /public/maplibre-gl-worker.mjs
