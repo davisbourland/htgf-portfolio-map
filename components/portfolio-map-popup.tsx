@@ -51,7 +51,7 @@ export function PortfolioMapPopup({
         htgfLabel={viewProfileLabel}
         roundLabel={company.lastRound}
         roundUrl={company.lastRoundUrl}
-        mapsQuery={company.mapsQuery}
+        mapsUrl={company.mapsUrl}
         mapsLabel={mapsLabel}
       />
     </article>

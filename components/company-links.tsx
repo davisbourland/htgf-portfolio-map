@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { googleMapsSearchUrl, websiteHost } from "@/lib/portfolio";
+import { websiteHost } from "@/lib/portfolio";
 
 function MapsMark({ className }: { className?: string }) {
   return (
@@ -33,7 +33,7 @@ export function CompanyLinks({
   htgfLabel,
   roundLabel,
   roundUrl,
-  mapsQuery,
+  mapsUrl,
   mapsLabel,
 }: {
   htgfUrl?: string | null;
@@ -41,13 +41,13 @@ export function CompanyLinks({
   htgfLabel: string;
   roundLabel?: string | null;
   roundUrl?: string | null;
-  mapsQuery?: string | null;
+  mapsUrl?: string | null;
   mapsLabel?: string;
 }) {
   const site = website?.trim() ?? "";
   const round = roundLabel?.trim() ?? "";
   const roundHref = roundUrl?.trim() || htgfUrl || "";
-  const mapsHref = mapsQuery?.trim() ? googleMapsSearchUrl(mapsQuery.trim()) : "";
+  const mapsHref = mapsUrl?.trim() ?? "";
   if (!htgfUrl && !site && !(round && roundHref) && !mapsHref) return null;
 
   function keepRow(event: MouseEvent<HTMLAnchorElement>) {
