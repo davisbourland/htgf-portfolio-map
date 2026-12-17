@@ -487,11 +487,43 @@ export function companyMapsLocation(company: Company): string | null {
 }
 
 /**
- * Google Maps URL that prefers the company place listing when one exists.
- * Search the company name together with the stored address (or pinned city).
- * Maps resolves that to the business card when Google has one; otherwise it
- * falls back to the location. When a pin exists, bias the search to those
- * coordinates so nearby names do not win.
+ * True when the company name is distinctive enough to include in a Maps search.
+ * Short single-token names (e.g. "Ama") often match an unrelated same-named
+ * business, so those searches should stay address-only.
+ */
+export function isDistinctiveMapsName(name: string): boolean {
+  const tokens = name
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (tokens.length === 0) return false;
+  if (tokens.length >= 2) return true;
+  const token = tokens[0];
+  if (/\d/.test(token)) return true;
+  // Short one-word brands collide easily on Google (Ama, Samp, Till, troy…).
+  if (token.length <= 5) return false;
+  // Short all-caps-style acronyms are also risky even when slightly longer.
+  if (token.length <= 6 && /^[a-z]+$/.test(token) && name === name.toUpperCase()) return false;
+  return true;
+}
+
+function mapsSearchUrl(query: string, pin: CompanyPin | null): string {
+  if (pin && Number.isFinite(pin.latitude) && Number.isFinite(pin.longitude)) {
+    const path = encodeURIComponent(query).replace(/%20/g, "+");
+    return `https://www.google.com/maps/search/${path}/@${pin.latitude},${pin.longitude},17z`;
+  }
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+/**
+ * Google Maps URL that prefers the company place listing when the name is safe.
+ * Distinctive names search "Name, address" so Maps can open the business card.
+ * Ambiguous short names with a street use the postal address only, avoiding
+ * wrong same-named companies. City-only rows still include the name.
  */
 export function companyMapsUrl(company: Company): string | null {
   const location = companyMapsLocation(company);
@@ -500,14 +532,11 @@ export function companyMapsUrl(company: Company): string | null {
   const name = trimmed(company.name);
   if (!name) return null;
 
-  const query = `${name}, ${location}`;
-  const pin = company.pin;
-  if (pin && Number.isFinite(pin.latitude) && Number.isFinite(pin.longitude)) {
-    const path = encodeURIComponent(query).replace(/%20/g, "+");
-    return `https://www.google.com/maps/search/${path}/@${pin.latitude},${pin.longitude},17z`;
-  }
+  // Ambiguous short names (Ama, Till, WISE…) must not lead the query or Google
+  // can open an unrelated same-named business. Use the stored location alone.
+  const query = isDistinctiveMapsName(name) ? `${name}, ${location}` : location;
 
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  return mapsSearchUrl(query, company.pin);
 }
 
 /** Hostname for a company site, without the scheme or a leading www. */
