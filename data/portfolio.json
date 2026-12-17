@@ -2932,18 +2932,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Reinhardtstr. 47",
-          "postalCode": "10117",
+          "street": "Invalidenstr. 117",
+          "postalCode": "10115",
           "city": "Berlin",
           "country": "Germany",
           "bundesland": "BE",
-          "latitude": 52.522321,
-          "longitude": 13.378464
+          "latitude": 52.530281,
+          "longitude": 13.385162
         }
       ],
       "pin": {
-        "latitude": 52.522321,
-        "longitude": 13.378464,
+        "latitude": 52.530281,
+        "longitude": 13.385162,
         "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/banxware/",
@@ -6336,18 +6336,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Speditionstraße 13",
-          "postalCode": "40221",
+          "street": "Marc-Chagall Straße 2",
+          "postalCode": "40477",
           "city": "Düsseldorf",
           "country": "Germany",
           "bundesland": "NW",
-          "latitude": 51.215401,
-          "longitude": 6.750763
+          "latitude": 51.236391,
+          "longitude": 6.794669
         }
       ],
       "pin": {
-        "latitude": 51.215401,
-        "longitude": 6.750763,
+        "latitude": 51.236391,
+        "longitude": 6.794669,
         "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/cumulocity/",
@@ -6877,13 +6877,13 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Berlin",
+          "street": "Bleicherstraße 14",
+          "postalCode": "78467",
+          "city": "Konstanz",
           "country": "Germany",
           "bundesland": "BE",
-          "latitude": 52.517389,
-          "longitude": 13.395131
+          "latitude": 47.669892,
+          "longitude": 9.157021
         },
         {
           "role": "office",
@@ -6897,9 +6897,9 @@
         }
       ],
       "pin": {
-        "latitude": 52.517389,
-        "longitude": 13.395131,
-        "source": "hq"
+        "latitude": 47.669892,
+        "longitude": 9.157021,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/dearemployee-2/",
       "hqCity": "Berlin",
@@ -6908,7 +6908,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true,
+      "streetMissing": false,
       "lastRound": "Series A",
       "lastRoundUrl": "https://www.htgf.de/htgf-financing-dearemployee/"
     },
@@ -9663,18 +9663,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Mendelssohnstraße 15",
+          "street": "Mendelssohnstr. 15d",
           "postalCode": "22761",
           "city": "Hamburg",
           "country": "Germany",
           "bundesland": "SH",
-          "latitude": 53.562375,
-          "longitude": 9.914311
+          "latitude": 53.562413,
+          "longitude": 9.914358
         }
       ],
       "pin": {
-        "latitude": 53.562375,
-        "longitude": 9.914311,
+        "latitude": 53.562413,
+        "longitude": 9.914358,
         "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/eyefactive/",
@@ -12858,19 +12858,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Dresden",
+          "street": "Theodorstraße 41P",
+          "postalCode": "22761",
+          "city": "Hamburg",
           "country": "Germany",
           "bundesland": "SN",
-          "latitude": 51.049329,
-          "longitude": 13.738144
+          "latitude": 53.570514,
+          "longitude": 9.894837
         }
       ],
       "pin": {
-        "latitude": 51.049329,
-        "longitude": 13.738144,
-        "source": "hq"
+        "latitude": 53.570514,
+        "longitude": 9.894837,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/i3-membrane/",
       "hqCity": "Dresden",
@@ -12879,7 +12879,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true,
+      "streetMissing": false,
       "lastRound": "Financing round",
       "lastRoundUrl": "https://www.htgf.de/htgf-finanzierung-i3-membrane/"
     },
@@ -13606,18 +13606,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Kaiserstraße 178",
-          "postalCode": "76133",
+          "street": "Siemensallee 84",
+          "postalCode": "76187",
           "city": "Karlsruhe",
           "country": "Germany",
           "bundesland": "BW",
-          "latitude": 49.010411,
-          "longitude": 8.391677
+          "latitude": 49.02806,
+          "longitude": 8.350775
         }
       ],
       "pin": {
-        "latitude": 49.010411,
-        "longitude": 8.391677,
+        "latitude": 49.02806,
+        "longitude": 8.350775,
         "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ineratec/",
@@ -17202,18 +17202,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Fahrenheitstraße 1",
-          "postalCode": "28359",
-          "city": "Bremen",
+          "street": "Fischkai 1",
+          "postalCode": "27572",
+          "city": "Bremerhaven",
           "country": "Germany",
           "bundesland": "HB",
-          "latitude": 53.108089899999996,
-          "longitude": 8.8474927
+          "latitude": 53.521806,
+          "longitude": 8.583669
         }
       ],
       "pin": {
-        "latitude": 53.108089899999996,
-        "longitude": 8.8474927,
+        "latitude": 53.521806,
+        "longitude": 8.583669,
         "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/mirdetect/",
@@ -21424,19 +21424,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
+          "street": "Rosenthaler Str. 30",
+          "postalCode": "10178",
           "city": "Berlin",
           "country": "Germany",
           "bundesland": "BE",
-          "latitude": 52.517389,
-          "longitude": 13.395131
+          "latitude": 52.525872,
+          "longitude": 13.402803
         }
       ],
       "pin": {
-        "latitude": 52.517389,
-        "longitude": 13.395131,
-        "source": "hq"
+        "latitude": 52.525872,
+        "longitude": 13.402803,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/ecointense/",
       "hqCity": "Berlin",
@@ -21444,7 +21444,7 @@
         "htgf"
       ],
       "sectorGuessed": true,
-      "streetMissing": true
+      "streetMissing": false
     },
     {
       "id": "quobyte",
@@ -23961,19 +23961,19 @@
       "offices": [
         {
           "role": "hq",
-          "street": null,
-          "postalCode": null,
-          "city": "Garching bei München",
+          "street": "Ridlerstr. 31b",
+          "postalCode": "80339",
+          "city": "Munich",
           "country": "Germany",
           "bundesland": "BY",
-          "latitude": 48.251388,
-          "longitude": 11.650966
+          "latitude": 48.13171,
+          "longitude": 11.535087
         }
       ],
       "pin": {
-        "latitude": 48.251388,
-        "longitude": 11.650966,
-        "source": "hq"
+        "latitude": 48.13171,
+        "longitude": 11.535087,
+        "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/simscale/",
       "hqCity": "Garching bei München",
@@ -23982,7 +23982,7 @@
         "pdf"
       ],
       "sectorGuessed": false,
-      "streetMissing": true,
+      "streetMissing": false,
       "lastRound": "Series C & beyond",
       "lastRoundUrl": "https://www.simscale.com/press/simscale-raises-25m/"
     },
@@ -25059,18 +25059,18 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Brunnenstraße 23",
-          "postalCode": "40223",
+          "street": "Bachstraße 117",
+          "postalCode": "40217",
           "city": "Düsseldorf",
           "country": "Germany",
           "bundesland": "NW",
-          "latitude": 51.206516,
-          "longitude": 6.778289
+          "latitude": 51.208315,
+          "longitude": 6.769342
         }
       ],
       "pin": {
-        "latitude": 51.206516,
-        "longitude": 6.778289,
+        "latitude": 51.208315,
+        "longitude": 6.769342,
         "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/steuerboard/",
@@ -27379,13 +27379,13 @@
       "offices": [
         {
           "role": "hq",
-          "street": "Kiefernweg 4",
-          "postalCode": "72654",
-          "city": "Neckartenzlingen",
+          "street": "Allmandring 3",
+          "postalCode": "70569",
+          "city": "Stuttgart",
           "country": "Germany",
           "bundesland": "BW",
-          "latitude": 48.58659,
-          "longitude": 9.255192
+          "latitude": 48.744057,
+          "longitude": 9.096123
         },
         {
           "role": "office",
@@ -27409,8 +27409,8 @@
         }
       ],
       "pin": {
-        "latitude": 48.58659,
-        "longitude": 9.255192,
+        "latitude": 48.744057,
+        "longitude": 9.096123,
         "source": "street"
       },
       "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/twenty-one-semiconductors/",
