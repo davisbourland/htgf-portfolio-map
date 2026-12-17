@@ -1,0 +1,516 @@
+{
+  "summary": {
+    "applied": 11,
+    "skippedMaterial": 26,
+    "companies": 539,
+    "note": "Agora Innovation and Bind-X removed after insolvency check; company count 539."
+  },
+  "policy": "Only apply audit choices where Google Maps lists the company at the chosen street (Impressum or LinkedIn), or fill a missing street. Skip uncorroborated Impressum replacements of existing pins to avoid bad website scrapes.",
+  "applied": [
+    {
+      "slug": "banxware",
+      "name": "Banxware",
+      "source": "impressum",
+      "reason": "impressum_matches_google",
+      "before": {
+        "street": "Reinhardtstr. 47",
+        "postalCode": "10117",
+        "city": "Berlin",
+        "pin": {
+          "latitude": 52.522321,
+          "longitude": 13.378464,
+          "source": "street"
+        }
+      },
+      "after": {
+        "street": "Invalidenstr. 117",
+        "postalCode": "10115",
+        "city": "Berlin",
+        "pin": {
+          "latitude": 52.530281,
+          "longitude": 13.385162,
+          "source": "street"
+        }
+      }
+    },
+    {
+      "slug": "cumulocity",
+      "name": "Cumulocity",
+      "source": "linkedin",
+      "reason": "no_impressum_linkedin_matches_google",
+      "before": {
+        "street": "Speditionstraße 13",
+        "postalCode": "40221",
+        "city": "Düsseldorf",
+        "pin": {
+          "latitude": 51.215401,
+          "longitude": 6.750763,
+          "source": "street"
+        }
+      },
+      "after": {
+        "street": "Marc-Chagall Straße 2",
+        "postalCode": "40477",
+        "city": "Düsseldorf",
+        "pin": {
+          "latitude": 51.236391,
+          "longitude": 6.794669,
+          "source": "street"
+        }
+      }
+    },
+    {
+      "slug": "eyefactive",
+      "name": "eyefactive",
+      "source": "linkedin",
+      "reason": "no_impressum_linkedin_matches_google",
+      "before": {
+        "street": "Mendelssohnstraße 15",
+        "postalCode": "22761",
+        "city": "Hamburg",
+        "pin": {
+          "latitude": 53.562375,
+          "longitude": 9.914311,
+          "source": "street"
+        }
+      },
+      "after": {
+        "street": "Mendelssohnstr. 15d",
+        "postalCode": "22761",
+        "city": "Hamburg",
+        "pin": {
+          "latitude": 53.562413,
+          "longitude": 9.914358,
+          "source": "street"
+        }
+      }
+    },
+    {
+      "slug": "ineratec",
+      "name": "INERATEC",
+      "source": "impressum",
+      "reason": "impressum_matches_google",
+      "before": {
+        "street": "Kaiserstraße 178",
+        "postalCode": "76133",
+        "city": "Karlsruhe",
+        "pin": {
+          "latitude": 49.010411,
+          "longitude": 8.391677,
+          "source": "street"
+        }
+      },
+      "after": {
+        "street": "Siemensallee 84",
+        "postalCode": "76187",
+        "city": "Karlsruhe",
+        "pin": {
+          "latitude": 49.02806,
+          "longitude": 8.350775,
+          "source": "street"
+        }
+      }
+    },
+    {
+      "slug": "mirdetect",
+      "name": "miRdetect",
+      "source": "linkedin",
+      "reason": "no_impressum_linkedin_matches_google",
+      "before": {
+        "street": "Fahrenheitstraße 1",
+        "postalCode": "28359",
+        "city": "Bremen",
+        "pin": {
+          "latitude": 53.108089899999996,
+          "longitude": 8.8474927,
+          "source": "street"
+        }
+      },
+      "after": {
+        "street": "Fischkai 1",
+        "postalCode": "27572",
+        "city": "Bremerhaven",
+        "pin": {
+          "latitude": 53.521806,
+          "longitude": 8.583669,
+          "source": "street"
+        }
+      }
+    },
+    {
+      "slug": "ecointense",
+      "name": "Quentic",
+      "source": "linkedin",
+      "reason": "no_impressum_linkedin_matches_google",
+      "before": {
+        "street": null,
+        "postalCode": null,
+        "city": "Berlin",
+        "pin": {
+          "latitude": 52.517389,
+          "longitude": 13.395131,
+          "source": "hq"
+        }
+      },
+      "after": {
+        "street": "Rosenthaler Str. 30",
+        "postalCode": "10178",
+        "city": "Berlin",
+        "pin": {
+          "latitude": 52.525872,
+          "longitude": 13.402803,
+          "source": "street"
+        }
+      }
+    },
+    {
+      "slug": "simscale",
+      "name": "SimScale",
+      "source": "impressum",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "before": {
+        "street": null,
+        "postalCode": null,
+        "city": "Garching bei München",
+        "pin": {
+          "latitude": 48.251388,
+          "longitude": 11.650966,
+          "source": "hq"
+        }
+      },
+      "after": {
+        "street": "Ridlerstr. 31b",
+        "postalCode": "80339",
+        "city": "Munich",
+        "pin": {
+          "latitude": 48.13171,
+          "longitude": 11.535087,
+          "source": "street"
+        }
+      }
+    },
+    {
+      "slug": "steuerboard",
+      "name": "Steuerboard",
+      "source": "impressum",
+      "reason": "impressum_matches_google",
+      "before": {
+        "street": "Brunnenstraße 23",
+        "postalCode": "40223",
+        "city": "Düsseldorf",
+        "pin": {
+          "latitude": 51.206516,
+          "longitude": 6.778289,
+          "source": "street"
+        }
+      },
+      "after": {
+        "street": "Bachstraße 117",
+        "postalCode": "40217",
+        "city": "Düsseldorf",
+        "pin": {
+          "latitude": 51.208315,
+          "longitude": 6.769342,
+          "source": "street"
+        }
+      }
+    },
+    {
+      "slug": "twenty-one-semiconductors",
+      "name": "Twenty-One Semiconductors",
+      "source": "impressum",
+      "reason": "impressum_matches_google",
+      "before": {
+        "street": "Kiefernweg 4",
+        "postalCode": "72654",
+        "city": "Neckartenzlingen",
+        "pin": {
+          "latitude": 48.58659,
+          "longitude": 9.255192,
+          "source": "street"
+        }
+      },
+      "after": {
+        "street": "Allmandring 3",
+        "postalCode": "70569",
+        "city": "Stuttgart",
+        "pin": {
+          "latitude": 48.744057,
+          "longitude": 9.096123,
+          "source": "street"
+        }
+      }
+    },
+    {
+      "slug": "dearemployee-2",
+      "name": "DearEmployee",
+      "source": "impressum",
+      "reason": "impressum_matches_google",
+      "before": {
+        "street": null,
+        "postalCode": null,
+        "city": "Berlin",
+        "pin": {
+          "latitude": 52.517389,
+          "longitude": 13.395131,
+          "source": "hq"
+        }
+      },
+      "after": {
+        "street": "Bleicherstraße 14",
+        "postalCode": "78467",
+        "city": "Konstanz",
+        "pin": {
+          "latitude": 47.669892,
+          "longitude": 9.157021,
+          "source": "street"
+        }
+      }
+    },
+    {
+      "slug": "i3-membrane",
+      "name": "i3 Membrane",
+      "source": "impressum",
+      "reason": "impressum_matches_google",
+      "before": {
+        "street": null,
+        "postalCode": null,
+        "city": "Dresden",
+        "pin": {
+          "latitude": 51.049329,
+          "longitude": 13.738144,
+          "source": "hq"
+        }
+      },
+      "after": {
+        "street": "Theodorstraße 41P",
+        "postalCode": "22761",
+        "city": "Hamburg",
+        "pin": {
+          "latitude": 53.570514,
+          "longitude": 9.894837,
+          "source": "street"
+        }
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "slug": "adivo-gmbh",
+      "name": "adivo",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Zeppelinstraße 4",
+      "chosenStreet": "10 Sylvan Way"
+    },
+    {
+      "slug": "amedrix-exit",
+      "name": "Amedrix",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Schelztorstraße 54-56",
+      "chosenStreet": "Brunnengasse 3"
+    },
+    {
+      "slug": "coramaze",
+      "name": "coramaze",
+      "skipReason": "not_in_portfolio"
+    },
+    {
+      "slug": "cucinicale",
+      "name": "Cuciniale",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "impressum_no_google_no_linkedin",
+      "currentStreet": "Robert-Bosch-Straße 29A",
+      "chosenStreet": "13 Oberhof"
+    },
+    {
+      "slug": "deepskill",
+      "name": "DeepSkill",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "impressum_no_google_no_linkedin",
+      "currentStreet": "Vogelsanger Str. 321",
+      "chosenStreet": "Schützenstraße 5"
+    },
+    {
+      "slug": "doinstruct",
+      "name": "doinstruct",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Rheinstraße 10",
+      "chosenStreet": "Prenzlauer Allee 242"
+    },
+    {
+      "slug": "finmarie",
+      "name": "finmarie",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Merlitzstraße 8",
+      "chosenStreet": "Kurfürstendamm 194"
+    },
+    {
+      "slug": "fion-energy",
+      "name": "FION Energy",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "impressum_no_google_no_linkedin",
+      "currentStreet": "Münzstraße 12",
+      "chosenStreet": "c/o Mindspace, Münzstraße 12"
+    },
+    {
+      "slug": "glassdollar",
+      "name": "GlassDollar",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Urbanstraße 71",
+      "chosenStreet": "Sophienstr. 5"
+    },
+    {
+      "slug": "gme",
+      "name": "GME",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "impressum_no_google_no_linkedin",
+      "currentStreet": "Dreikönigstraße 6-8",
+      "chosenStreet": "Grimmstrasse 23"
+    },
+    {
+      "slug": "make-tv",
+      "name": "make.​tv",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "500 Yale Ave N",
+      "chosenStreet": "Box 2020"
+    },
+    {
+      "slug": "mycoverse",
+      "name": "Mycoverse",
+      "skipReason": "geocode_failed",
+      "chosen": {
+        "street": "Søltofts Plads Building 223",
+        "postalCode": "2800",
+        "city": "Lundtofte",
+        "country": "DK",
+        "source": "impressum"
+      }
+    },
+    {
+      "slug": "praxiseins",
+      "name": "PraxisEins",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "impressum_no_google_no_linkedin",
+      "currentStreet": "Friedrich-Ebert-Anlage 56/3.",
+      "chosenStreet": "Ölmühlweg 31"
+    },
+    {
+      "slug": "raydiax",
+      "name": "RAYDIAX",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Otto-Hahn-Straße 2",
+      "chosenStreet": "Königinstraße 28"
+    },
+    {
+      "slug": "refined-laser-systems",
+      "name": "Refined Laser Systems",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Mendelstr. 11",
+      "chosenStreet": "Mendelstr. 11"
+    },
+    {
+      "slug": "sablono",
+      "name": "Sablono",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Kiefholzstrasse 3",
+      "chosenStreet": "Kiefholzstrasse 4"
+    },
+    {
+      "slug": "sedivention",
+      "name": "Sedivention",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "impressum_no_google_no_linkedin",
+      "currentStreet": "Gewerbestraße 17",
+      "chosenStreet": "Leopoldstrasse 23"
+    },
+    {
+      "slug": "skinuvita",
+      "name": "Skinuvita",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Martinistraße 62-66/c/o Clockwise",
+      "chosenStreet": "c/o Clockwise Bremen, Martinistraße 62-66"
+    },
+    {
+      "slug": "smartbax",
+      "name": "smartbax",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Leopoldstraße 37",
+      "chosenStreet": "Landstraße 1"
+    },
+    {
+      "slug": "spoks",
+      "name": "spoks",
+      "skipReason": "impressum_google_move_499.8km",
+      "chosen": {
+        "street": "Gabelsbergerstraße 28",
+        "postalCode": "80333",
+        "city": "München",
+        "country": "Germany",
+        "source": "impressum"
+      }
+    },
+    {
+      "slug": "threedium-2",
+      "name": "Threedium",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "impressum_no_google_no_linkedin",
+      "currentStreet": "18 Finsbury Square",
+      "chosenStreet": "Alphabeta Building"
+    },
+    {
+      "slug": "uniki",
+      "name": "Uniki",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "impressum_no_google_no_linkedin",
+      "currentStreet": "Freisinger Landstraße 28",
+      "chosenStreet": "Feringastr. 4"
+    },
+    {
+      "slug": "vanatec",
+      "name": "Vanatec",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Jakob-Klar-Straße 4",
+      "chosenStreet": "15 Wayside Rd"
+    },
+    {
+      "slug": "virtualq",
+      "name": "virtualQ",
+      "skipReason": "impressum_google_move_511.7km",
+      "chosen": {
+        "street": "Spittastraße 2",
+        "postalCode": "70193",
+        "city": "Stuttgart",
+        "country": "Germany",
+        "source": "impressum"
+      }
+    },
+    {
+      "slug": "visiolab",
+      "name": "VisioLab",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Neumarkt 7",
+      "chosenStreet": "Leopoldstr. 21"
+    },
+    {
+      "slug": "wiferion",
+      "name": "Wiferion",
+      "skipReason": "no_google_company_listing_for_chosen",
+      "reason": "linkedin_also_no_google_keep_impressum",
+      "currentStreet": "Heinrich-von-Stephan-Straße 25",
+      "chosenStreet": "Elektrastraße 6"
+    }
+  ]
+}

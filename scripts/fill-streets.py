@@ -23,8 +23,8 @@ def main() -> None:
     path = ROOT / "data" / "portfolio.json"
     payload = json.loads(path.read_text())
     companies = payload["companies"]
-    if len(companies) != 541:
-        raise SystemExit(f"expected 541 companies, found {len(companies)}")
+    if len(companies) != 539:
+        raise SystemExit(f"expected 539 companies, found {len(companies)}")
     before = sum(1 for company in companies if (company.get("pin") or {}).get("source") == "street")
 
     def checkpoint() -> None:
