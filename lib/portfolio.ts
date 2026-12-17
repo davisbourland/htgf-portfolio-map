@@ -138,6 +138,13 @@ export type MapCompany = {
   htgfUrl: string;
   /** No country on file. Shown in the list only while a search matches. */
   unplaced: boolean;
+  /**
+   * Google Maps URL from data already on the company.
+   * Prefers the business place listing at the pin when Google has one; otherwise
+   * searches the company name with the stored postal address or pinned city.
+   * Null when there is no pin and no usable address.
+   */
+  mapsUrl: string | null;
 };
 
 export type MapRegion = "germany" | "europe" | "us";
@@ -439,6 +446,99 @@ export function pushMapUrl(href: string) {
   window.history.pushState(window.history.state, "", href);
 }
 
+function trimmed(value: string | null | undefined): string {
+  return value?.trim() ?? "";
+}
+
+/** True for a city name we can search, not a placeholder such as "International". */
+function isUsableCity(city: string): boolean {
+  if (!city) return false;
+  return !/^international$/i.test(city);
+}
+
+/**
+ * Location text already on the company: full HQ postal address when a street is
+ * present, otherwise the pinned city. Null when neither is usable.
+ */
+export function companyMapsLocation(company: Company): string | null {
+  const office =
+    company.offices.find((item) => item.role === "hq") ?? company.offices[0] ?? null;
+  const street = trimmed(office?.street);
+  const postalCode = trimmed(office?.postalCode);
+  const city = trimmed(office?.city) || trimmed(company.hqCity);
+  const country = trimmed(office?.country);
+  const pin = company.pin;
+  const hasPin = Boolean(
+    pin && Number.isFinite(pin.latitude) && Number.isFinite(pin.longitude),
+  );
+
+  if (street) {
+    const line = [street, [postalCode, city].filter(Boolean).join(" "), country]
+      .filter(Boolean)
+      .join(", ");
+    return line || null;
+  }
+
+  if (hasPin && isUsableCity(city)) {
+    return [city, country].filter(Boolean).join(", ");
+  }
+
+  return null;
+}
+
+/**
+ * True when the company name is distinctive enough to include in a Maps search.
+ * Short single-token names (e.g. "Ama") often match an unrelated same-named
+ * business, so those searches should stay address-only.
+ */
+export function isDistinctiveMapsName(name: string): boolean {
+  const tokens = name
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (tokens.length === 0) return false;
+  if (tokens.length >= 2) return true;
+  const token = tokens[0];
+  if (/\d/.test(token)) return true;
+  // Short one-word brands collide easily on Google (Ama, Samp, Till, troy…).
+  if (token.length <= 5) return false;
+  // Short all-caps-style acronyms are also risky even when slightly longer.
+  if (token.length <= 6 && /^[a-z]+$/.test(token) && name === name.toUpperCase()) return false;
+  return true;
+}
+
+function mapsSearchUrl(query: string, pin: CompanyPin | null): string {
+  if (pin && Number.isFinite(pin.latitude) && Number.isFinite(pin.longitude)) {
+    const path = encodeURIComponent(query).replace(/%20/g, "+");
+    return `https://www.google.com/maps/search/${path}/@${pin.latitude},${pin.longitude},17z`;
+  }
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+/**
+ * Google Maps URL that prefers the company place listing when the name is safe.
+ * Distinctive names search "Name, address" so Maps can open the business card.
+ * Ambiguous short names with a street use the postal address only, avoiding
+ * wrong same-named companies. City-only rows still include the name.
+ */
+export function companyMapsUrl(company: Company): string | null {
+  const location = companyMapsLocation(company);
+  if (!location) return null;
+
+  const name = trimmed(company.name);
+  if (!name) return null;
+
+  // Ambiguous short names (Ama, Till, WISE…) must not lead the query or Google
+  // can open an unrelated same-named business. Use the stored location alone.
+  const query = isDistinctiveMapsName(name) ? `${name}, ${location}` : location;
+
+  return mapsSearchUrl(query, company.pin);
+}
+
 /** Hostname for a company site, without the scheme or a leading www. */
 export function websiteHost(website: string): string {
   const trimmed = website.trim();
@@ -484,6 +584,7 @@ export function toMapCompany(
     longitude: latitude != null && longitude != null ? longitude : null,
     htgfUrl: company.htgfUrl ?? "",
     unplaced: mapRegion === "unplaced",
+    mapsUrl: companyMapsUrl(company),
   };
 }
 
