@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-17T11:43:46.419280+00:00",
+  "source": "POST https://www.htgf.de/wp-json/htgf/v1/mq_portfolio (DE cards, same as portfolio page)",
+  "oursCount": 541,
+  "liveCount": 541,
+  "inOursNotOnLive": [],
+  "onLiveNotInOurs": [],
+  "removed": [
+    {
+      "slug": "coramaze",
+      "name": "coramaze",
+      "reason": "Not on current HTGF portfolio page; company URL returns 404",
+      "formerHtgfUrl": "https://www.htgf.de/portfolio/htgffamily/coramaze/"
+    }
+  ],
+  "statusMismatches": []
+}

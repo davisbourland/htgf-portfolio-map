@@ -5690,58 +5690,6 @@
       "lastRoundUrl": "https://www.coolsemtechnologies.com/news/press-release"
     },
     {
-      "id": "coramaze",
-      "slug": "coramaze",
-      "name": "coramaze",
-      "status": "active",
-      "sectors": [
-        "MedTech",
-        "Cardiac Devices"
-      ],
-      "stage": null,
-      "bundesland": "NW",
-      "foundedYear": null,
-      "investedSince": 2014,
-      "shortDescription": {
-        "de": "Coramaze Technologies entwickelt ein innovatives, hochdifferenziertes Transkatheter-System zur Repar…",
-        "en": "Coramaze Technologies entwickelt ein innovatives, hochdifferenziertes Transkatheter-System zur Repar…"
-      },
-      "longDescription": {
-        "de": "Coramaze Technologies entwickelt ein innovatives, hochdifferenziertes Transkatheter-System zur Reparatur von Trikuspidalklappen, genannt TriPair. Mit unserem Hauptsitz in Deutschland und einem Forschungs- und Entwicklungszentrum in Israel fördern wir die gesundheitliche Chancengleichheit, indem wir eine Lösung anbieten, die einfach zu bedienen, schnell und effektiv ist. Wir unterstützen Ärzte in bestehenden und neuen Märkten und ermöglichen ihnen die Behandlung von Patienten, die mit den bestehenden Technologien nicht versorgt werden können.",
-        "en": "Coramaze Technologies entwickelt ein innovatives, hochdifferenziertes Transkatheter-System zur Reparatur von Trikuspidalklappen, genannt TriPair. Mit unserem Hauptsitz in Deutschland und einem Forschungs- und Entwicklungszentrum in Israel fördern wir die gesundheitliche Chancengleichheit, indem wir eine Lösung anbieten, die einfach zu bedienen, schnell und effektiv ist. Wir unterstützen Ärzte in bestehenden und neuen Märkten und ermöglichen ihnen die Behandlung von Patienten, die mit den bestehenden Technologien nicht versorgt werden können."
-      },
-      "website": "http://coramaze.com/",
-      "logoUrl": "https://www.htgf.de/wp-content/uploads/2014/09/coramaze-logo.png",
-      "logoMissing": false,
-      "management": [],
-      "offices": [
-        {
-          "role": "hq",
-          "street": "Mittelstraße 2",
-          "postalCode": "40721",
-          "city": "Hilden",
-          "country": "Germany",
-          "bundesland": "NW",
-          "latitude": 51.1694409,
-          "longitude": 6.9405033
-        }
-      ],
-      "pin": {
-        "latitude": 51.1694409,
-        "longitude": 6.9405033,
-        "source": "street"
-      },
-      "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/coramaze/",
-      "hqCity": "Hilden",
-      "sources": [
-        "htgf"
-      ],
-      "sectorGuessed": false,
-      "streetMissing": false,
-      "lastRound": "Financing round",
-      "lastRoundUrl": "https://tripairtechnology.com/news/coramaze-technologies-awarded-eic-accelerator-grant-and-equity-investment-to-advance-tripair-toward-pivotal/"
-    },
-    {
       "id": "coredinate",
       "slug": "coredinate",
       "name": "Coredinate",
