@@ -81,10 +81,24 @@ def fetch_text(url: str, headers: dict | None = None, timeout: int = 20) -> str 
         return None
 
 
+def strip_unit_suffix(value: str | None) -> str:
+    """Drop floor / suite noise so Charlottenstraße 4, 12th Floor ≈ Charlottenstraße 4."""
+    if not value:
+        return ""
+    text = value.strip()
+    text = re.split(
+        r",|\(|\b(?:floor|etage|stock|og|suite|unit|raum|room|c/?o)\b",
+        text,
+        maxsplit=1,
+        flags=re.I,
+    )[0]
+    return text.strip(" ,")
+
+
 def fold(value: str | None) -> str:
     if not value:
         return ""
-    text = value.casefold()
+    text = strip_unit_suffix(value).casefold()
     for src, dst in (
         ("ä", "ae"),
         ("ö", "oe"),
@@ -173,7 +187,7 @@ def extract_impressum_address(slug: str, website: str) -> dict | None:
             for office in offices:
                 if office.get("street") and office.get("postalCode"):
                     address = {
-                        "street": office.get("street"),
+                        "street": strip_unit_suffix(office.get("street")) or office.get("street"),
                         "postalCode": office.get("postalCode"),
                         "city": office.get("city"),
                         "country": office.get("country") or "Germany",
