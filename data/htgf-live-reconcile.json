@@ -13,5 +13,19 @@
       "formerHtgfUrl": "https://www.htgf.de/portfolio/htgffamily/coramaze/"
     }
   ],
-  "statusMismatches": []
+  "statusMismatches": [],
+  "note": "Subsequent manual removals for insolvency: Agora Innovation, Bind-X. Live HTGF may still list them.",
+  "manualRemovals": [
+    {
+      "slug": "agora-innovation-2",
+      "name": "Agora Innovation",
+      "reason": "In liquidation since 2025-02-17 (iVE.ONE / Agora Innovation GmbH)"
+    },
+    {
+      "slug": "bind-x",
+      "name": "Bind-X",
+      "reason": "Insolvenzverfahren eröffnet 2025-09-01, AG München Az. 1500 IN 2267/25"
+    }
+  ],
+  "oursCountAfterInsolvencyRemovals": 539
 }

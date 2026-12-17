@@ -703,58 +703,6 @@
       "lastRoundUrl": "https://www.htgf.de/htgf-seed-investment-aerleum/"
     },
     {
-      "id": "agora-innovation-2",
-      "slug": "agora-innovation-2",
-      "name": "Agora Innovation",
-      "status": "active",
-      "sectors": [
-        "Digital Tech"
-      ],
-      "stage": null,
-      "bundesland": "HE",
-      "foundedYear": null,
-      "investedSince": 2019,
-      "shortDescription": {
-        "de": "Die Agora Innovation GmbH ist ein Finanztechnologie Unternehmen mit dem Fokus auf Blockchain, DLT un…",
-        "en": "Die Agora Innovation GmbH ist ein Finanztechnologie Unternehmen mit dem Fokus auf Blockchain, DLT un…"
-      },
-      "longDescription": {
-        "de": "Die Agora Innovation GmbH ist ein Finanztechnologie Unternehmen mit dem Fokus auf Blockchain, DLT und digitale Assets, welches 2017 von Phong Dao, Evgeny Matershev und Robert Malec gegründet wurde. Das Produkt IVE.ONE, mit dem Ziel bessere digital Assets für jedermann anzubieten, ist eine globale Investitions- und Emissionsplattform für gesetzeskonforme digitale Wertpapiere auf der Blockchain. Die Plattform verbindet verschiedene nationale regulatorische Anforderungen mit der Blockchain, um Unternehmen vor Geldwäsche und Sanktionsrisiken zu schützen. Alle Marktteilnehmer für digitale Wertpapiere, wie Emittenten, Investoren, Börsen und Andere, halten sich somit strikt an die lokalen und globalen Vorschriften und haben die volle Kontrolle über ihre Vermögenswerte.",
-        "en": "Die Agora Innovation GmbH ist ein Finanztechnologie Unternehmen mit dem Fokus auf Blockchain, DLT und digitale Assets, welches 2017 von Phong Dao, Evgeny Matershev und Robert Malec gegründet wurde. Das Produkt IVE.ONE, mit dem Ziel bessere digital Assets für jedermann anzubieten, ist eine globale Investitions- und Emissionsplattform für gesetzeskonforme digitale Wertpapiere auf der Blockchain. Die Plattform verbindet verschiedene nationale regulatorische Anforderungen mit der Blockchain, um Unternehmen vor Geldwäsche und Sanktionsrisiken zu schützen. Alle Marktteilnehmer für digitale Wertpapiere, wie Emittenten, Investoren, Börsen und Andere, halten sich somit strikt an die lokalen und globalen Vorschriften und haben die volle Kontrolle über ihre Vermögenswerte."
-      },
-      "website": null,
-      "logoUrl": "https://www.htgf.de/wp-content/uploads/2019/02/Agora-Line_klein-1024x344.jpg",
-      "logoMissing": false,
-      "management": [],
-      "offices": [
-        {
-          "role": "hq",
-          "street": "Erbacher Str. 89 a",
-          "postalCode": "64287",
-          "city": "Darmstadt",
-          "country": "Germany",
-          "bundesland": "HE",
-          "latitude": 49.874058999999995,
-          "longitude": 8.6750378
-        }
-      ],
-      "pin": {
-        "latitude": 49.874058999999995,
-        "longitude": 8.6750378,
-        "source": "street"
-      },
-      "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/agora-innovation-2/",
-      "hqCity": "Darmstadt",
-      "sources": [
-        "htgf",
-        "pdf"
-      ],
-      "sectorGuessed": true,
-      "streetMissing": false,
-      "lastRound": "Series A",
-      "lastRoundUrl": "https://station-frankfurt.de/2021/07/21/ive-one-schliesst-pre-series-a-finanzierung-ab/"
-    },
-    {
       "id": "agriportance",
       "slug": "agriportance",
       "name": "agriportance",
@@ -3272,58 +3220,6 @@
       ],
       "sectorGuessed": false,
       "streetMissing": false
-    },
-    {
-      "id": "bind-x",
-      "slug": "bind-x",
-      "name": "Bind-X",
-      "status": "active",
-      "sectors": [
-        "Chemistry & Industrial Biotech",
-        "Sustainable Raw Materials"
-      ],
-      "stage": null,
-      "bundesland": "BY",
-      "foundedYear": null,
-      "investedSince": 2015,
-      "shortDescription": {
-        "de": "Bind-X is at the forefront of sustainable mining solutions. The company specialises in developing an…",
-        "en": "Bind-X is at the forefront of sustainable mining solutions. The company specialises in developing an…"
-      },
-      "longDescription": {
-        "de": "Bind-X is at the forefront of sustainable mining solutions. The company specialises in developing an…",
-        "en": "Bind-X is at the forefront of sustainable mining solutions. The company specialises in developing an…"
-      },
-      "website": "https://www.linkedin.com/company/bind-x",
-      "logoUrl": "https://www.htgf.de/wp-content/uploads/2015/04/Bind-X_Logo_Color_Primary.webp",
-      "logoMissing": false,
-      "management": [],
-      "offices": [
-        {
-          "role": "hq",
-          "street": "Am Klopferspitz 19",
-          "postalCode": "82152",
-          "city": "Martinsried",
-          "country": "Germany",
-          "bundesland": "BY",
-          "latitude": 48.107846099999996,
-          "longitude": 11.4595956
-        }
-      ],
-      "pin": {
-        "latitude": 48.107846099999996,
-        "longitude": 11.4595956,
-        "source": "street"
-      },
-      "htgfUrl": "https://www.htgf.de/portfolio/htgffamily/bind-x/",
-      "hqCity": "Martinsried",
-      "sources": [
-        "htgf"
-      ],
-      "sectorGuessed": false,
-      "streetMissing": false,
-      "lastRound": "Series B",
-      "lastRoundUrl": "https://www.htgf.de/htgf-series-b-bind-x/"
     },
     {
       "id": "biograil",

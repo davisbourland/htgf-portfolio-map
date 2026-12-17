@@ -2,7 +2,8 @@
   "summary": {
     "applied": 11,
     "skippedMaterial": 26,
-    "companies": 541
+    "companies": 539,
+    "note": "Agora Innovation and Bind-X removed after insolvency check; company count 539."
   },
   "policy": "Only apply audit choices where Google Maps lists the company at the chosen street (Impressum or LinkedIn), or fill a missing street. Skip uncorroborated Impressum replacements of existing pins to avoid bad website scrapes.",
   "applied": [

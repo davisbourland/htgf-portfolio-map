@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-17T15:55:41.100612+00:00",
+  "removed": [
+    {
+      "slug": "agora-innovation-2",
+      "name": "Agora Innovation",
+      "reason": "In liquidation since 2025-02-17 (iVE.ONE / Agora Innovation GmbH)"
+    },
+    {
+      "slug": "bind-x",
+      "name": "Bind-X",
+      "reason": "Insolvenzverfahren eröffnet 2025-09-01, AG München Az. 1500 IN 2267/25"
+    }
+  ],
+  "companiesAfter": 539
+}
