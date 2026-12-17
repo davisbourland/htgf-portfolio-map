@@ -147,6 +147,7 @@ export default async function MapPage({ params, searchParams }: MapPageProps) {
         noResults: t("noResults"),
         noMapPoints: t("noMapPoints"),
         viewProfile: t("viewProfile"),
+        openInGoogleMaps: t("openInGoogleMaps"),
         pinCount: t("pinCount", { count: "{count}" }),
         chooseCompany: t("chooseCompany"),
         filters: t("filters"),

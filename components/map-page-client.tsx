@@ -47,6 +47,7 @@ export function MapPageClient({
     noResults: string;
     noMapPoints: string;
     viewProfile: string;
+    openInGoogleMaps: string;
     pinCount: string;
     chooseCompany: string;
     filters: string;

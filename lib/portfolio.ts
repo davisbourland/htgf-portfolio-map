@@ -138,6 +138,12 @@ export type MapCompany = {
   htgfUrl: string;
   /** No country on file. Shown in the list only while a search matches. */
   unplaced: boolean;
+  /**
+   * Google Maps search query from data already on the company.
+   * Full postal address when the HQ street is on file, otherwise the pinned city.
+   * Null when there is no pin and no usable address.
+   */
+  mapsQuery: string | null;
 };
 
 export type MapRegion = "germany" | "europe" | "us";
@@ -439,6 +445,51 @@ export function pushMapUrl(href: string) {
   window.history.pushState(window.history.state, "", href);
 }
 
+function trimmed(value: string | null | undefined): string {
+  return value?.trim() ?? "";
+}
+
+/** True for a city name we can search, not a placeholder such as "International". */
+function isUsableCity(city: string): boolean {
+  if (!city) return false;
+  return !/^international$/i.test(city);
+}
+
+/**
+ * Address query for Google Maps, using only fields already stored on the company.
+ * Prefer the HQ postal address when a street is present; otherwise the pinned city.
+ */
+export function companyMapsQuery(company: Company): string | null {
+  const office =
+    company.offices.find((item) => item.role === "hq") ?? company.offices[0] ?? null;
+  const street = trimmed(office?.street);
+  const postalCode = trimmed(office?.postalCode);
+  const city = trimmed(office?.city) || trimmed(company.hqCity);
+  const country = trimmed(office?.country);
+  const pin = company.pin;
+  const hasPin = Boolean(
+    pin && Number.isFinite(pin.latitude) && Number.isFinite(pin.longitude),
+  );
+
+  if (street) {
+    const line = [street, [postalCode, city].filter(Boolean).join(" "), country]
+      .filter(Boolean)
+      .join(", ");
+    return line || null;
+  }
+
+  if (hasPin && isUsableCity(city)) {
+    return [city, country].filter(Boolean).join(", ");
+  }
+
+  return null;
+}
+
+/** Official Google Maps search URL for an address query. */
+export function googleMapsSearchUrl(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
 /** Hostname for a company site, without the scheme or a leading www. */
 export function websiteHost(website: string): string {
   const trimmed = website.trim();
@@ -484,6 +535,7 @@ export function toMapCompany(
     longitude: latitude != null && longitude != null ? longitude : null,
     htgfUrl: company.htgfUrl ?? "",
     unplaced: mapRegion === "unplaced",
+    mapsQuery: companyMapsQuery(company),
   };
 }
 

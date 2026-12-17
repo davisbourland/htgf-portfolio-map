@@ -9,9 +9,11 @@ import { STATUS_COLORS, type CompanyStatus, type MapCompany } from "@/lib/portfo
 export function PortfolioMapPopup({
   company,
   viewProfileLabel,
+  mapsLabel,
 }: {
   company: MapCompany;
   viewProfileLabel: string;
+  mapsLabel?: string;
 }) {
   const isLgUp = useIsLgUp();
 
@@ -49,6 +51,8 @@ export function PortfolioMapPopup({
         htgfLabel={viewProfileLabel}
         roundLabel={company.lastRound}
         roundUrl={company.lastRoundUrl}
+        mapsQuery={company.mapsQuery}
+        mapsLabel={mapsLabel}
       />
     </article>
   );

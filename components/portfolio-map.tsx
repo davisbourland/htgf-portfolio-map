@@ -330,6 +330,7 @@ export function PortfolioMap({
   companies,
   statusLabels,
   viewProfileLabel,
+  mapsLabel,
   selectedId,
   hoveredId = null,
   onSelect,
@@ -345,6 +346,7 @@ export function PortfolioMap({
   companies: MapCompany[];
   statusLabels: Record<CompanyStatus, string>;
   viewProfileLabel: string;
+  mapsLabel?: string;
   selectedId: string | null;
   /** Desktop list hover. Lifts that pin without moving the map. */
   hoveredId?: string | null;
@@ -813,7 +815,11 @@ export function PortfolioMap({
                 }}
               />
             ) : popupCompany ? (
-              <PortfolioMapPopup company={popupCompany} viewProfileLabel={viewProfileLabel} />
+              <PortfolioMapPopup
+                company={popupCompany}
+                viewProfileLabel={viewProfileLabel}
+                mapsLabel={mapsLabel}
+              />
             ) : null}
           </div>
           <div className="mx-auto h-2.5 w-2.5 rotate-45 border-b border-r border-brand-200 bg-white dark:border-white/15 dark:bg-ink" />

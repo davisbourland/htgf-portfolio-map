@@ -124,6 +124,7 @@ export function MapBrowseShell({
     noResults: string;
     noMapPoints: string;
     viewProfile: string;
+    openInGoogleMaps: string;
     pinCount: string;
     chooseCompany: string;
     filters: string;
@@ -295,6 +296,7 @@ export function MapBrowseShell({
                 onSelect={selectCompany}
                 onHover={isLgUp ? setHoveredId : undefined}
                 viewProfileLabel={labels.viewProfile}
+                mapsLabel={labels.openInGoogleMaps}
               />
             </li>
           ))}
@@ -311,6 +313,7 @@ export function MapBrowseShell({
           companies={companies}
           statusLabels={statusLabels}
           viewProfileLabel={labels.viewProfile}
+          mapsLabel={labels.openInGoogleMaps}
           selectedId={selectedId}
           hoveredId={isLgUp ? hoveredId : null}
           onSelect={selectCompany}

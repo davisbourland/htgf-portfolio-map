@@ -12,12 +12,14 @@ export function PortfolioListItem({
   onSelect,
   onHover,
   viewProfileLabel = "HTGF Profile",
+  mapsLabel,
 }: {
   company: MapCompany;
   selected?: boolean;
   onSelect?: (id: string) => void;
   onHover?: (id: string) => void;
   viewProfileLabel?: string;
+  mapsLabel?: string;
 }) {
   const color = STATUS_COLORS[company.status].map;
 
@@ -57,6 +59,8 @@ export function PortfolioListItem({
             htgfLabel={viewProfileLabel}
             roundLabel={company.lastRound}
             roundUrl={company.lastRoundUrl}
+            mapsQuery={company.mapsQuery}
+            mapsLabel={mapsLabel}
           />
         </div>
       </div>
