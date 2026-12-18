@@ -283,13 +283,22 @@ function yearsOf(read: (company: Company) => number | null): number[] {
 }
 
 const US_COUNTRY = /^(united states(?: of america)?|usa|u\.s\.a\.|u\.s\.)$/i;
+const GERMANY_COUNTRY = /^(germany|deutschland|de)$/i;
+
+/** Office the pin and listing address come from: HQ when present, otherwise the first office. */
+function displayedOffice(company: Company): Office | undefined {
+  return company.offices.find((office) => office.role === "hq") ?? company.offices[0];
+}
 
 /** Germany, Europe outside Germany, the United States, or no place we can put on a map. */
 export function companyMapRegion(company: Company): MapRegion | "unplaced" {
   if (company.bundesland !== "INT") return "germany";
-  const country = company.offices.find((office) => office.country)?.country?.trim() ?? "";
+  const office = displayedOffice(company);
+  const country = office?.country?.trim() || company.offices.find((item) => item.country)?.country?.trim() || "";
   const city = company.hqCity?.trim() ?? "";
   if (US_COUNTRY.test(country) || /,\s*(usa|united states)$/i.test(city)) return "us";
+  // HTGF can list an international Hauptsitz while the stored street is in Germany.
+  if (GERMANY_COUNTRY.test(country)) return "germany";
   if (!country && (!city || /^international$/i.test(city))) return "unplaced";
   return "europe";
 }
