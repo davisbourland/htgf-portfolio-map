@@ -162,16 +162,9 @@ export function MapBrowseShell({
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [fitOverviewToken, setFitOverviewToken] = useState(0);
+  const itemRefs = useRef(new Map<string, HTMLLIElement>());
   const didRestoreSelectionRef = useRef(false);
   const dragRef = useRef<{ startY: number; startSnap: SheetSnap } | null>(null);
-  // Mobile only: after a company is chosen, the sheet lists that one result.
-  const focusSelectedOnMobile = !isLgUp && Boolean(selectedId);
-  const listCompanies = useMemo(() => {
-    if (!focusSelectedOnMobile || !selectedId) return visibleCompanies;
-    const selected = companies.find((company) => company.id === selectedId);
-    return selected ? [selected] : visibleCompanies;
-  }, [companies, focusSelectedOnMobile, selectedId, visibleCompanies]);
-  const mobileSheetSnaps: SheetSnap[] = focusSelectedOnMobile ? ["peek", "mid"] : ["peek", "mid", "full"];
 
   useEffect(() => {
     prefetchMapAssets();
@@ -197,7 +190,7 @@ export function MapBrowseShell({
   function selectCompany(id: string | null) {
     setSelectedId(id);
     if (isLgUp) return;
-    // Keep the map visible: one selected company never leaves the sheet fully open.
+    // Full list stays searchable. Selection only drops the extended sheet to the semi height.
     if (id) setSheetSnap("mid");
     else setSheetSnap("peek");
   }
@@ -212,12 +205,41 @@ export function MapBrowseShell({
   }
 
   useEffect(() => {
-    // Desktop keeps the selected row where it is. Mobile replaces the list with
-    // the selected company, so the sheet scroller starts at the top of that row.
-    if (!focusSelectedOnMobile || sheetSnap === "peek") return;
-    const container = document.querySelector("[data-map-list-scroll]") as HTMLElement | null;
-    if (container) container.scrollTop = 0;
-  }, [focusSelectedOnMobile, selectedId, sheetSnap]);
+    // Desktop: keep the selected row where it is in the list.
+    // Mobile: scroll the selected row to the top of the sheet viewport.
+    if (!selectedId || isLgUp) return;
+    if (sheetSnap === "peek") return;
+    let cancelled = false;
+    let frame = 0;
+
+    const alignToTop = () => {
+      const item = itemRefs.current.get(selectedId);
+      if (!item) return false;
+      const container = item.closest("[data-map-list-scroll]") as HTMLElement | null;
+      if (!container) return false;
+      const style = window.getComputedStyle(container);
+      if (style.display === "none" || container.clientHeight < 64) return false;
+      const delta = item.getBoundingClientRect().top - container.getBoundingClientRect().top;
+      if (Math.abs(delta) > 1) container.scrollTop += delta;
+      const remaining = item.getBoundingClientRect().top - container.getBoundingClientRect().top;
+      return Math.abs(remaining) <= 1;
+    };
+
+    const tick = () => {
+      if (cancelled) return;
+      const settled = alignToTop();
+      frame += 1;
+      // The sheet height eases for 200ms. Stop once the row is on the top edge,
+      // and always stop so a row near the end of the list cannot loop forever.
+      if (!settled && frame < 24) requestAnimationFrame(tick);
+    };
+
+    const start = requestAnimationFrame(tick);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(start);
+    };
+  }, [selectedId, visibleCompanies, sheetSnap, isLgUp]);
 
   useEffect(() => {
     if (!filtersOpen) return;
@@ -237,9 +259,8 @@ export function MapBrowseShell({
     if (!dragRef.current) return;
     const delta = dragRef.current.startY - event.clientY;
     if (Math.abs(delta) < 36) return;
-    const order = mobileSheetSnaps;
+    const order: SheetSnap[] = ["peek", "mid", "full"];
     const startIndex = order.indexOf(dragRef.current.startSnap);
-    if (startIndex < 0) return;
     if (delta > 0 && startIndex < order.length - 1) {
       setSheetSnap(order[startIndex + 1]);
       dragRef.current = { startY: event.clientY, startSnap: order[startIndex + 1] };
@@ -251,24 +272,25 @@ export function MapBrowseShell({
 
   function onListQuery(value: string) {
     setListQuery(value);
-    if (!isLgUp && selectedId) {
-      setSelectedId(null);
-      setSheetSnap("mid");
-    } else if (!isLgUp && value.trim() && sheetSnap === "peek") {
-      setSheetSnap("mid");
-    }
+    if (!isLgUp && value.trim() && sheetSnap === "peek") setSheetSnap("mid");
   }
 
-  const resultsLabel = labels.results.replace("{count}", String(listCompanies.length));
+  const resultsLabel = labels.results.replace("{count}", String(visibleCompanies.length));
 
   const listBody = (
     <>
-      {listCompanies.length === 0 ? (
+      {visibleCompanies.length === 0 ? (
         <p className="p-8 text-center text-sm text-ink/70 dark:text-fond/70">{labels.noResults}</p>
       ) : (
         <ul>
-          {listCompanies.map((company) => (
-            <li key={company.id}>
+          {visibleCompanies.map((company) => (
+            <li
+              key={company.id}
+              ref={(node) => {
+                if (node) itemRefs.current.set(company.id, node);
+                else itemRefs.current.delete(company.id);
+              }}
+            >
               <PortfolioListItem
                 company={company}
                 selected={selectedId === company.id}
@@ -370,11 +392,7 @@ export function MapBrowseShell({
               type="button"
               aria-label={labels.results}
               onClick={() =>
-                setSheetSnap((current) => {
-                  const order = mobileSheetSnaps;
-                  const index = order.indexOf(current);
-                  return order[(index + 1) % order.length] ?? "peek";
-                })
+                setSheetSnap((current) => (current === "peek" ? "mid" : current === "mid" ? "full" : "peek"))
               }
               onPointerDown={onHandlePointerDown}
               onPointerMove={onHandlePointerMove}
