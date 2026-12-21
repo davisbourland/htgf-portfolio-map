@@ -190,7 +190,8 @@ export function MapBrowseShell({
   function selectCompany(id: string | null) {
     setSelectedId(id);
     if (isLgUp) return;
-    if (id) setSheetSnap((current) => (current === "peek" ? "mid" : current));
+    // Full list stays searchable. Selection only drops the extended sheet to the semi height.
+    if (id) setSheetSnap("mid");
     else setSheetSnap("peek");
   }
 
